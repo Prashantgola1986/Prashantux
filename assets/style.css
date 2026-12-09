@@ -205,7 +205,7 @@ p { color: var(--muted); }
 .brands__title { font-size: clamp(2.2rem, 6vw, 4.4rem); font-weight: 800; letter-spacing: -0.055em; line-height: 1.05; color: #fff; margin-bottom: 1.2rem; }
 .brands__sub { max-width: 700px; margin: 0 auto 3rem; font-size: clamp(1rem, 1.5vw, 1.2rem); color: #a5a5b0; }
 .brand-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; text-align: left; }
-.brand { position: relative; padding: 1.5rem 1.3rem 1.4rem; min-height: 165px; border-radius: 18px; background: #0e0e10; border: 1px solid #2a2a30; overflow: hidden; transition: transform .3s, border-color .3s, box-shadow .3s; }
+.brand { position: relative; padding: 1.1rem 1.2rem 1rem; min-height: 0; border-radius: 18px; background: #0e0e10; border: 1px solid #2a2a30; overflow: hidden; transition: transform .3s, border-color .3s, box-shadow .3s; }
 .brand::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--bc); }
 .brand:hover { transform: translateY(-5px); border-color: color-mix(in srgb, var(--bc) 60%, #2a2a30); box-shadow: 0 20px 40px -25px var(--bc); }
 .brand h3 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.045em; color: #fff; margin-bottom: .45rem; }
