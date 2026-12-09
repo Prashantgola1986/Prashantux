@@ -101,3 +101,11 @@ if (lb) {
   lb.addEventListener('click', close);
   addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) close(); });
 }
+
+// Count-up for hero stats
+document.querySelectorAll('.count').forEach(el => {
+  if (reduceMotion) return;
+  const to = +el.dataset.to; let start = null; el.textContent = '0';
+  const step = t => { if (!start) start = t; const p = Math.min((t - start) / 1400, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+  setTimeout(() => requestAnimationFrame(step), 400);
+});
