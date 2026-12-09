@@ -7,7 +7,7 @@
   <meta name="description" content="UX case study: designing a care bridge between rural patients in Odisha, Bihar & Jharkhand and their adult children abroad." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;600;700&family=Source+Serif+4:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/style.css" />
   <link rel="stylesheet" href="../assets/case-study.css" />
 </head>
@@ -240,17 +240,39 @@
         <!-- PERSONAS -->
         <section class="block" id="persona">
           <p class="num">07 — Personas</p>
-          <h2>Designing for the pair, not two separate users</h2>
-          <p class="reveal">The account holder (who signs up and pays) and the care recipient (whose health is shown) are different people. I modelled them as a connected pair, based on workshop Pair 1.</p>
-          <div class="persona reveal">
-            <div class="persona__who"><div class="persona__avatar">S</div><h4>Sabitri, 64</h4><p>Kalahandi, Odisha · Hypertension</p><p class="persona__bio">The care recipient. Uses WhatsApp video with her son but distrusts unfamiliar apps. Puts chores, cost and what the neighbours think ahead of a “small” trip to town.</p></div>
-            <div><h5>🎯 Needs</h5><ul class="ticks"><li>Care and tests close to home</li><li>A trusted local person to help</li><li>Not to burden or worry her son</li></ul></div>
-            <div><h5>⚠️ Pain points</h5><ul class="crosses"><li>Lab 5–10 km away, open only till 1pm</li><li>Losing a day's work or chores</li><li>Fear of scam apps and calls</li></ul></div>
-          </div>
-          <div class="persona reveal" style="margin-top:1.2rem">
-            <div class="persona__who"><div class="persona__avatar">A</div><h4>Arjun, 34</h4><p>Seattle, USA · Software engineer</p><p class="persona__bio">The account holder. Already pays for his mother's care, and calls often but learns little. Wants to feel useful, not just worried.</p></div>
-            <div><h5>🎯 Needs</h5><ul class="ticks"><li>Know when something changes, without asking</li><li>See diagnosis, prescriptions and results in full</li><li>Pay directly for a specific test or visit</li></ul></div>
-            <div><h5>⚠️ Pain points</h5><ul class="crosses"><li>“I'm fine” can't be verified</li><li>Time-zone delays on every update</li><li>Money routed through relatives takes a week</li></ul></div>
+          <h2>One family, three people</h2>
+          <p class="reveal">The account holder (who signs up and pays) and the care recipients (whose health is shown) are different people with very different comfort with technology. I modelled one family as three connected personas, built from the survey and workshop findings.</p>
+          <div class="pcards">
+          <article class="pcard pcard--parent reveal">
+            <div class="pcard__photo"><span>SP</span></div>
+            <div class="pcard__body">
+              <p class="pcard__label">Persona 1 — Rural parent, mother</p>
+              <h3 class="pcard__name">Sabitri Pradhan, 64</h3>
+              <p class="pcard__sub">Homemaker · Kalahandi district, rural Odisha · lives with husband Ranjan</p>
+              <div class="pcard__grid"><div><p><b>Health context:</b> hypertension, joint pain. Nearest PHC 7 km; nearest facility with a working lab/ultrasound is 24 km, in the district town.</p></div><div><p><b>Tech comfort:</b> shares a basic smartphone with her husband. Uses WhatsApp voice notes and video calls with her son abroad; doesn't navigate apps or forms alone.</p></div><div><p><b>Goals:</b> get checked without losing a full day to travel; feel someone will notice if something is wrong; spare her son worry.</p></div><div><p><b>Frustrations:</b> a whole day and a shared-taxi fare spent at the district hospital for a five-minute consult; feeling rushed and unheard once she gets there.</p></div></div>
+              <blockquote class="pcard__quote">“If someone could just check on me here in the village, I would not need to lose a whole day to see a doctor for five minutes.”</blockquote>
+            </div>
+          </article>
+          <article class="pcard pcard--parent reveal">
+            <div class="pcard__photo"><span>RP</span></div>
+            <div class="pcard__body">
+              <p class="pcard__label">Persona 2 — Rural parent, father</p>
+              <h3 class="pcard__name">Ranjan Pradhan, 68</h3>
+              <p class="pcard__sub">Retired block-level clerk · Kalahandi district, rural Odisha · Sabitri's husband</p>
+              <div class="pcard__grid"><div><p><b>Health context:</b> Type 2 diabetes, needs blood sugar / HbA1c testing every few months; mild vision decline.</p></div><div><p><b>Tech comfort:</b> lower than his wife's. Uses his phone mainly for calls, and is distrustful of unfamiliar numbers and apps after hearing about scams.</p></div><div><p><b>Goals:</b> stay independent in the village he grew up in; avoid being a “burden”; avoid a major hospital admission.</p></div><div><p><b>Frustrations:</b> local sample collection is available, but results sometimes take days to come back through informal channels; the pharmacy 12 km away often runs out of his medicine; specialists visit the district hospital only on certain days.</p></div></div>
+              <blockquote class="pcard__quote">“Last time my sugar test result came back after five days. My dosage was wrong that whole week.”</blockquote>
+            </div>
+          </article>
+          <article class="pcard pcard--nri reveal">
+            <div class="pcard__photo"><span>AP</span></div>
+            <div class="pcard__body">
+              <p class="pcard__label">Persona 3 — NRI son</p>
+              <h3 class="pcard__name">Arjun Pradhan, 34</h3>
+              <p class="pcard__sub">Software engineer, Seattle, USA · Sabitri &amp; Ranjan's son · calls home ~2x/week</p>
+              <div class="pcard__grid"><div><p><b>Context:</b> sends money home monthly. An 11.5-hour time difference means emergencies land at the worst possible hour for him to respond.</p></div><div><p><b>Tech comfort:</b> high. The friction isn't his ability; it's the absence of a product that spans rural clinical delivery and remote family visibility.</p></div><div><p><b>Goals:</b> real visibility into his parents' health without micromanaging them; one trusted local contact who can act fast in an emergency; the ability to book and pay for tests/specialists remotely; records he can hand a doctor if a second opinion is needed.</p></div><div><p><b>Frustrations:</b> his parents downplay symptoms on calls, so he can't verify what's actually going on; the “NRI eldercare” apps he's researched only operate in metro cities, not Kalahandi.</p></div></div>
+              <blockquote class="pcard__quote">“I don't need another app that watches for a fall. I need someone I can call who already has my father's blood work.”</blockquote>
+            </div>
+          </article>
           </div>
         </section>
 
