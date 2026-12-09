@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CureBay Medicare — UX case study · Prashant Gola</title>
+  <meta name="description" content="UX case study: designing a care bridge between rural patients in Odisha, Bihar & Jharkhand and their adult children abroad." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="../assets/case-study.css" />
+</head>
+<body class="cs" style="--c1:#0d9488;--c2:#2dd4bf">
+  <div class="progress" aria-hidden="true"></div>
+  <header class="nav" id="top">
+    <div class="container nav__inner">
+      <a href="../index.html" class="logo">Prashant<span>.</span></a>
+      <button class="nav__toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+      <nav class="nav__links">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#process">Process</a>
+        <a href="../index.html#contact" class="btn btn--small">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="cs-hero">
+      <div class="container">
+        <a href="../index.html#work" class="back link"><i>←</i> All case studies</a>
+        <p class="eyebrow reveal">HealthTech · NRI care platform · Web</p>
+        <h1 class="cs-hero__title reveal">CureBay Medicare: one care episode, two people, thousands of miles apart</h1>
+        <p class="cs-hero__sub reveal">Designing a care bridge that connects rural patients in Odisha, Bihar &amp; Jharkhand with their adult children abroad, so families can see, plan and pay for care without the worry loop.</p>
+        <div class="cs-cover reveal">
+          <span class="cs-cover__emoji">🩺</span>
+          <div class="browser"><div class="browser__bar"><i></i><i></i><i></i></div>
+            <div class="browser__body"><div class="side"><div class="sk"></div><div class="sk s"></div><div class="sk"></div><div class="sk s"></div></div>
+            <div class="main"><div class="kpis"><div class="sk kpi"></div><div class="sk kpi"></div><div class="sk kpi"></div><div class="sk kpi"></div></div>
+            <div class="sk chart"></div><div class="two"><div class="sk box"></div><div class="sk box"></div></div></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-meta" id="overview">
+      <div class="container meta">
+        <div><p class="eyebrow">Role</p><p>UX Research &amp; Product Design</p></div>
+        <div><p class="eyebrow">Research period</p><p>July – August 2026</p></div>
+        <div><p class="eyebrow">Methods</p><p>Market research, household survey, paired workshops, journey mapping, IA audit</p></div>
+        <div><p class="eyebrow">Product</p><p>NRI marketing site, onboarding, care-plan checkout, member dashboard</p></div>
+      </div>
+    </section>
+
+    <div class="container cs-layout">
+      <aside class="toc"><p class="eyebrow">Contents</p>
+        <a href="#context">Context</a><a href="#problem">Problem</a><a href="#approach">Research approach</a><a href="#market">Market research</a><a href="#survey">Household survey</a><a href="#workshop">Paired workshop</a><a href="#insights">Key insights</a><a href="#persona">Personas</a><a href="#journey">Journey map</a><a href="#ia">Information architecture</a><a href="#solution">Design solution</a><a href="#testing">Usability finding</a><a href="#recommendations">Recommendations</a><a href="#next-steps">Gaps &amp; next steps</a><a href="#learnings">Learnings</a>
+      </aside>
+
+      <article class="cs-body">
+
+        <!-- CONTEXT -->
+        <section class="block" id="context">
+          <p class="num">01 — Context</p>
+          <h2>About CureBay</h2>
+          <p class="lead reveal">CureBay runs a <strong>“phygital”</strong> healthcare model for rural eastern India. A nurse and pharmacist staff a small e-clinic inside the village, and a doctor consults remotely. Around 1,000 community health workers (<em>Swasthya Mitras</em>) are the trusted local link.</p>
+          <div class="bigstats bigstats--4">
+            <div class="bigstat reveal"><strong>150+</strong><span>e-clinics across Odisha, Chhattisgarh &amp; Jharkhand (up from ~20 in early 2023)</span></div>
+            <div class="bigstat reveal"><strong>175k+</strong><span>patients served</span></div>
+            <div class="bigstat reveal"><strong>~1,000</strong><span>Swasthya Mitra community health workers</span></div>
+            <div class="bigstat reveal"><strong>65,000</strong><span>people within a 10 km radius of a target area with no dependable doctor access</span></div>
+          </div>
+          <p class="reveal">CureBay Medicare is the NRI-facing product. Adult children living abroad use it to enrol a parent, buy a care plan and follow their parent's health from a distance.</p>
+        </section>
+
+        <!-- PROBLEM -->
+        <section class="block" id="problem">
+          <p class="num">02 — The problem</p>
+          <h2>The last mile, and the family gap</h2>
+          <p class="reveal">Odisha, Bihar and Jharkhand are “Empowered Action Group” states, where the rural health system is thinnest. Doctors, specialists and labs are concentrated in cities.</p>
+          <div class="bigstats bigstats--4">
+            <div class="bigstat reveal"><strong>~80%</strong><span>shortfall in sanctioned specialist posts at rural Community Health Centres (45% in 2005)</span></div>
+            <div class="bigstat reveal"><strong>63%</strong><span>of Indians live in rural areas, which hold only ~27% of the country's doctors</span></div>
+            <div class="bigstat reveal"><strong>6+ km</strong><span>one-way trip to basic lab testing in a rural Bihar village (under 2 km in the urban site)</span></div>
+            <div class="bigstat reveal"><strong>60%+</strong><span>of rural patients with a major illness left their home state for treatment</span></div>
+          </div>
+          <p class="reveal">There is a second, less visible gap. Many adult children have moved abroad and left ageing parents in these villages. They <strong>pay for care and worry about it</strong>, but no product connects reliable in-village clinical care with the visibility and control they want from far away. NRI eldercare apps only serve Tier-1 metros, and rural telehealth only serves the village. <strong>Almost nothing serves both ends of the same family.</strong></p>
+          <div class="hmw reveal"><span>Problem statement</span><p>How might we give an adult child abroad real, timely visibility into their parent's care in the village, and a direct way to act on it, without asking a low-digital-literacy parent to become an app user?</p></div>
+        </section>
+
+        <!-- APPROACH -->
+        <section class="block" id="approach">
+          <p class="num">03 — Research approach</p>
+          <h2>Three layers of research</h2>
+          <p class="reveal">I worked from the market down to the individual family. Each layer tested and sharpened the one before it.</p>
+          <div class="methods">
+            <div class="mcard reveal"><span class="mcard__ico">📚</span><h4>1. Market research brief</h4><p>Desk research into rural access, diagnostics, digital literacy and the competitive landscape, using Health Ministry data, NCBI studies and Transform Rural India / Sambodhi (2023).</p></div>
+            <div class="mcard reveal"><span class="mcard__ico">🏠</span><h4>2. Household survey</h4><p><strong>180</strong> door-to-door structured interviews across <strong>7 blocks</strong> in Odisha, Bihar and Jharkhand, weighted toward households with a member aged 55+.</p></div>
+            <div class="mcard reveal"><span class="mcard__ico">👨‍👩‍👦</span><h4>3. Live paired workshops</h4><p><strong>6</strong> sessions of 75–90 minutes. The parent sat in the room with a facilitator while their child joined live by video from abroad.</p></div>
+            <div class="mcard reveal"><span class="mcard__ico">🗺️</span><h4>4. Journey map &amp; IA audit</h4><p>Mapped one care episode from both sides, and reverse-engineered the information architecture of the 9 existing CureBay Medicare screens.</p></div>
+          </div>
+        </section>
+
+        <!-- MARKET -->
+        <section class="block" id="market">
+          <p class="num">04 — Market research</p>
+          <h2>What the market told us</h2>
+
+          <h3 class="sub reveal">Testing is “available” on paper, but still far away</h3>
+          <p class="reveal">A study of Muzaffarpur district, Bihar, found core tests like CBC and blood glucose listed as available at over 85% of facilities. In practice, the rural site needed a ~6 km trip. Samples that need same-day processing or a cold chain don't survive that round trip well. The result can be a spoiled sample, a second draw or a delayed diagnosis.</p>
+
+          <h3 class="sub reveal">Connectivity is arriving faster than digital literacy</h3>
+          <div class="bars reveal">
+            <div class="bar"><span class="bar__label">Rural internet penetration, 2020</span><span class="bar__track"><span class="bar__fill" style="--w:59%"></span></span><span class="bar__val">59%</span></div>
+            <div class="bar"><span class="bar__label">Rural internet penetration, end 2024</span><span class="bar__track"><span class="bar__fill" style="--w:79%"></span></span><span class="bar__val">79%</span></div>
+            <div class="bar"><span class="bar__label">Rural youth with a phone who own a smartphone</span><span class="bar__track"><span class="bar__fill" style="--w:97%"></span></span><span class="bar__val">97%</span></div>
+            <div class="bar bar--warn"><span class="bar__label">Digitally literate rural users</span><span class="bar__track"><span class="bar__fill" style="--w:27%"></span></span><span class="bar__val">27%</span></div>
+          </div>
+          <p class="reveal">Bihar (~43%) and Jharkhand (~50%) still lag the national internet figure (55%+). The implication: <strong>design for voice and video, in the local language, with a trusted local person in the loop</strong>, not for a self-serve app.</p>
+          <blockquote class="quote reveal"><p>“They might be having access to cable TV and the internet, but that does not mean they are aware that they need to take care of themselves.”</p><cite>— Dr. Shilpa Bhatte, Chief Programme Officer, CureBay (WION, 2023)</cite></blockquote>
+
+          <h3 class="sub reveal">Competitive landscape</h3>
+          <p class="reveal">No player covers both ends: clinical delivery inside the village <em>and</em> remote visibility for family who have moved away.</p>
+          <div class="matrix reveal" aria-label="Positioning map: rural physical footprint vs NRI / remote-family features">
+            <span class="matrix__y">NRI / remote-family features ↑</span>
+            <span class="matrix__x">Rural physical footprint →</span>
+            <span class="dot" style="left:20%;top:24%">Samarth / Emoha / Anvayaa</span>
+            <span class="dot" style="left:36%;top:66%">Apollo 24/7</span>
+            <span class="dot" style="left:20%;top:84%">Practo / Tata 1mg</span>
+            <span class="dot" style="left:56%;top:80%">eSanjeevani (govt.)</span>
+            <span class="dot dot--today" style="left:74%;top:62%">CureBay today</span>
+            <span class="dot dot--target" style="left:74%;top:16%">CureBay whitespace ✦</span>
+          </div>
+          <div class="table-wrap reveal"><table>
+            <thead><tr><th>Player</th><th>Model</th><th>Rural footprint</th><th>Diagnostics / samples</th><th>NRI / family layer</th></tr></thead>
+            <tbody>
+              <tr><td><strong>CureBay</strong></td><td>E-clinics + remote MD + Swasthya Mitra workers</td><td>150+ e-clinics, Odisha / Chhattisgarh / Jharkhand</td><td>In-village sample collection, medicine delivery</td><td class="hl">None dedicated (the opening)</td></tr>
+              <tr><td>eSanjeevani (Govt.)</td><td>Free national teleconsultation</td><td>Very broad, PHC-anchored</td><td>No integrated diagnostics or delivery</td><td>None</td></tr>
+              <tr><td>Apollo 24/7 / TeleHealth</td><td>Hospital-backed teleconsult + diagnostics + pharmacy</td><td>800+ teleclinics, city/town-anchored</td><td>Strong where a lab network exists</td><td>Home nursing, not family visibility</td></tr>
+              <tr><td>Practo / Tata 1mg</td><td>App-first consults, pharmacy, test booking</td><td>Weak beyond towns/cities</td><td>Booking layer only</td><td>None built-in</td></tr>
+              <tr><td>Samarth / Emoha / Anvayaa / Care247</td><td>Local care manager + monitoring app for family abroad</td><td>Metro-only</td><td>Coordinate with hospitals; no own clinics or labs</td><td>Vitals, emergency dispatch, care-manager chat</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+
+        <!-- SURVEY -->
+        <section class="block" id="survey">
+          <p class="num">05 — Household survey</p>
+          <h2>Voices from the village</h2>
+          <p class="reveal">180 in-person interviews across Kalahandi, Balangir and Mayurbhanj (Odisha), Muzaffarpur and Gaya (Bihar), and rural Ranchi and Dumka (Jharkhand). <em>This was a directional field sample, so the percentages are indicative.</em></p>
+
+          <h3 class="sub reveal">Distance: diagnostics are the sharper pain point</h3>
+          <div class="two-col">
+            <div class="panel reveal"><h4>To a doctor consultation</h4>
+              <div class="bars bars--sm">
+                <div class="bar"><span class="bar__label">Under 2 km</span><span class="bar__track"><span class="bar__fill" style="--w:18%"></span></span><span class="bar__val">18%</span></div>
+                <div class="bar"><span class="bar__label">2–5 km</span><span class="bar__track"><span class="bar__fill" style="--w:31%"></span></span><span class="bar__val">31%</span></div>
+                <div class="bar"><span class="bar__label">5–10 km</span><span class="bar__track"><span class="bar__fill" style="--w:29%"></span></span><span class="bar__val">29%</span></div>
+                <div class="bar"><span class="bar__label">Over 10 km</span><span class="bar__track"><span class="bar__fill" style="--w:22%"></span></span><span class="bar__val">22%</span></div>
+              </div>
+            </div>
+            <div class="panel reveal"><h4>To a basic lab test</h4>
+              <div class="bars bars--sm">
+                <div class="bar"><span class="bar__label">Under 2 km</span><span class="bar__track"><span class="bar__fill" style="--w:9%"></span></span><span class="bar__val">9%</span></div>
+                <div class="bar"><span class="bar__label">2–5 km</span><span class="bar__track"><span class="bar__fill" style="--w:22%"></span></span><span class="bar__val">22%</span></div>
+                <div class="bar bar--warn"><span class="bar__label">5–10 km</span><span class="bar__track"><span class="bar__fill" style="--w:35%"></span></span><span class="bar__val">35%</span></div>
+                <div class="bar bar--warn"><span class="bar__label">Over 10 km</span><span class="bar__track"><span class="bar__fill" style="--w:34%"></span></span><span class="bar__val">34%</span></div>
+              </div>
+            </div>
+          </div>
+          <p class="callout reveal"><strong>69%</strong> travel 5 km or more for testing, compared with 51% for a doctor consultation.</p>
+
+          <h3 class="sub reveal">Why care gets skipped or delayed <small>(n = 131 who delayed care)</small></h3>
+          <div class="bars reveal">
+            <div class="bar"><span class="bar__label">Travel too far / too costly</span><span class="bar__track"><span class="bar__fill" style="--w:61%"></span></span><span class="bar__val">61%</span></div>
+            <div class="bar"><span class="bar__label">No doctor available that day</span><span class="bar__track"><span class="bar__fill" style="--w:44%"></span></span><span class="bar__val">44%</span></div>
+            <div class="bar"><span class="bar__label">Couldn't afford consult/test cost</span><span class="bar__track"><span class="bar__fill" style="--w:38%"></span></span><span class="bar__val">38%</span></div>
+            <div class="bar"><span class="bar__label">Would lose a paid workday</span><span class="bar__track"><span class="bar__fill" style="--w:33%"></span></span><span class="bar__val">33%</span></div>
+            <div class="bar"><span class="bar__label">Didn't seem serious enough yet</span><span class="bar__track"><span class="bar__fill" style="--w:27%"></span></span><span class="bar__val">27%</span></div>
+          </div>
+          <blockquote class="quote reveal"><p>“By the time we arrange a vehicle and reach the town hospital, half the day is gone and the queue is already long. Sometimes we just wait to see if it gets worse.”</p><cite>— Female respondent, 58, Balangir district</cite></blockquote>
+
+          <h3 class="sub reveal">What happens to a test sample once it's taken</h3>
+          <div class="stack reveal">
+            <span style="--w:47%;--bg:var(--c1)">47% sent to another town, result took days</span>
+            <span style="--w:21%;--bg:var(--c2);color:#062b27">21% same day</span>
+            <span style="--w:32%;--bg:#33334a">32% not sure / never</span>
+          </div>
+          <p class="reveal">Most of the 47% couldn't say how long their result took. The turnaround <strong>isn't communicated</strong>, as well as being slow.</p>
+
+          <h3 class="sub reveal">Phones, apps and awareness</h3>
+          <div class="two-col">
+            <div class="panel reveal"><h4>Access vs comfort</h4>
+              <div class="bars bars--sm">
+                <div class="bar"><span class="bar__label">Uses WhatsApp video regularly</span><span class="bar__track"><span class="bar__fill" style="--w:71%"></span></span><span class="bar__val">71%</span></div>
+                <div class="bar"><span class="bar__label">Owns a smartphone</span><span class="bar__track"><span class="bar__fill" style="--w:68%"></span></span><span class="bar__val">68%</span></div>
+                <div class="bar bar--warn"><span class="bar__label">Comfortable in an app unassisted</span><span class="bar__track"><span class="bar__fill" style="--w:24%"></span></span><span class="bar__val">24%</span></div>
+                <div class="bar bar--warn"><span class="bar__label">Used teleconsultation before</span><span class="bar__track"><span class="bar__fill" style="--w:19%"></span></span><span class="bar__val">19%</span></div>
+              </div>
+            </div>
+            <div class="panel reveal"><h4>Platform awareness</h4>
+              <div class="bars bars--sm">
+                <div class="bar"><span class="bar__label">Aware of CureBay e-clinic</span><span class="bar__track"><span class="bar__fill" style="--w:41%"></span></span><span class="bar__val">41%</span></div>
+                <div class="bar"><span class="bar__label">Aware of eSanjeevani</span><span class="bar__track"><span class="bar__fill" style="--w:24%"></span></span><span class="bar__val">24%</span></div>
+                <div class="bar"><span class="bar__label">Has used CureBay</span><span class="bar__track"><span class="bar__fill" style="--w:22%"></span></span><span class="bar__val">22%</span></div>
+                <div class="bar"><span class="bar__label">Aware of Practo / 1mg / similar</span><span class="bar__track"><span class="bar__fill" style="--w:8%"></span></span><span class="bar__val">8%</span></div>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="sub reveal">Households with family abroad: 26% (47 of 180)</h3>
+          <div class="bigstats">
+            <div class="bigstat reveal"><strong>71%</strong><span>of these families abroad pay for some or all medical expenses</span></div>
+            <div class="bigstat reveal"><strong>34%</strong><span>have tried to arrange or book a doctor visit remotely</span></div>
+            <div class="bigstat reveal"><strong>82%</strong><span>wish there was an easier way to check in and pay for care directly</span></div>
+          </div>
+          <blockquote class="quote reveal"><p>“My son calls from America every few days, but I don't tell him everything. I don't want him to worry when he cannot do anything about it anyway.”</p><cite>— Male respondent, 68, Muzaffarpur district</cite></blockquote>
+        </section>
+
+        <!-- WORKSHOP -->
+        <section class="block" id="workshop">
+          <p class="num">06 — Qualitative research</p>
+          <h2>In the room: a joint workshop with parents and their NRI children</h2>
+          <p class="reveal">A survey of either side alone would miss the live back-and-forth of how these families actually coordinate care. So I ran <strong>6 paired sessions</strong> in early August 2026, in Kalahandi and Balangir (Odisha), Muzaffarpur and Gaya (Bihar), and Dumka (Jharkhand). The parent was in the room with a facilitator, and their adult child joined by video from abroad. Both watched the same screen.</p>
+
+          <div class="agenda reveal">
+            <div><b>0–5 min</b><span>Welcome &amp; consent</span></div>
+            <div><b>5–25 min</b><span>Journey mapping: the parent narrates their last care episode while the child listens live</span></div>
+            <div><b>25–40 min</b><span>Pain-point card sort: both sort and add cards</span></div>
+            <div><b>40–65 min</b><span>Live walkthrough of the dashboard prototype, screen-shared to both</span></div>
+            <div><b>65–80 min</b><span>Joint debrief &amp; wishlist</span></div>
+          </div>
+
+          <h3 class="sub reveal">Who we spoke with</h3>
+          <div class="table-wrap reveal"><table>
+            <thead><tr><th>Pair</th><th>Parent</th><th>Health context</th><th>Adult child abroad</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Sabitri Pradhan, 64 · Kalahandi, Odisha</td><td>Hypertension</td><td>Arjun Pradhan, 34 · Seattle, USA · software engineer</td></tr>
+              <tr><td>2</td><td>Basant Kumar Sahu, 71 · Balangir, Odisha</td><td>Post-stroke recovery</td><td>Priya Sahu, 38 · Dubai, UAE · finance</td></tr>
+              <tr><td>3</td><td>Meena Devi, 66 · Muzaffarpur, Bihar</td><td>Type 2 diabetes</td><td>Rakesh Kumar, 41 · London, UK · IT consultant</td></tr>
+              <tr><td>4</td><td>Suresh Mahato, 69 · Dumka, Jharkhand</td><td>Chronic kidney concern</td><td>Anita Mahato, 36 · Toronto, Canada · nurse</td></tr>
+              <tr><td>5</td><td>Radhika &amp; Gopal Nayak, 62 &amp; 67 · Mayurbhanj, Odisha</td><td>Routine geriatric care</td><td>Vikram Nayak, 33 · Singapore · banking</td></tr>
+              <tr><td>6</td><td>Fatima Khatoon, 58 · Gaya, Bihar</td><td>Thyroid disorder</td><td>Imran Khan, 30 · Melbourne, Australia · PhD student</td></tr>
+            </tbody>
+          </table></div>
+
+          <h3 class="sub reveal">Six themes that surfaced</h3>
+          <div class="themes">
+            <div class="theme reveal"><span>01</span><h4>The story changes depending on who's asked</h4><p>In 3 of 6 sessions, the facilitator's question surfaced a symptom or delay the parent hadn't mentioned to their child. Parents weren't hiding things. They were editing to protect their child, rounding “manageable” up to “fine”.</p>
+              <div class="pairq"><q>I don't want him spending money worrying from that far away over small things.</q><cite>Sabitri, parent</cite><q>Every call I have to guess if “I'm fine” means fine, or if she just doesn't want to tell me.</q><cite>Arjun, NRI child</cite></div></div>
+            <div class="theme reveal"><span>02</span><h4>Distance and lost income shape every decision</h4><p>Even when the child offered to pay, parents weighed a trip against chores, timing, and how spending on something “small” would look to the neighbours.</p>
+              <div class="pairq"><q>The lab in town is open only till 1pm. If I leave after milking the cows, I've already missed it.</q><cite>Meena, parent</cite><q>I offered to pay for a private car once. She said no. It looked wasteful to the neighbours.</q><cite>Rakesh, NRI child</cite></div></div>
+            <div class="theme reveal"><span>03</span><h4>New apps read as scams before they read as help</h4><p>Two parents brought up recent phone scams without being asked, to explain why they resist any unfamiliar download, even one their own child sends.</p>
+              <div class="pairq"><q>I get calls that say “this is your bank” all day. When my daughter said download this app, I said no, first.</q><cite>Suresh, parent</cite><q>I had to walk her through the same three taps, four times, before she trusted it wasn't a trick.</q><cite>Anita, NRI child</cite></div></div>
+            <div class="theme reveal"><span>04</span><h4>Watching one screen together exposed a hidden UI problem</h4><p>During the prototype walkthrough, Vikram asked whether the newest point on a blood-pressure chart was today's reading or last month's. Neither the date axis nor a “last updated” label made it clear. A one-sided usability test would almost never catch this.</p>
+              <div class="pairq"><q>I don't need constant updates. I need to know that if something changes, someone will actually tell me. Right now I only find out by asking.</q><cite>Priya, NRI child</cite></div></div>
+            <div class="theme reveal"><span>05</span><h4>Paying for care takes a detour through a relative</h4><p>Every child already sends money for medical costs, but none could pay directly for a specific test or visit. Money goes through a local relative first, which adds delay.</p>
+              <div class="pairq"><q>My son sends money to my brother, and by the time it reaches me for the test, a week goes.</q><cite>Gopal, parent</cite><q>I just want a “pay for dad's next test” button, not a wire transfer to a relative every time.</q><cite>Vikram, NRI child</cite></div></div>
+            <div class="theme reveal"><span>06</span><h4>Protection and worry feed each other</h4><p>The parent downplays to protect the child. The child can't verify what they hear, so they call more and worry more, but the calls never bring new information. Several children called this <strong>the hardest part of caregiving from abroad</strong>.</p></div>
+          </div>
+
+          <div class="moment reveal">
+            <p class="eyebrow">A moment that stood out</p>
+            <p>In Pair 3's journey-mapping exercise, Meena Devi walked through her last diabetes check-up on the shared screen. Only then did Rakesh, listening from London, learn that her HbA1c test was <strong>two months overdue</strong>. The week before, she had told him it was “under control”. Neither was lying. The format simply never gave either of them a reason to say more.</p>
+            <p class="moment__take">→ Visibility has to be a property of the product, not something either person has to remember to ask for.</p>
+          </div>
+        </section>
+
+        <!-- INSIGHTS -->
+        <section class="block" id="insights">
+          <p class="num">07 — Synthesis</p>
+          <h2>Key insights</h2>
+          <div class="insights">
+            <div class="insight reveal"><span>01</span><h4>Diagnostics, not just doctors, are the bottleneck</h4><p>69% travel 5 km+ for testing, and nearly half of samples leave the village with no turnaround communicated.</p></div>
+            <div class="insight reveal"><span>02</span><h4>Cost and lost income drive delay</h4><p>Over a third skip care specifically to avoid losing a paid workday. Distance is only part of the story.</p></div>
+            <div class="insight reveal"><span>03</span><h4>Reachable by phone, not yet by app</h4><p>68% own a smartphone and 71% use WhatsApp, but only 24% are comfortable in an app alone. The product should be worker-assisted and voice/WhatsApp-first.</p></div>
+            <div class="insight reveal"><span>04</span><h4>Trust is the real onboarding barrier</h4><p>Scam-wariness is specific and reasonable, not general tech-aversion. A known local worker builds trust faster than the child can.</p></div>
+            <div class="insight reveal"><span>05</span><h4>The NRI segment is sizeable and underserved</h4><p>About 1 in 4 households has family abroad already paying for care, and 82% of them want a direct way to check in and pay.</p></div>
+            <div class="insight reveal"><span>06</span><h4>CureBay has a head start on trust</h4><p>41% awareness and 22% usage in its districts, far ahead of private telehealth apps (8%).</p></div>
+          </div>
+        </section>
+
+        <!-- PERSONAS -->
+        <section class="block" id="persona">
+          <p class="num">08 — Personas</p>
+          <h2>Designing for the pair, not two separate users</h2>
+          <p class="reveal">The account holder (who signs up and pays) and the care recipient (whose health is shown) are different people. I modelled them as a connected pair, based on workshop Pair 1.</p>
+          <div class="persona reveal">
+            <div class="persona__who"><div class="persona__avatar">S</div><h4>Sabitri, 64</h4><p>Kalahandi, Odisha · Hypertension</p><p class="persona__bio">The care recipient. Uses WhatsApp video with her son but distrusts unfamiliar apps. Puts chores, cost and what the neighbours think ahead of a “small” trip to town.</p></div>
+            <div><h5>🎯 Needs</h5><ul class="ticks"><li>Care and tests close to home</li><li>A trusted local person to help</li><li>Not to burden or worry her son</li></ul></div>
+            <div><h5>⚠️ Pain points</h5><ul class="crosses"><li>Lab 5–10 km away, open only till 1pm</li><li>Losing a day's work or chores</li><li>Fear of scam apps and calls</li></ul></div>
+          </div>
+          <div class="persona reveal" style="margin-top:1.2rem">
+            <div class="persona__who"><div class="persona__avatar">A</div><h4>Arjun, 34</h4><p>Seattle, USA · Software engineer</p><p class="persona__bio">The account holder. Already pays for his mother's care, and calls often but learns little. Wants to feel useful, not just worried.</p></div>
+            <div><h5>🎯 Needs</h5><ul class="ticks"><li>Know when something changes, without asking</li><li>See diagnosis, prescriptions and results in full</li><li>Pay directly for a specific test or visit</li></ul></div>
+            <div><h5>⚠️ Pain points</h5><ul class="crosses"><li>“I'm fine” can't be verified</li><li>Time-zone delays on every update</li><li>Money routed through relatives takes a week</li></ul></div>
+          </div>
+        </section>
+
+        <!-- JOURNEY -->
+        <section class="block" id="journey">
+          <p class="num">09 — Journey map</p>
+          <h2>A care episode through the NRI child's eyes</h2>
+          <p class="reveal">One health episode across six phases, grounded in the market research, survey and paired workshop. Each column shows what the child does and feels, where it breaks, and where CureBay can close the gap.</p>
+          <div class="jmap-wrap reveal"><table class="jmap">
+            <thead><tr><th></th><th>1 · Symptom noticed</th><th>2 · Deciding to act</th><th>3 · Seeking care &amp; testing</th><th>4 · Diagnosis &amp; treatment</th><th>5 · Recovery &amp; follow-up</th><th>6 · Ongoing management</th></tr></thead>
+            <tbody>
+              <tr class="jm-emo"><th>Emotion</th><td class="e2">uneasy</td><td class="e3">highest distress</td><td class="e2">anxious, waiting</td><td class="e1">partial relief</td><td class="e1">quietly tracking</td><td class="e1">low-grade worry</td></tr>
+              <tr><th>Actions</th><td>Hears something vague on a routine call, or hears nothing at all.</td><td>Tries to gauge severity over the phone; offers to pay or arrange transport remotely.</td><td>Waits for updates; sometimes calls a local relative for a second account.</td><td>Asks the parent to relay the diagnosis; sometimes requests a photo of the prescription.</td><td>Reminds the parent about the follow-up during calls; can't confirm it happened.</td><td>Monitors via periodic calls; budgets money for ongoing costs.</td></tr>
+              <tr class="jm-think"><th>Thinking &amp; feeling</th><td>“Did something happen, or am I imagining it?”</td><td>“I can't tell if I'm overreacting or underreacting from here.”</td><td>“I hate finding out four days later that this already happened.”</td><td>“Finally, something concrete I can act on.”</td><td>“I have to be the one who remembers, from here. That feels backwards.”</td><td>“I want to feel useful, not just worried.”</td></tr>
+              <tr><th>Pain points</th><td>No independent signal; entirely dependent on what's volunteered.</td><td>No way to verify severity; any concern can be waved off with “don't worry”.</td><td>No visibility into the visit while it's happening; time zones delay every update.</td><td>Relayed information loses detail; can't check dosage or instructions.</td><td>No way to confirm a follow-up actually took place.</td><td>Calling more without learning more: worry with no new information.</td></tr>
+              <tr class="jm-opp"><th>Opportunity</th><td>Passive alert if a symptom or visit is logged locally, even a minor one.</td><td>A named local contact the child can reach directly for a second opinion on severity.</td><td>Real-time visit status (“in consultation now”) visible without asking.</td><td>Diagnosis, prescription and doctor's notes shared directly and in full.</td><td>Follow-up completion confirmed automatically, not chased over the phone.</td><td>A standing dashboard + direct-pay option that turns worry into action.</td></tr>
+            </tbody>
+          </table></div>
+          <p class="caption">Scroll sideways on smaller screens →</p>
+        </section>
+
+        <!-- IA -->
+        <section class="block" id="ia">
+          <p class="num">10 — Information architecture</p>
+          <h2>Two surfaces, one family</h2>
+          <p class="reveal">I reverse-engineered the 9 existing CureBay Medicare screens into a site map. The product has two surfaces that share one brand system and footer. A <strong>public marketing site</strong> sells the service to the child, and an <strong>authenticated member portal</strong> handles day-to-day monitoring. Every portal screen has a <strong>member-profile switcher</strong>, so one account holder can follow both parents.</p>
+          <div class="ia reveal">
+            <div class="ia__col"><p class="eyebrow">A · Public / marketing site</p>
+              <div class="ia__node">1. Home (NRI landing page)</div><div class="ia__node">2. Login</div><div class="ia__node">3. Sign up / Add member</div><div class="ia__node">4. Care Plans (pricing)</div></div>
+            <div class="ia__arrow">→</div>
+            <div class="ia__col"><p class="eyebrow">B · Member portal</p>
+              <div class="ia__node ia__node--key">5. Dashboard</div><div class="ia__node">6. My Appointments</div><div class="ia__node">7. Request for Change</div><div class="ia__node ia__node--ghost">8. Health Records <small>(not shown)</small></div><div class="ia__node ia__node--ghost">9. My Schedule <small>(not shown)</small></div></div>
+          </div>
+
+          <h3 class="sub reveal">Key user flows</h3>
+          <div class="flow reveal"><p class="flow__t">Flow 1: a new NRI account holder enrols a parent</p><div class="flow__steps"><span>Home</span><span>Sign up</span><span>Locate e-clinic</span><span>Add member (parent 1)</span><span>Add parent 2 (optional)</span><span>Care plans</span><span>Cart</span><span>Dashboard</span></div></div>
+          <div class="flow reveal"><p class="flow__t">Flow 2: a returning user checks on a parent</p><div class="flow__steps"><span>Login</span><span>Dashboard</span><span>Switch member</span><span>Vitals / Lab reports / Diagnosis</span><span>Request for Change (optional)</span></div></div>
+          <div class="flow reveal"><p class="flow__t">Flow 3: rescheduling an appointment</p><div class="flow__steps"><span>Next-appointment banner</span><span>Request for Change</span><span>Pick date</span><span>Pick time slot</span><span>Submit</span></div></div>
+        </section>
+
+        <!-- SOLUTION -->
+        <section class="block" id="solution">
+          <p class="num">11 — Design solution</p>
+          <h2>From an anxious sign-up to a daily command centre</h2>
+
+          <h3 class="sub reveal">1. NRI landing page</h3>
+          <p class="reveal">Hero message: <em>“Take care of your loved ones, from miles away.”</em> The page is built to turn an anxious, distant child into an account holder. It covers service pillars (General Health, Cardiac Care, Diabetes Care) and previews of the Dashboard, Virtual Consultation and Vitals (“participate in your mother's next consultation”). Trust stats sit above an FAQ that covers shared family accounts, payment and data safety.</p>
+          <div class="trust reveal"><div><b>36</b>e-clinics in Odisha</div><div><b>2,500</b>villages &amp; towns</div><div class="hi"><b>26k</b>happy patients</div><div><b>39</b>specialities</div><div><b>21</b>service providers</div></div>
+
+          <h3 class="sub reveal">2. Onboarding: add a member</h3>
+          <p class="reveal">The first step is <strong>“Check e-clinic near your parent's location”</strong>, so the child sees right away whether care exists in the village. Then they add the parent as a member: name, date of birth, relation, emergency mobile, email and address. A second parent can be added with “+ Add More”. Login offers a <strong>Caregiver / Care Receiver</strong> toggle, because the two roles use the product differently.</p>
+
+          <h3 class="sub reveal">3. Care plans</h3>
+          <p class="reveal">Plans are set up as condition-specific packages, with an annual/monthly toggle and an instalment option to soften the upfront cost.</p>
+          <div class="plans reveal">
+            <div class="plan"><p class="plan__tier">Common package</p><h4>General Health</h4><p class="plan__price">₹530<small>/yr</small></p></div>
+            <div class="plan"><p class="plan__tier">Special package</p><h4>Diabetes Care</h4><p class="plan__price">₹759<small>/yr</small></p></div>
+            <div class="plan"><p class="plan__tier">Special package</p><h4>Heart Health</h4><p class="plan__price">₹759<small>/yr</small></p></div>
+            <div class="plan"><p class="plan__tier">Special package</p><h4>Orthopedics</h4><p class="plan__price">₹759<small>/yr</small></p></div>
+            <div class="plan"><p class="plan__tier">Special package</p><h4>Women's Health</h4><p class="plan__price">₹759<small>/yr</small></p></div>
+          </div>
+          <p class="reveal small">Each plan includes a diagnostic medical record, full-body check-up, exclusive video consults and 24×7 consultation access.</p>
+
+          <h3 class="sub reveal">4. Member dashboard: the command centre</h3>
+          <p class="reveal">The landing page's promise, <em>“your father's health report at your fingertips”</em>, delivered as one scrolling view, scoped to the selected parent.</p>
+          <div class="dash reveal">
+            <div class="dash__top"><span class="chip">👤 Mrs Sabitri ▾</span><span class="chip">❤️ Heart Health · exp. Mar</span><span class="chip">🩸 Diabetic Care</span><span class="chip chip--next">📅 Next: Dr. Ketan · 1 Apr, 4:00pm · Request change</span></div>
+            <div class="dash__grid">
+              <div class="dcard dcard--wide"><p>Blood pressure</p><svg viewBox="0 0 200 60" preserveAspectRatio="none"><polyline points="0,40 30,34 60,38 90,28 120,30 150,22 180,26 200,20" fill="none" stroke="var(--c2)" stroke-width="2"/><polyline points="0,52 30,48 60,50 90,44 120,46 150,40 180,42 200,38" fill="none" stroke="#a78bfa" stroke-width="2"/></svg><small class="stamp">Last updated: today, 9:40am</small></div>
+              <div class="dcard"><p>Heart rate</p><b>78 <small>bpm</small></b></div>
+              <div class="dcard"><p>Health progress</p><b>72%</b></div>
+              <div class="dcard"><p>Lab reports</p><ul><li>Basic Metabolic Panel ⤓</li><li>Lipid Profile ⤓</li><li>Thyroid Test ⤓</li></ul></div>
+              <div class="dcard"><p>Prescription</p><ul><li>Active medicines</li><li>Prescribed-on dates ⤓</li></ul></div>
+              <div class="dcard"><p>Consultations</p><ul><li>Upcoming · Past</li><li>Request for Change</li></ul></div>
+              <div class="dcard"><p>Health diagnosis</p><ul><li>8 body-mapped metrics</li><li>Normal / attention flags</li></ul></div>
+            </div>
+          </div>
+          <div class="features">
+            <div class="feature reveal"><h4>Member switcher on every screen</h4><p>One account, both parents. Care-package chips show what's active and when it expires.</p></div>
+            <div class="feature reveal"><h4>Vitals at a glance</h4><p>BP and SpO2 trend charts, heart rate, weight and a health-progress gauge.</p></div>
+            <div class="feature reveal"><h4>Reports &amp; prescriptions in full</h4><p>Lab reports and prescriptions to view or download, so the child no longer relies on a relayed photo.</p></div>
+            <div class="feature reveal"><h4>Body-map diagnosis</h4><p>8 metrics (liver, lungs, cholesterol, haemoglobin, kidney, vitamin D and more) placed on a body outline, each flagged normal or attention.</p></div>
+            <div class="feature reveal"><h4>Care guidance</h4><p>Health-tip videos, a doctor-set exercise checklist and a 4-week diet plan by meal.</p></div>
+            <div class="feature reveal"><h4>Easy rescheduling</h4><p>A focused Request for Change flow: current appointment shown, calendar, half-hour slots, one submit.</p></div>
+          </div>
+        </section>
+
+        <!-- TESTING -->
+        <section class="block" id="testing">
+          <p class="num">12 — Usability finding</p>
+          <h2>A bug only two people could see</h2>
+          <p class="reveal">In the paired prototype walkthrough, father and son read the same dashboard aloud together. Neither could tell whether the newest blood-pressure point was today's or last month's. Someone with different context would have assumed the opposite, so a solo usability test would almost certainly have missed it.</p>
+          <div class="two-col">
+            <div class="panel reveal"><h4>❌ Before</h4><p>The chart has no clear date axis and no “last updated” label, so a reading could be from today or a month ago.</p></div>
+            <div class="panel panel--good reveal"><h4>✅ After</h4><p>Every vital, chart and data point is stamped with when it's from (“Last updated: today, 9:40am”), with a clear date axis.</p></div>
+          </div>
+        </section>
+
+        <!-- RECOMMENDATIONS -->
+        <section class="block" id="recommendations">
+          <p class="num">13 — Recommendations</p>
+          <h2>What this means for design</h2>
+          <div class="recs">
+            <div class="rec reveal"><span>01</span><div><h4>Make status visible by default, not on request</h4><p>Send an automatic update on any real change (a missed test, a new prescription). This closes the “I only find out by asking” gap.</p></div></div>
+            <div class="rec reveal"><span>02</span><div><h4>Label every data point with when it's from</h4><p>“Last updated” timestamps on all vitals and charts.</p></div></div>
+            <div class="rec reveal"><span>03</span><div><h4>Add direct pay for a specific test or visit</h4><p>Removes the week of delay from cash relayed through a relative.</p></div></div>
+            <div class="rec reveal"><span>04</span><div><h4>Onboard through a known local worker</h4><p>A warm handoff from a recognised Swasthya Mitra, not a cold SMS link. In the sessions, this built trust faster than any amount of explaining from the child.</p></div></div>
+            <div class="rec reveal"><span>05</span><div><h4>An NRI care-bridge tier</h4><p>A paid add-on for family abroad: visit history, vitals and results; pre-pay for tests, consults or medicine; a WhatsApp summary timed to their time zone.</p></div></div>
+            <div class="rec reveal"><span>06</span><div><h4>Visible result-time SLAs</h4><p>Keep sample collection in the village, and tell both patient and family the expected turnaround time.</p></div></div>
+            <div class="rec reveal"><span>07</span><div><h4>Voice- and vernacular-first UX</h4><p>With rural digital literacy near 27%, the Swasthya Mitra network stays the main interaction layer, especially as CureBay expands into Bihar and Jharkhand.</p></div></div>
+            <div class="rec reveal"><span>08</span><div><h4>A named local contact for family abroad</h4><p>A specific, reachable person rather than a generic hotline, so the child can verify what's really happening.</p></div></div>
+          </div>
+        </section>
+
+        <!-- NEXT STEPS -->
+        <section class="block" id="next-steps">
+          <p class="num">14 — Gaps &amp; next steps</p>
+          <h2>Open questions</h2>
+          <ul class="crosses reveal">
+            <li>Checkout and payment after “Add to Cart” still need designing to complete Flow 1.</li>
+            <li>Health Records and My Schedule need confirmed content: a full archive of reports and prescriptions, and a calendar of medicines and appointments.</li>
+            <li>Notification triggers (new report, missed test, appointment reminder) need defining. They are key to the “visible by default” principle.</li>
+            <li>The Login “Next” step (OTP vs password) and a standalone account-creation step, separate from adding a member.</li>
+            <li>Service detail pages behind the homepage “Read More” links.</li>
+          </ul>
+        </section>
+
+        <!-- LEARNINGS -->
+        <section class="block" id="learnings">
+          <p class="num">15 — Reflection</p>
+          <h2>What I learned</h2>
+          <ul class="learn">
+            <li class="reveal">The paired format was itself a finding. Researching both people together caught contradictions and UI ambiguities that a solo patient survey or solo NRI interview each missed. It's worth keeping as a standing research method.</li>
+            <li class="reveal">Layering desk research, a quantitative survey and qualitative workshops let each method check the others, turning assumptions into evidence.</li>
+            <li class="reveal">For low-literacy, high-trust contexts, the best interface is sometimes a person. Design the product around the community health worker, not around them.</li>
+          </ul>
+        </section>
+      </article>
+    </div>
+
+    <a href="dashboard.html" class="next" style="--c1:#0ea5e9;--c2:#22d3ee">
+      <div class="container">
+        <p class="eyebrow">Next case study</p>
+        <h2>Analytics dashboard for small businesses <i>→</i></h2>
+      </div>
+    </a>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> Prashant Gola. Designed &amp; built with care.</p>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+  <div class="cursor" aria-hidden="true"></div>
+  <script src="../assets/script.js"></script>
+</body>
+</html>
