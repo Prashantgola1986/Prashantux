@@ -167,12 +167,12 @@ document.querySelectorAll('.count').forEach(el => {
   function shoot() {
     const fromLeft = Math.random() < .5;
     shooters.push({ x: fromLeft ? Math.random() * w * .5 : w * .5 + Math.random() * w * .5, y: Math.random() * h * .45,
-      vx: (fromLeft ? 1 : -1) * (5 + Math.random() * 3), vy: 2.2 + Math.random() * 1.5, life: 1 });
+      vx: (fromLeft ? 1 : -1) * (2 + Math.random() * 1), vy: .9 + Math.random() * .5, life: 1 });
   }
   function frame(t) {
     const dt = Math.min(50, t - (last || t)); last = t;
     ctx.clearRect(0, 0, w, h);
-    const speed = .35 * dt / 16.7;           // slow, calm forward drift
+    const speed = .07 * dt / 16.7;           // slow, calm forward drift
     for (const st of stars) {
       st.pz = st.z; st.z -= speed * (1 + (w - st.z) / w);
       if (st.z < 1) { Object.assign(st, newStar(false)); st.pz = st.z; continue; }
@@ -184,11 +184,11 @@ document.querySelectorAll('.count').forEach(el => {
       ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke();
       ctx.fillStyle = `rgba(${st.c},${a})`; ctx.beginPath(); ctx.arc(x, y, r * .7, 0, 6.283); ctx.fill();
     }
-    if (t > nextShot) { shoot(); nextShot = t + 2800 + Math.random() * 3500; }
+    if (t > nextShot) { shoot(); nextShot = t + 5000 + Math.random() * 4000; }
     for (let i = shooters.length - 1; i >= 0; i--) {
-      const s = shooters[i]; s.x += s.vx * dt / 16.7; s.y += s.vy * dt / 16.7; s.life -= .009 * dt / 16.7;
+      const s = shooters[i]; s.x += s.vx * dt / 16.7; s.y += s.vy * dt / 16.7; s.life -= .0045 * dt / 16.7;
       if (s.life <= 0) { shooters.splice(i, 1); continue; }
-      const len = 26, tx = s.x - s.vx * len, ty = s.y - s.vy * len;
+      const len = 55, tx = s.x - s.vx * len, ty = s.y - s.vy * len;
       const g = ctx.createLinearGradient(s.x, s.y, tx, ty);
       g.addColorStop(0, `rgba(255,255,255,${.9 * s.life})`); g.addColorStop(.3, `rgba(165,243,252,${.4 * s.life})`); g.addColorStop(1, 'rgba(165,243,252,0)');
       ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
