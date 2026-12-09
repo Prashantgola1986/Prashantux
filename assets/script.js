@@ -151,18 +151,33 @@ document.querySelectorAll('.count').forEach(el => {
   const cv = document.querySelector('.hero__space');
   if (!cv) return;
   const hero = cv.parentElement, ctx = cv.getContext('2d');
-  let w, h, dpr, cx, cy, stars = [], shooters = [], nextShot = 0, visible = true, last = 0;
-  const N = () => Math.round(Math.min(260, (w * h) / 5200));
+  let w, h, dpr, stars = [], shooters = [], nextShot = 0, visible = true, last = 0, sky;
+  const N = () => Math.round(Math.min(320, (w * h) / 4200));
   const tints = ['255,255,255', '200,235,255', '220,205,255'];
-  function newStar(far) {
-    return { x: (Math.random() - .5) * w * 1.6, y: (Math.random() - .5) * h * 1.6,
-      z: far ? Math.random() * w : w, pz: 0, c: tints[(Math.random() * 3) | 0], s: Math.random() * .8 + .5 };
+  function paintGalaxy() {                 // a still, soft galaxy band drawn once
+    sky = document.createElement('canvas'); sky.width = w * dpr; sky.height = h * dpr;
+    const g = sky.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.save(); g.translate(w * .5, h * .5); g.rotate(-.35);
+    const blobs = [['124,92,255', .10], ['34,211,238', .07], ['236,72,153', .05]];
+    for (let i = 0; i < 70; i++) {
+      const [c, a] = blobs[i % 3], x = (Math.random() - .5) * w * 1.5, y = (Math.random() - .5) * h * .22, r = 40 + Math.random() * 110;
+      const rg = g.createRadialGradient(x, y, 0, x, y, r);
+      rg.addColorStop(0, `rgba(${c},${a})`); rg.addColorStop(1, `rgba(${c},0)`);
+      g.fillStyle = rg; g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fill();
+    }
+    for (let i = 0; i < 900; i++) {          // fine star dust along the band
+      const x = (Math.random() - .5) * w * 1.5, y = (Math.random() + Math.random() + Math.random() - 1.5) * h * .1;
+      g.fillStyle = `rgba(255,255,255,${Math.random() * .35})`; g.fillRect(x, y, .8, .8);
+    }
+    g.restore();
   }
   function size() {
     dpr = Math.min(devicePixelRatio || 1, 2);
-    w = hero.clientWidth; h = hero.clientHeight; cx = w / 2; cy = h / 2;
+    w = hero.clientWidth; h = hero.clientHeight;
     cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    stars = Array.from({ length: N() }, () => newStar(true));
+    stars = Array.from({ length: N() }, () => ({ x: Math.random() * w, y: Math.random() * h,
+      r: Math.random() * 1.1 + .3, c: tints[(Math.random() * 3) | 0], p: Math.random() * 6.283, sp: .0004 + Math.random() * .0009 }));
+    paintGalaxy();
   }
   function shoot() {
     const fromLeft = Math.random() < .5;
@@ -172,17 +187,10 @@ document.querySelectorAll('.count').forEach(el => {
   function frame(t) {
     const dt = Math.min(50, t - (last || t)); last = t;
     ctx.clearRect(0, 0, w, h);
-    const speed = .07 * dt / 16.7;           // slow, calm forward drift
-    for (const st of stars) {
-      st.pz = st.z; st.z -= speed * (1 + (w - st.z) / w);
-      if (st.z < 1) { Object.assign(st, newStar(false)); st.pz = st.z; continue; }
-      const k = 140 / st.z, x = cx + st.x * k, y = cy + st.y * k;
-      if (x < -20 || x > w + 20 || y < -20 || y > h + 20) { Object.assign(st, newStar(false)); st.pz = st.z; continue; }
-      const pk = 140 / st.pz, px = cx + st.x * pk, py = cy + st.y * pk;
-      const near = 1 - st.z / w, a = Math.min(1, .15 + near * 1.1), r = Math.max(.35, near * 2.1 * st.s);
-      ctx.strokeStyle = `rgba(${st.c},${a * .6})`; ctx.lineWidth = r;
-      ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke();
-      ctx.fillStyle = `rgba(${st.c},${a})`; ctx.beginPath(); ctx.arc(x, y, r * .7, 0, 6.283); ctx.fill();
+    ctx.drawImage(sky, 0, 0, w, h);
+    for (const st of stars) {                // still stars with a gentle twinkle
+      const a = .35 + .55 * (.5 + .5 * Math.sin(st.p + t * st.sp));
+      ctx.fillStyle = `rgba(${st.c},${a})`; ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, 6.283); ctx.fill();
     }
     if (t > nextShot) { shoot(); nextShot = t + 5000 + Math.random() * 4000; }
     for (let i = shooters.length - 1; i >= 0; i--) {
