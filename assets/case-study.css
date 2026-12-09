@@ -439,3 +439,12 @@ td strong { color: var(--text); }
 /* Fit-to-width images (personas, empathy maps) */
 .jimg--fit img { min-width: 0; }
 .theme .small { color: var(--muted); margin: .3rem 0 .6rem; }
+
+/* Visual design boards (Pioneer) */
+.vd-board { background: #8e9aa6; border-radius: 14px; padding: 18px; margin: .6rem 0 1rem; overflow-x: auto; }
+.vd-board .jimg img { width: 100%; min-width: 0; height: auto; display: block; border-radius: 8px; }
+.vd-board--sm { max-width: 520px; }
+.vd-pair { display: grid; grid-template-columns: 1fr 2fr; gap: 1.2rem; align-items: start; }
+.vd-pair > div { min-width: 0; }
+.vd-pair .vd-board .jimg img { max-height: 420px; width: auto; max-width: 100%; margin: 0 auto; }
+@media (max-width: 700px) { .vd-pair { grid-template-columns: 1fr; } .vd-board { padding: 10px; } .vd-board:not(.vd-board--sm) .jimg img { min-width: 640px; } .vd-pair .vd-board .jimg img { min-width: 0; } }
