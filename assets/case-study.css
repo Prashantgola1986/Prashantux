@@ -393,3 +393,11 @@ td strong { color: var(--text); }
   .wfs { grid-template-columns: 1fr; } .wf--tall { grid-row: auto; }
   .ds { grid-template-columns: 1fr; }
 }
+
+/* Journey map images */
+.jlegend { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0 .5rem; }
+.jlegend span { font-size: .78rem; font-weight: 600; padding: .4rem .7rem; border-radius: 6px; background: #1d1b1b; border: 1px solid var(--border); }
+.jimg-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid var(--border); background: #fff; margin: .6rem 0 1rem; }
+.jimg { position: relative; display: block; }
+.jimg img { width: 100%; min-width: 760px; display: block; }
+.jimg:hover .shot__zoom { opacity: 1; }
