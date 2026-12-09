@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Zebra: symptom tracking for people in cancer treatment — UX case study · Prashant Gola</title>
+  <meta property="og:image" content="https://prashantgola1986.github.io/prashantux/assets/zebra/thumbnail.webp" />
+  <meta name="description" content="UX case study: Project Zebra, a mobile app and wearable bio-sensor that helps people going through cancer treatment log daily symptoms (PRO-CTCAE), stay connected to their care team and avoid unnecessary ER visits." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="../assets/case-study.css" />
+</head>
+<body class="cs" style="--c1:#276DCA;--c2:#6fa6ee">
+  <div class="progress" aria-hidden="true"></div>
+  <header class="nav" id="top">
+    <div class="container nav__inner">
+      <a href="../index.html" class="logo">Prashant<span>.</span></a>
+      <button class="nav__toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+      <nav class="nav__links">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#process">Process</a>
+        <a href="../index.html#contact" class="btn btn--small">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="cs-hero">
+      <div class="container">
+        <a href="../index.html#work" class="back link"><i>←</i> All case studies</a>
+        <p class="eyebrow reveal">Healthtech · Oncology · Mobile app + wearable</p>
+        <h1 class="cs-hero__title reveal">Project Zebra: helping people in cancer treatment track symptoms, not worry about them</h1>
+        <p class="cs-hero__sub reveal">Zebra is a <strong>cancer-patient symptom management app</strong> that works with a <strong>wearable bio-sensor</strong>. Patients log the side effects of chemotherapy and other treatment every day, their care team sees them early, and fewer problems turn into <strong>emergency-room visits</strong>, which also lowers the cost of treatment. I designed the experience end to end, from research and IA to wireframes, the visual system, symptom icons and in-app surveys.</p>
+        <div class="cs-cover cs-cover--photo reveal"><img src="../assets/zebra/thumbnail.webp" alt="Project Zebra: dashboard and symptom detail screens of the cancer-patient symptom tracking app" /></div>
+      </div>
+    </section>
+
+    <section class="cs-meta" id="overview">
+      <div class="container meta meta--role">
+        <div class="meta__role"><p class="eyebrow">Role</p><div class="role-pills"><span>UX Research</span><span>Information Architecture</span><span>Interaction Design</span><span>Visual Design</span><span>Iconography</span><span>Accessibility</span></div></div>
+        <div><p class="eyebrow">Methods</p><p>Secondary research (patient interviews), personas, journey mapping, IA, task flows, concept exploration, wireframes, icon iterations with stakeholders</p></div>
+        <div><p class="eyebrow">Platform</p><p>Mobile app (patients) + smartwatch bio-sensor · in-app PRO-CTCAE, QUEST 2.0 and MAUQ questionnaires</p></div>
+      </div>
+    </section>
+
+    <div class="container cs-layout">
+      <aside class="toc"><p class="eyebrow">Contents</p>
+        <a href="#context">Context</a><a href="#research">Research</a><a href="#persona">Personas</a><a href="#journey">User journey</a><a href="#ia">Information architecture</a><a href="#flows">Main tasks &amp; flows</a><a href="#concepts">Concepts</a><a href="#wireframes">Wireframes</a><a href="#visual">Visual design system</a><a href="#icons">Symptom icons</a><a href="#screens">Final screens</a><a href="#validation">Validation &amp; learnings</a>
+      </aside>
+
+      <article class="cs-body">
+
+        <!-- CONTEXT -->
+        <section class="block" id="context">
+          <p class="num">01 — Context</p>
+          <h2>Everyday symptoms, managed at home</h2>
+          <p class="lead reveal">Cancer treatment such as chemotherapy, radiation, immunotherapy and targeted therapy comes with side effects: nausea, vomiting, fatigue, pain, breathlessness, blurry vision and more. When these aren't reported early, they escalate, and patients end up in the ER.</p>
+          <p class="reveal">Zebra gives patients a simple daily routine: answer a short symptom checklist, wear the bio-sensor, and know help is one tap away. The care team gets consistent patient-reported outcomes (ePRO) instead of half-remembered symptoms at the next appointment.</p>
+          <div class="jimg-wrap reveal"><a class="jimg jimg--fit" href="../assets/zebra/cover.webp" data-lightbox><img src="../assets/zebra/cover.webp" alt="Project Zebra cover: the app dashboard on a phone next to the paired smartwatch" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a></div>
+          <p class="small reveal" style="text-align:center;margin-bottom:1.4rem">The project cover: the phone app (“Hello, Mary!” dashboard) and the paired smartwatch bio-sensor that work together.</p>
+          <div class="bigstats">
+            <div class="bigstat reveal"><strong>20+</strong><span>files and study documents received</span></div>
+            <div class="bigstat reveal"><strong>4</strong><span>personas: 2 patients, 1 oncologist, 1 nurse</span></div>
+            <div class="bigstat reveal"><strong>6</strong><span>main tasks mapped into flows</span></div>
+            <div class="bigstat reveal"><strong>1</strong><span>information architecture, max. 3 levels deep</span></div>
+          </div>
+        </section>
+
+        <!-- RESEARCH -->
+        <section class="block" id="research">
+          <p class="num">02 — Research</p>
+          <h2>Starting from what patients already told us</h2>
+          <p class="reveal">We began with secondary research. As part of the <strong>Study to Improve Symptom Tracking, Engagement and Monitoring after Initiating Chemotherapy (SISTEMIC)</strong>, <strong>nineteen patients</strong> were interviewed in 2018 about their symptoms during chemotherapy, how they communicate with providers, their experience with a symptom-monitoring app, and their impressions of three bio-sensors. Their answers told us what the app had to do and how it had to feel.</p>
+          <div class="jimg-wrap reveal"><a class="jimg jimg--fit" href="../assets/zebra/research-sistemic.webp" data-lightbox><img src="../assets/zebra/research-sistemic.webp" alt="SISTEMIC qualitative summary report used as secondary research" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a></div>
+          <p class="small reveal" style="text-align:center;margin-bottom:1.4rem">The SISTEMIC qualitative summary report was our main research input.</p>
+          <div class="themes">
+            <div class="theme reveal"><span>01</span><h4>Symptoms are hard to recall</h4><p>At appointments, patients struggled to explain and remember what they felt over the last few days, so a quick daily log matters more than a detailed one.</p></div>
+            <div class="theme reveal"><span>02</span><h4>Vision and energy are limited</h4><p>Blurry vision and fatigue are common side effects. Long, text-heavy pages are hard to read, so type had to be larger and screens lighter.</p></div>
+            <div class="theme reveal"><span>03</span><h4>Alerts can create anxiety</h4><p>Some patients worry when an app shows alerts. Tone, colour and imagery had to be calm, positive and never graphic.</p></div>
+            <div class="theme reveal"><span>04</span><h4>The sensor must disappear</h4><p>Patients didn't want the wearable noticed by colleagues, and needed pairing and battery status to be obvious without fiddling.</p></div>
+          </div>
+        </section>
+
+        <!-- PERSONAS -->
+        <section class="block" id="persona">
+          <p class="num">03 — Personas</p>
+          <h2>Four people the app had to work for</h2>
+          <p class="reveal">From the study documents we created four personas. Two are patients: <strong>Mary Thomas</strong> represents older users and <strong>Matthew Parker</strong> represents tech-savvy users. Two are clinicians who act on the data: an oncologist and an oncology nurse. Most of our design decisions were made with accessibility and ease of use for Mary in mind.</p>
+          <div class="pcards">
+            <div class="pcard reveal"><div class="pcard__photo"><span style="background:#276DCA">MT</span></div><div class="pcard__body">
+              <p class="pcard__label" style="color:#276DCA !important">Persona 01 · Patient (older user)</p><p class="pcard__name">Mary Thomas, 67</p><p class="pcard__sub">Retired floor manager · Recently diagnosed with breast cancer, last stage · Co-morbidity: diabetes · Chemotherapy + targeted therapy · Owns a smartphone, pays bills online</p>
+              <div class="pcard__grid"><p><b>Motivations</b><br>Get help from a verified source; no need to remember symptoms before visiting the physician; most queries answered almost instantly; avoid paying for unnecessary ER visits; seeing progress daily makes her more hopeful.</p><p><b>Pain points</b><br>Managing side effects of several medicines; feels lost and doesn’t know how to get help; can’t explain all her symptoms at the doctor’s; worries when the app shows alerts; doesn’t understand medical terms; blurry vision makes long text pages hard to read.</p><p><b>Opportunities</b><br>Empower patients at home to manage low-to-moderate symptoms; train them to understand the app; a personal care experience that builds trust; reduce cognitive load by tracking progress and reflecting it back regularly.</p></div>
+              <p class="pcard__quote">“I feel very anxious before my appointments and tend to worry unnecessarily.”</p></div></div>
+
+            <div class="pcard reveal"><div class="pcard__photo"><span style="background:#3f8a8c">MP</span></div><div class="pcard__body">
+              <p class="pcard__label" style="color:#3f8a8c !important">Persona 02 · Patient (tech-savvy)</p><p class="pcard__name">Matthew Parker, 39</p><p class="pcard__sub">Social media manager · Diagnosed with lung cancer a year ago, second stage · Chemotherapy · Owns a smartphone, smartwatch, iPad and laptop</p>
+              <div class="pcard__grid"><p><b>Motivations</b><br>Doesn’t need to browse the web about symptoms; is aware of his health progress and prepared for the next steps; shares symptoms easily without writing them down; feels good contributing to research.</p><p><b>Pain points</b><br>A symptom tool shouldn’t block his daily routine; has to remember to take the sensor off to swim; doesn’t want the sensor noticed at work; asks why he should log on days with no symptoms; dislikes too many notifications.</p><p><b>Opportunities</b><br>Calm information and relevant links; an empathetic tone; skip logic such as “Do you have any symptoms for the day?”; clear symptom icons with labels; a waterproof sensor; a fast, intuitive input.</p></div>
+              <p class="pcard__quote">“I just want to get on with my life and not have to worry about my disease or treatment.”</p></div></div>
+
+            <div class="pcard reveal"><div class="pcard__photo"><span style="background:#c98a2c">AS</span></div><div class="pcard__body">
+              <p class="pcard__label" style="color:#c98a2c !important">Persona 03 · Oncologist</p><p class="pcard__name">Dr. Andrew Scott, 58</p><p class="pcard__sub">Oncologist, MD and PhD in Oncology · Interested in technology in healthcare · Uses a smartphone, smartwatch and laptop</p>
+              <div class="pcard__grid"><p><b>Motivations</b><br>Full knowledge of patients before consulting them; faster, efficient consultations; fewer ER visits; better symptom management; more time for patients and for himself; a transparent system that builds trust.</p><p><b>Pain points</b><br>Overworked tracking too many patients; balancing online and face-to-face consultations; information overload; patients who worry unnecessarily; prioritising critical patients; not sure what to do about false alerts.</p><p><b>Opportunities</b><br>Prepare next steps for patients; see a patient’s full history and treatment plan progress at a glance; symptom tracking and shareable reports.</p></div>
+              <p class="pcard__quote">“I want to make the lives of my patients and my staff easier.”</p></div></div>
+
+            <div class="pcard reveal"><div class="pcard__photo"><span style="background:#7b6cb3">JF</span></div><div class="pcard__body">
+              <p class="pcard__label" style="color:#7b6cb3 !important">Persona 04 · Oncology nurse</p><p class="pcard__name">Julia Fernandes, 32</p><p class="pcard__sub">Oncology nurse, BSN · Tech-savvy: smartphone, smartwatch and tablet · Most transactions online</p>
+              <div class="pcard__grid"><p><b>Motivations</b><br>Quick access to patient data without relying on memory; fewer ER visits; answering patient queries quickly; alerting critical patients and preparing for their ER visits.</p><p><b>Pain points</b><br>Overwhelmed by the number of patients; too much information; calming patients who panic about small things; checking ePRO progress every day is a big task; mediating between doctor and patient.</p><p><b>Opportunities</b><br>Manage alerts and symptoms; check ePRO adherence; create patient reports; track patient progress and check with the doctor on next steps.</p></div>
+              <p class="pcard__quote">“They (patients) just need to know that they are not alone in their journey.”</p></div></div>
+
+          </div>
+          <div class="row2 reveal">
+            <a class="wfc__img" href="../assets/zebra/persona-mary.webp" data-lightbox><img src="../assets/zebra/persona-mary.webp" alt="Persona sheet: Mary Thomas, 67" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <a class="wfc__img" href="../assets/zebra/persona-matthew.webp" data-lightbox><img src="../assets/zebra/persona-matthew.webp" alt="Persona sheet: Matthew Parker, 39" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <a class="wfc__img" href="../assets/zebra/persona-andrew.webp" data-lightbox><img src="../assets/zebra/persona-andrew.webp" alt="Persona sheet: Dr. Andrew Scott, oncologist" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <a class="wfc__img" href="../assets/zebra/persona-julia.webp" data-lightbox><img src="../assets/zebra/persona-julia.webp" alt="Persona sheet: Julia Fernandes, oncology nurse" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+          </div>
+          <p class="small reveal" style="text-align:center;margin-bottom:2rem">The original persona sheets. Each shows background, personality and technology-usage sliders, pain points, motivations, opportunities and, for patients, their main symptoms (e.g. Mary: blurry vision, anxiety, depression, joint pain, fatigue, nausea; Matthew: shortness of breath, rashes, chest pain, cough).</p>
+        </section>
+
+        <!-- JOURNEY -->
+        <section class="block" id="journey">
+          <p class="num">04 — User journey</p>
+          <h2>Seven stages, from diagnosis to assessment</h2>
+          <p class="reveal">The journey map follows a patient from diagnosis to the physician’s assessment, with the personas involved at each stage (top row) and the patient’s emotions (bottom row). It showed us where the app enters the story and which feelings it must answer.</p>
+          <div class="jimg-wrap reveal"><a class="jimg jimg--fit" href="../assets/zebra/user-journey.webp" data-lightbox><img src="../assets/zebra/user-journey.webp" alt="User journey: personas, seven journey stages and patient emotions" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a></div>
+          <div class="table-wrap reveal"><table>
+            <thead><tr><th>Stage</th><th>What happens</th><th>Patient emotion</th></tr></thead>
+            <tbody>
+              <tr><td>Diagnosis</td><td>Patient is diagnosed with cancer</td><td>Scared, stressed</td></tr>
+              <tr><td>Treatment plan</td><td>Radiation, chemotherapy, immunotherapy, medications; app + bio-sensor for symptom management</td><td>Anxiety, concerned, confused</td></tr>
+              <tr><td>Patient’s research</td><td>Family and friends, second opinion, online info and social platforms; out-of-pocket cost and insurance</td><td>Confused, irritated, curious, surprise</td></tr>
+              <tr><td>Decision</td><td>Patient agrees to symptom management with app + bio-sensor</td><td>Convinced, optimistic, apprehension</td></tr>
+              <tr><td>Onboard</td><td>Brief on how symptom management works; set up the app and sensor; T&amp;C and consent</td><td>Anxiety, stressed</td></tr>
+              <tr><td>Monitoring</td><td>Everyday ePRO entry; look up next steps; check alerts and seek help</td><td>Irritated, depressed, fear</td></tr>
+              <tr><td>Assessment</td><td>Physicians decide the next steps</td><td>–</td></tr>
+            </tbody>
+          </table></div>
+          <div class="hmw reveal"><span>What the journey told us</span><p><strong>Onboarding and daily monitoring are the two moments the app owns, and both are full of anxiety, stress and fatigue.</strong> So onboarding had to be guided and finite, and the daily entry had to take a minute, give positive feedback (“Thank you…”) and never feel like a chore.</p></div>
+        </section>
+
+        <!-- IA -->
+        <section class="block" id="ia">
+          <p class="num">05 — Information architecture</p>
+          <h2>Open, simple and never more than three levels deep</h2>
+          <p class="reveal">Based on our discussions and the studies, we created the information architecture. The main idea was to keep navigation <strong>open and simple</strong> and <strong>not exceed three levels</strong>, because many patients are older, tired or have blurry vision.</p>
+          <div class="jimg-wrap reveal"><a class="jimg jimg--fit" href="../assets/zebra/ia.webp" data-lightbox><img src="../assets/zebra/ia.webp" alt="Project Zebra information architecture v4.0" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a></div>
+          <div class="wfc__text reveal" style="margin:1rem 0 2rem"><h4>Reading the IA (v4.0)</h4><ol>
+            <li><b>Entry flow:</b> Splash → Sign up / first-time login (account creation, terms of service with consent and legal) → Login, with Account recovery → <b>Bio-sensor pairing</b> → <b>Set symptom entry reminder</b> → Emergency advisory message.</li>
+            <li><b>Level 1 · Dashboard:</b> one landing page for symptom adherence and input, bio-sensor status, notifications and help/support details.</li>
+            <li><b>Level 2 · Profile:</b> patient profile management, my devices, symptom entry reminder, T&amp;C and privacy.</li>
+            <li><b>Level 2 · Notifications / alerts:</b> symptom entry reminders and app feedback requests.</li>
+            <li><b>Level 2 · Symptoms entry:</b> primary symptoms, optional (other) symptoms and EDIP.</li>
+            <li><b>Level 2 · Support / help:</b> local clinic info, tech support, replace a faulty bio-sensor and view the emergency advisory message.</li>
+            <li><b>Level 3:</b> wearable troubleshooting (Bluetooth pairing, reachable from the dashboard or a notification) and symptom attributes (frequency and severity).</li>
+          </ol></div>
+        </section>
+
+        <!-- FLOWS -->
+        <section class="block" id="flows">
+          <p class="num">06 — Main tasks &amp; flows</p>
+          <h2>Six main tasks, mapped step by step</h2>
+          <p class="reveal">Next we listed every main task a user performs and drew a flow for each. Concepts and wireframes were built from these tasks.</p>
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/zebra/main-tasks.webp" data-lightbox><img src="../assets/zebra/main-tasks.webp" alt="Main tasklist: onboarding, first-time login, set-up, device pairing, dashboard, symptom entry, profile, notification, help" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Main tasklist</h4><ol><li><b>Onboarding:</b> a link is shared with patients, who are helped with set-up and shown how to use the app and why it helps.</li><li><b>First-time login:</b> log in with the registered email or phone number and set a password.</li><li><b>Set-up:</b> add a PIN, fingerprint or face recognition after the first login.</li><li><b>Device pairing:</b> the sensor pairs automatically; if the connection drops, a step-by-step flow re-pairs it.</li><li><b>Dashboard</b> is the main landing page: symptom management, notifications, sensor status and quick help.</li><li><b>Symptom entry, profile, notifications and help/support</b> complete the six task areas.</li></ol></div>
+          </div>
+
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/zebra/flow-admin-onboarding.webp" data-lightbox><img src="../assets/zebra/flow-admin-onboarding.webp" alt="Flow: doctor, nurse or admin onboarding a patient" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Clinic side · Onboarding a patient</h4><ol><li>A doctor, nurse or admin <b>adds or edits the patient</b> in the system.</li><li>They <b>add, edit and map the bio-sensor</b> to that patient.</li><li>The system <b>generates a QR code</b> for the bio-sensor.</li><li>The patient receives an <b>email with a link and the QR code</b>, which starts their first login.</li></ol></div>
+          </div>
+
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/zebra/flow-first-login.webp" data-lightbox><img src="../assets/zebra/flow-first-login.webp" alt="Flow: patient first-time login" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Patient · First-time login</h4><ol><li>Open the registered email or SMS and <b>tap the link</b> to download the app.</li><li>On the splash screen, <b>scan the QR code</b> received, then enter user ID and password.</li><li><b>Accept T&amp;C and consent</b>, set a new password and verify with a <b>6-digit OTP</b> by SMS (with Resend OTP).</li><li>Log in with the new password and optionally <b>add a fingerprint</b>, used when the app times out.</li><li>Finish with <b>bio-sensor pairing</b> and the <b>emergency advisory message</b>, then land on the dashboard.</li></ol></div>
+          </div>
+
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/zebra/flow-symptom-entry.webp" data-lightbox><img src="../assets/zebra/flow-symptom-entry.webp" alt="Flow: symptoms entry and edit" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Patient · Symptoms entry / edit</h4><ol><li>Entry starts from a <b>push notification</b> or the dashboard (L1) into the symptom management screen (L2).</li><li><b>New entry:</b> select symptoms → add frequency and severity → final summary confirmation.</li><li><b>Edit:</b> show the whole list with previous selections → add or remove symptoms → update frequency and severity.</li><li>Every path ends with <b>positive messaging</b> (“Thank you…”) so logging feels rewarding.</li></ol></div>
+          </div>
+
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/zebra/flow-profile.webp" data-lightbox><img src="../assets/zebra/flow-profile.webp" alt="Flow: profile management" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Patient · Profile management</h4><ol><li><b>Profile information:</b> name, ID, diagnosis, phone, email and address.</li><li><b>Bio-sensor:</b> device ID and device name.</li><li><b>Symptom reminder:</b> set or edit hours, minutes and days.</li><li><b>Patient treatment plan</b> available as a PDF.</li></ol></div>
+          </div>
+
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/zebra/flow-notifications.webp" data-lightbox><img src="../assets/zebra/flow-notifications.webp" alt="Flow: notifications and help and support" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Patient · Notifications &amp; help</h4><ol><li><b>Notifications:</b> a push for symptom entry goes straight to the symptom entry screen; app feedback requests also arrive here.</li><li><b>Help &amp; support</b> (from the dashboard): local clinic info, tech support, replacing a faulty bio-sensor and the emergency advisory message.</li></ol></div>
+          </div>
+
+          <div class="row2 reveal"><a class="wfc__img" href="../assets/zebra/flow-help.webp" data-lightbox><img src="../assets/zebra/flow-help.webp" alt="Flow: help and support" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a><a class="wfc__img" href="../assets/zebra/journey-maps.webp" data-lightbox><img src="../assets/zebra/journey-maps.webp" alt="Journey maps: first-time login and symptoms entry/exit" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a></div>
+          <p class="small reveal" style="text-align:center;margin-bottom:2rem">Left: the help &amp; support flow. Right: the first-time login and symptoms entry/exit journey maps, as presented in the case study.</p>
+        </section>
+
+        <!-- CONCEPTS -->
+        <section class="block" id="concepts">
+          <p class="num">07 — Concepts</p>
+          <h2>Exploring navigation, dashboard and logging</h2>
+          <p class="reveal">Before committing, we explored alternatives for the three decisions that shape the app most.</p>
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/zebra/concept-navigation.webp" data-lightbox><img src="../assets/zebra/concept-navigation.webp" alt="Navigation concepts: floating CTA, bottom navigation, hamburger plus floating CTA" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Navigation concepts</h4><ol><li><b>Floating CTA:</b> profile and support in the header, notifications top-right and one floating “+ Symptom” button.</li><li><b>Bottom navigation:</b> Home, Symptoms, Support and Profile tabs, with notifications in the header.</li><li><b>Hamburger + floating CTA:</b> everything else behind a menu, with a single floating “+ Symptoms” action.</li><li><b>Direction:</b> logging symptoms is <em>the</em> task, so it got the most prominent action. Hiding items behind a hamburger was risky for older users.</li></ol></div>
+          </div>
+
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/zebra/concept-dashboard.webp" data-lightbox><img src="../assets/zebra/concept-dashboard.webp" alt="Dashboard concepts: hybrid and floating CTA" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Dashboard concepts</h4><ol><li><b>Hybrid:</b> a week strip at the top, cards for today’s symptoms, sensor status and help, with a bottom navigation bar.</li><li><b>Floating CTA:</b> the same cards with a floating “Today’s symptoms” button instead of tabs.</li><li>Both put the <b>symptom log week view</b> first, so patients see their adherence at a glance.</li><li>The final dashboard combined the card layout with an in-card <b>Add Symptoms</b> button.</li></ol></div>
+          </div>
+
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/zebra/concept-logging.webp" data-lightbox><img src="../assets/zebra/concept-logging.webp" alt="Symptom logging concepts: scrollable list vs grouped wizard" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Symptom logging concepts</h4><ol><li><b>Scrollable symptoms list:</b> all symptoms in one list with Y / N toggles and an “Answered 2/15” counter; tapping Yes opens frequency and severity.</li><li><b>Grouped symptoms, wizard approach:</b> symptoms grouped into steps with a progress indicator and large tiles.</li><li>We chose the <b>scrollable list</b>: one screen, no hidden steps, a visible counter and it can be edited later. This was simpler for tired patients than a multi-step wizard.</li></ol></div>
+          </div>
+
+        </section>
+
+        <!-- WIREFRAMES -->
+        <section class="block" id="wireframes">
+          <p class="num">08 — Wireframes</p>
+          <h2>Low-fidelity wireframes for the key flows</h2>
+          <p class="reveal">I drew low-fidelity wireframes based on the final screens to agree on structure and behaviour before visual design. The numbered callouts on each frame match the notes beside it. Tap a frame to view it full size.</p>
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/zebra/wf-onboarding.webp" data-lightbox><img src="../assets/zebra/wf-onboarding.webp" alt="Wireframe: patient registration and OTP plus create password" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Onboarding · Registration &amp; verification</h4><ol><li>A single <b>registration form</b> for name, date of birth, address, email and mobile number.</li><li><b>Confirm email</b> and <b>confirm mobile</b> fields catch typos, because these details can’t be changed later.</li><li>A clear <b>warning</b> above the button: “The information can not be changed later.”</li><li>One primary action: <b>Register</b>. An activation token is then emailed and expires in 60 minutes.</li><li><b>6-digit OTP</b> with a resend timer (3:00) and attempts remaining (5).</li><li><b>Create password</b> lists the rules up front (8–15 characters, upper, lower, number, special) with a live strength meter.</li><li>Optional <b>Face ID / fingerprint</b> login so patients don’t need to remember the password every time.</li></ol></div>
+          </div>
+
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/zebra/wf-pairing.webp" data-lightbox><img src="../assets/zebra/wf-pairing.webp" alt="Wireframe: bio-sensor pairing and personal set-up" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Set-up · Sensor pairing &amp; personalisation</h4><ol><li>A picture of the watch and one instruction: <b>confirm the 4-digit Watch ID</b> shown in the Zebra smartwatch app.</li><li>Watch IDs listed as <b>large radio rows</b>, easy to tap and compare.</li><li><b>Pair</b> as the primary action; <b>Skip</b> lets patients finish set-up and pair later from the dashboard.</li><li><b>Treatment start date</b> with a simple month, day and year picker.</li><li><b>Symptom entry reminder</b>: time plus days of the week, so the daily nudge fits the patient’s routine.</li><li><b>Pick your emoji</b>: a friendly avatar instead of a photo, making the app feel personal, not clinical.</li><li>The <b>emergency advisory message</b> is shown before the dashboard, so patients know when to call their care team or 911.</li></ol></div>
+          </div>
+
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/zebra/wf-dashboard.webp" data-lightbox><img src="../assets/zebra/wf-dashboard.webp" alt="Wireframe: dashboard online and offline" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Dashboard · Online and offline</h4><ol><li>A <b>personal greeting</b>; offline mode adds a banner explaining the phone isn’t connected.</li><li><b>Symptom log week strip</b>: ✓ logged, ✕ missed, so adherence is visible without opening anything. View opens the calendar.</li><li><b>Sensor status</b> (connected and battery, or not paired with a Pair button) next to <b>Emergency</b> and <b>Study &amp; tech support</b>.</li><li><b>Today’s symptoms</b>: empty with an Add Symptoms button, or chips for symptoms already logged, with Add/Edit.</li><li>The <b>upcoming reminder</b> time with a quick Edit.</li></ol></div>
+          </div>
+
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/zebra/wf-checklist.webp" data-lightbox><img src="../assets/zebra/wf-checklist.webp" alt="Wireframe: symptom checklist start and answered" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Symptoms entry · Checklist</h4><ol><li>A one-line instruction: select ‘no’ or ‘yes’ for all <b>15 symptoms</b> in the past 24 hours.</li><li>Each symptom is a row with a <b>pictogram, plain-language name and ✕ / ✓</b> buttons.</li><li>The list scrolls; all symptoms sit on one screen, so there are no hidden steps.</li><li>A floating <b>“Answered 0/15” counter</b> shows progress.</li><li>Selecting ✓ opens the detail modal; the answers then show as <b>chips</b> (e.g. “Almost constantly · Very severe”).</li><li>Chosen answers stay <b>filled</b>, so the list doubles as a summary.</li><li><b>Other symptoms</b> in the last 24 hours (sweating, swelling, blurry vision…) are added as chips.</li><li><b>Submit</b> appears when every question is answered.</li></ol></div>
+          </div>
+
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/zebra/wf-symptom-detail.webp" data-lightbox><img src="../assets/zebra/wf-symptom-detail.webp" alt="Wireframe: symptom detail modal, incomplete and complete" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Symptoms entry · Frequency &amp; severity</h4><ol><li>The symptom’s <b>pictogram and name</b> confirm what the patient is answering about.</li><li><b>Frequency:</b> “In the last 24 hours, how OFTEN…?” Never → Almost constantly.</li><li><b>Severity:</b> “What was the SEVERITY at its WORST?” None → Very severe.</li><li><b>Done stays disabled</b> until both questions are answered.</li><li>Same modal, now complete: both selections are filled.</li><li>The selected frequency is highlighted.</li><li>The selected severity is highlighted.</li><li><b>Done is enabled</b> and returns to the checklist.</li></ol></div>
+          </div>
+
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/zebra/wf-profile-log.webp" data-lightbox><img src="../assets/zebra/wf-profile-log.webp" alt="Wireframe: profile and symptom log calendar" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Profile &amp; symptom log</h4><ol><li><b>Profile header</b>: name, phone and email, with Logout at the top.</li><li><b>Change password</b> in one tap.</li><li><b>Sensor</b> model and pairing status.</li><li><b>Reminder</b> time with an on/off toggle.</li><li><b>Biometric login</b> toggle, plus the emoji choice.</li><li><b>Informed consent</b> and <b>HIPAA authorization</b> are always available.</li><li><b>Symptom log calendar</b>: each day marked logged or missed; tap a day to see it.</li><li>The <b>day detail</b> lists that day’s symptoms with frequency and severity, plus Edit.</li></ol></div>
+          </div>
+
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/zebra/wf-surveys.webp" data-lightbox><img src="../assets/zebra/wf-surveys.webp" alt="Wireframe: QUEST 2.0 and MAUQ in-app surveys" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>In-app surveys · QUEST 2.0 &amp; MAUQ</h4><ol><li><b>QUEST 2.0</b> (sensor satisfaction) is split into <b>2 steps</b> with a progress bar.</li><li>Each question uses a <b>1–5 scale</b> with the end labels shown (Not satisfied → Very satisfied).</li><li>The last step asks patients to <b>pick the 3 most important</b> of 7 items as chips.</li><li><b>MAUQ</b> (app usability) shows 4 of 16 statements per step, with progress.</li><li>Each statement uses a <b>1–7 Disagree → Agree</b> scale with an <b>NA</b> option.</li><li>Large, evenly spaced targets suit tired hands and blurry vision.</li></ol></div>
+          </div>
+
+        </section>
+
+        <!-- VISUAL -->
+        <section class="block" id="visual">
+          <p class="num">09 — Visual design system</p>
+          <h2>Calm, trustworthy and accessible</h2>
+          <p class="reveal">When designing for healthcare, four questions guided every decision: <strong>Is the app easy to use? Does it serve its purpose? Is it accessible? Is it HIPAA compliant?</strong></p>
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/zebra/healthcare-colour-chart.webp" data-lightbox><img src="../assets/zebra/healthcare-colour-chart.webp" alt="Chart: colours used most in healthcare app design" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Why blue</h4><ol><li>Healthcare apps are easy to recognise because they rely heavily on <b>blues and greens</b>, which convey calm, trustworthiness, professionalism and reliability.</li><li>This chart of colour usage in healthcare app design (source: Telerik blog on healthcare mobile app design) confirmed blue as the safe, familiar choice for anxious users.</li></ol></div>
+          </div>
+
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/zebra/colour.webp" data-lightbox><img src="../assets/zebra/colour.webp" alt="Colour palette: primary and secondary" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Colour</h4><ol><li><b>Primary palette:</b> #276DCA blue, #CCDEF5 and #E9F2FF light blues, and a #FCE388 pale yellow for highlights.</li><li><b>Secondary palette:</b> greys #292929, #3D3D3D, #B6B6B6, #C4C4C4, plus #F7F7F8 and #FFFFFF.</li><li>Whites and shades of blue create a <b>tranquil environment</b> and a feeling of trust; the palette was chosen with accessibility in mind.</li><li>Blues, greys and yellow belong to <b>one family of colours</b>, making the visual design cohesive.</li></ol></div>
+          </div>
+
+          <div class="swatches reveal"><span class="swatch"><i style="background:#276DCA"></i>#276DCA</span><span class="swatch"><i style="background:#CCDEF5"></i>#CCDEF5</span><span class="swatch"><i style="background:#E9F2FF"></i>#E9F2FF</span><span class="swatch"><i style="background:#FCE388"></i>#FCE388</span><span class="swatch"><i style="background:#292929"></i>#292929</span><span class="swatch"><i style="background:#3D3D3D"></i>#3D3D3D</span><span class="swatch"><i style="background:#B6B6B6"></i>#B6B6B6</span><span class="swatch"><i style="background:#F7F7F8"></i>#F7F7F8</span></div>
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/zebra/typography.webp" data-lightbox><img src="../assets/zebra/typography.webp" alt="Typography: Roboto type scale applied to the dashboard" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Typography</h4><ol><li><b>Roboto</b> was picked for its large x-height: bigger counters (the spaces inside letters) mean more pixels to show each letter’s form.</li><li>Text is <b>larger than average</b> because many patients have blurry vision, a common side effect of chemotherapy.</li><li><b>Header:</b> Roboto Medium 18 pt · <b>Sub-header:</b> Roboto Medium 16 pt.</li><li><b>Body:</b> Roboto Regular 14 pt · <b>CTA buttons:</b> Roboto Regular 16 pt.</li></ol></div>
+          </div>
+
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/zebra/ui-elements.webp" data-lightbox><img src="../assets/zebra/ui-elements.webp" alt="UI elements: CTA buttons and cards" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>UI elements</h4><ol><li><b>CTA buttons</b> look tappable, are easy to find and serve the main purpose: helping users log symptoms.</li><li>Primary (solid blue), secondary (outline) and disabled (grey) states, plus the “+ Symptoms” and “+/✎ Symptoms” variants.</li><li><b>Cards</b> for a symptom with ✕ / ✓, a symptom with its answer chips (Almost constantly · Very severe) and the symptom log week strip.</li><li>Long symptom names (e.g. “Unexpected or excessive sweating…”) wrap inside the card instead of being cut off.</li></ol></div>
+          </div>
+
+        </section>
+
+        <!-- ICONS -->
+        <section class="block" id="icons">
+          <p class="num">10 — Symptom icons</p>
+          <h2>Pictograms that inform without upsetting</h2>
+          <p class="reveal">Every symptom has a pictogram, so patients can recognise it without reading a long medical name. Getting these right took several rounds with stakeholders.</p>
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/zebra/iconography.webp" data-lightbox><img src="../assets/zebra/iconography.webp" alt="Iconography: minimal symptom pictograms" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Final iconography</h4><ol><li><b>Minimalistic pictograms</b> depict each symptom. They are simple, easy to understand and part of daily life.</li><li>This style was chosen over a more illustrative one because patients <b>might react badly to graphic icons</b>.</li><li>A <b>neutral blue outline</b> from the palette, with <b>pale yellow</b> highlights.</li><li>The set covers vomiting, nausea, watery stool, constipation, joint, general and abdomen pain, headache, shortness of breath, cough, anxiety, shivering/chills, fatigue, dizziness and rashes.</li></ol></div>
+          </div>
+
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/zebra/icon-iterations.webp" data-lightbox><img src="../assets/zebra/icon-iterations.webp" alt="Symptom icon iterations board with stakeholder comments" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Iterations &amp; stakeholder feedback</h4><ol><li>Each symptom was redrawn across columns: <b>initial → less graphic → improved → new → new 2</b>, next to reference images and comments.</li><li><b>Darker icons</b> were requested so details read clearly on screen.</li><li>Nausea and vomiting needed to be told apart; we tried versions with <b>less discharge</b>.</li><li>Watery stool was hard to tell from constipation, so we added a <b>WC door</b>.</li><li>For <b>shortness of breath</b>, someone hiking up a mountain and short of breath, with puffs of air.</li><li>The cough set was <b>not clear</b>; the clinical team preferred option 1 and suggested a standing figure covering the mouth.</li><li><b>Pain</b> should show marks on the body part, not just a seated figure; anxiety used a <b>brain and lightning</b>; rashes used <b>red dots</b>.</li></ol></div>
+          </div>
+
+        </section>
+
+        <!-- SCREENS -->
+        <section class="block" id="screens">
+          <p class="num">11 — Final screens</p>
+          <h2>The final experience, screen by screen</h2>
+          <p class="reveal">Below, every key screen with what it does and why. Tap a screen to view it full size; long screens scroll inside their frame.</p>
+          <div class="jimg-wrap reveal"><a class="jimg jimg--fit" href="../assets/zebra/final-mockups.webp" data-lightbox><img src="../assets/zebra/final-mockups.webp" alt="Final screens presented as an angled mockup collage" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a></div>
+          <p class="small reveal" style="text-align:center;margin-bottom:1.6rem">A collage of the final screens: dashboard, symptom entry, the vomiting and abdomen pain detail modals, MAUQ, profile and offline mode.</p>
+          <h3 class="sub reveal">Onboarding &amp; set-up</h3>
+          <div class="scr reveal">
+            <a class="scr__img scr__img--scroll" href="../assets/zebra/ui-registration.webp" data-lightbox><img src="../assets/zebra/ui-registration.webp" alt="Project Zebra UI: Patient registration" loading="lazy" /></a>
+            <div class="shot__text"><p class="eyebrow">Screen 01</p><h3>Patient registration</h3><p class="shot__sub">Collect everything once, correctly</p><ul class="ticks"><li>First, middle (optional) and last name, <b>date of birth</b> and full address (street, city, state, zip).</li><li><b>Email + confirm email</b> and <b>mobile + confirm mobile</b> prevent typos in the details used for tokens and OTPs.</li><li><b>Clinic site</b> drop-down links the patient to their care team.</li><li>A clear notice: “Please ensure the information provided is correct. The information can not be changed later.”</li><li><b>Register</b> is the only action.</li></ul></div>
+          </div>
+
+          <div class="scr reveal">
+            <a class="scr__img" href="../assets/zebra/ui-registration-confirm.webp" data-lightbox><img src="../assets/zebra/ui-registration-confirm.webp" alt="Project Zebra UI: Registration confirmation" loading="lazy" /></a>
+            <div class="shot__text"><p class="eyebrow">Screen 02</p><h3>Registration confirmation</h3><p class="shot__sub">Consent confirmed, next step explained</p><ul class="ticks"><li>Thanks the patient for <b>consenting to Project Zebra</b> and authorising the release of their protected health information.</li><li>Explains that a personal <b>activation token</b> has been emailed.</li><li>Sets expectations: the token <b>expires after 60 minutes</b> and a new one must be requested after that.</li><li>One <b>Okay</b> button.</li></ul></div>
+          </div>
+
+          <div class="scr reveal">
+            <a class="scr__img" href="../assets/zebra/ui-create-password.webp" data-lightbox><img src="../assets/zebra/ui-create-password.webp" alt="Project Zebra UI: Create password" loading="lazy" /></a>
+            <div class="shot__text"><p class="eyebrow">Screen 03</p><h3>Create password</h3><p class="shot__sub">Rules shown before mistakes happen</p><ul class="ticks"><li>Password must be <b>8 to 15 characters</b> with upper and lowercase letters, numbers and special characters (* ~ ! $ _ @).</li><li>A live <b>strength meter</b> (“Very weak”) gives feedback while typing.</li><li><b>Confirm password</b> field, then <b>Done</b>.</li></ul></div>
+          </div>
+
+          <div class="scr reveal">
+            <a class="scr__img" href="../assets/zebra/ui-otp.webp" data-lightbox><img src="../assets/zebra/ui-otp.webp" alt="Project Zebra UI: OTP verification" loading="lazy" /></a>
+            <div class="shot__text"><p class="eyebrow">Screen 04</p><h3>OTP verification</h3><p class="shot__sub">Secure, with clear limits</p><ul class="ticks"><li>Shows the <b>registered mobile number</b> the OTP was sent to.</li><li>A 6-digit OTP entry with <b>Resend OTP in 3:00 mins</b>.</li><li><b>5 attempts remaining</b> is shown up front, so lock-outs don’t surprise anyone.</li><li><b>Next</b> continues.</li></ul></div>
+          </div>
+
+          <div class="scr reveal">
+            <a class="scr__img" href="../assets/zebra/ui-watch-pairing.webp" data-lightbox><img src="../assets/zebra/ui-watch-pairing.webp" alt="Project Zebra UI: Samsung Galaxy Watch3 pairing" loading="lazy" /></a>
+            <div class="shot__text"><p class="eyebrow">Screen 05</p><h3>Samsung Galaxy Watch3 pairing</h3><p class="shot__sub">Pair by confirming an ID, not by fiddling with Bluetooth</p><ul class="ticks"><li>Asks the patient to <b>confirm the 4-digit Watch ID</b> shown in the Zebra smartwatch app.</li><li>Watch IDs listed as a simple <b>radio list</b>.</li><li><b>Pair</b> and <b>Skip</b>; pairing can be finished later.</li></ul></div>
+          </div>
+
+          <div class="scr reveal">
+            <a class="scr__img" href="../assets/zebra/ui-watch-paired.webp" data-lightbox><img src="../assets/zebra/ui-watch-paired.webp" alt="Project Zebra UI: Pairing success" loading="lazy" /></a>
+            <div class="shot__text"><p class="eyebrow">Screen 06</p><h3>Pairing success</h3><p class="shot__sub">Reassuring feedback</p><ul class="ticks"><li>A <b>“Successfully paired”</b> confirmation: “Your Samsung Galaxy Watch3 has been paired.”</li><li><b>OK</b> dismisses it; <b>Refresh</b> re-scans if the watch isn’t listed.</li></ul></div>
+          </div>
+
+          <div class="scr reveal">
+            <a class="scr__img" href="../assets/zebra/ui-treatment-date.webp" data-lightbox><img src="../assets/zebra/ui-treatment-date.webp" alt="Project Zebra UI: Treatment start date" loading="lazy" /></a>
+            <div class="shot__text"><p class="eyebrow">Screen 07</p><h3>Treatment start date</h3><p class="shot__sub">Anchor the timeline</p><ul class="ticks"><li>“Enter the treatment start date.” with a <b>month / day / year</b> wheel picker.</li><li><b>Set</b> confirms the date and <b>Save</b> continues.</li><li>The date gives the care team context for every symptom logged afterwards.</li></ul></div>
+          </div>
+
+          <div class="scr reveal">
+            <a class="scr__img" href="../assets/zebra/ui-emoji.webp" data-lightbox><img src="../assets/zebra/ui-emoji.webp" alt="Project Zebra UI: Choose your emoji" loading="lazy" /></a>
+            <div class="shot__text"><p class="eyebrow">Screen 08</p><h3>Choose your emoji</h3><p class="shot__sub">A friendly identity</p><ul class="ticks"><li>“Please select your emoji.” Patients pick a <b>smiley avatar</b> instead of uploading a photo.</li><li>It appears next to the greeting on the dashboard, making the app feel personal and positive.</li></ul></div>
+          </div>
+
+          <div class="scr reveal">
+            <a class="scr__img" href="../assets/zebra/ui-login.webp" data-lightbox><img src="../assets/zebra/ui-login.webp" alt="Project Zebra UI: Login" loading="lazy" /></a>
+            <div class="shot__text"><p class="eyebrow">Screen 09</p><h3>Login</h3><p class="shot__sub">Fast return visits</p><ul class="ticks"><li>Username (e.g. MaryT) and password with a <b>show password</b> option and <b>Remember me</b>.</li><li><b>Forgot password</b> is right below the field.</li><li><b>Login with Face ID</b> as a shortcut, set up after the first login.</li></ul></div>
+          </div>
+
+          <h3 class="sub reveal">Dashboard &amp; profile</h3>
+          <div class="scr reveal">
+            <a class="scr__img" href="../assets/zebra/ui-dashboard.webp" data-lightbox><img src="../assets/zebra/ui-dashboard.webp" alt="Project Zebra UI: Dashboard" loading="lazy" /></a>
+            <div class="shot__text"><p class="eyebrow">Screen 10</p><h3>Dashboard</h3><p class="shot__sub">Everything for today, on one screen</p><ul class="ticks"><li>“<b>Hello, Mary!</b>” with her emoji and initials, plus a notification bell.</li><li><b>Symptom log</b> week strip (27 → Today) with ✓ / ✕ adherence, and <b>View</b> for the full calendar.</li><li><b>Sensor status:</b> Connected, <b>80% battery</b>, with the watch icon.</li><li><b>Emergency</b> and <b>Study &amp; technical support</b> tiles are always one tap away.</li><li><b>Today’s symptoms: 0 added</b> with a prominent <b>Add Symptoms</b> button.</li><li>“Upcoming reminder at 4:30 PM” with <b>Edit</b>.</li></ul></div>
+          </div>
+
+          <div class="scr reveal">
+            <a class="scr__img" href="../assets/zebra/ui-offline.webp" data-lightbox><img src="../assets/zebra/ui-offline.webp" alt="Project Zebra UI: Dashboard · offline, sensor not paired" loading="lazy" /></a>
+            <div class="shot__text"><p class="eyebrow">Screen 11</p><h3>Dashboard · offline, sensor not paired</h3><p class="shot__sub">Honest system status</p><ul class="ticks"><li>An <b>Offline mode</b> banner: “Your phone is not connected to the internet. Check your cellular or Wi-Fi connection.”</li><li>Sensor status shows <b>Not paired</b> with a <b>Pair</b> button that goes straight to troubleshooting.</li><li><b>6 symptoms added</b> are shown as chips (vomiting, loose/watery stools, cough, rash, fatigue, blurry vision), so patients see what they logged.</li><li>The <b>+/✎ Symptoms</b> button lets them add or edit.</li></ul></div>
+          </div>
+
+          <div class="scr reveal">
+            <a class="scr__img" href="../assets/zebra/ui-symptom-calendar.webp" data-lightbox><img src="../assets/zebra/ui-symptom-calendar.webp" alt="Project Zebra UI: Symptom log calendar" loading="lazy" /></a>
+            <div class="shot__text"><p class="eyebrow">Screen 12</p><h3>Symptom log calendar</h3><p class="shot__sub">History at a glance</p><ul class="ticks"><li>A <b>monthly calendar</b> (September → October) of the patient’s symptom log.</li><li>Each day shows whether symptoms were logged, so patients and nurses can spot gaps in adherence.</li><li>Opened from <b>View</b> on the dashboard.</li></ul></div>
+          </div>
+
+          <div class="scr reveal">
+            <a class="scr__img" href="../assets/zebra/ui-profile.webp" data-lightbox><img src="../assets/zebra/ui-profile.webp" alt="Project Zebra UI: Profile" loading="lazy" /></a>
+            <div class="shot__text"><p class="eyebrow">Screen 13</p><h3>Profile</h3><p class="shot__sub">Settings that matter, nothing more</p><ul class="ticks"><li>Name, phone and email, with <b>Logout</b> at the top.</li><li><b>Change password</b>.</li><li><b>Sensor:</b> Samsung Galaxy Watch 3 with its pairing status.</li><li><b>Reminder</b> time (8:30 AM), <b>Biometric</b> login toggle and <b>Emoji</b>.</li><li>Links to <b>Informed consent</b> and <b>HIPAA authorization</b>, and the app version.</li></ul></div>
+          </div>
+
+          <h3 class="sub reveal">Logging symptoms</h3>
+          <div class="scr reveal">
+            <a class="scr__img scr__img--scroll" href="../assets/zebra/ui-symptoms-list.webp" data-lightbox><img src="../assets/zebra/ui-symptoms-list.webp" alt="Project Zebra UI: Symptom checklist (PRO-CTCAE)" loading="lazy" /></a>
+            <div class="shot__text"><p class="eyebrow">Screen 14</p><h3>Symptom checklist (PRO-CTCAE)</h3><p class="shot__sub">15 core symptoms, one screen</p><ul class="ticks"><li>The date (e.g. SEP 02, 2020) and a short intro: “select the one response that best describes your experiences over the past 24 hours”.</li><li>Each symptom has its <b>pictogram, name and ✕ / ✓</b>: nausea, vomiting, constipation, loose/watery stool, abdominal pain, shortness of breath, cough, rash, dizziness, pain, headache, aching joints, fatigue, anxiety, shivering/chills.</li><li>Answered symptoms show <b>frequency and severity chips</b> under the name.</li><li>The floating <b>Answered 14/15</b> counter keeps progress visible.</li><li>The <b>PRO-CTCAE™ attribution</b> (National Cancer Institute) sits at the bottom, as its terms of use require.</li></ul></div>
+          </div>
+
+          <div class="scr reveal">
+            <a class="scr__img scr__img--scroll" href="../assets/zebra/ui-other-symptoms.webp" data-lightbox><img src="../assets/zebra/ui-other-symptoms.webp" alt="Project Zebra UI: Other symptoms" loading="lazy" /></a>
+            <div class="shot__text"><p class="eyebrow">Screen 15</p><h3>Other symptoms</h3><p class="shot__sub">Optional, but easy</p><ul class="ticks"><li>“Have you experienced any other symptoms in the last 24 hours?”</li><li>A longer optional list as checkboxes: excessive sweating, decreased appetite, arm or leg swelling, palpitations, blurry vision, flashing lights, floaters, sad or unhappy feelings, bruising, nosebleeds.</li><li><b>Done</b> returns to the checklist, where the extras appear as chips.</li></ul></div>
+          </div>
+
+          <div class="scr reveal">
+            <a class="scr__img scr__img--scroll" href="../assets/zebra/ui-symptoms-edit.webp" data-lightbox><img src="../assets/zebra/ui-symptoms-edit.webp" alt="Project Zebra UI: Edit today’s symptoms" loading="lazy" /></a>
+            <div class="shot__text"><p class="eyebrow">Screen 16</p><h3>Edit today’s symptoms</h3><p class="shot__sub">Change answers without starting over</p><ul class="ticks"><li>“You can add or edit symptoms”: the <b>logged symptoms move to the top</b> with their answers (e.g. Vomiting · Almost constantly · Very severe).</li><li>The remaining symptoms stay below to add more.</li><li>Other symptoms show as chips, and <b>Submit</b> saves the changes.</li></ul></div>
+          </div>
+
+          <div class="scr reveal">
+            <a class="scr__img" href="../assets/zebra/ui-symptom-question.webp" data-lightbox><img src="../assets/zebra/ui-symptom-question.webp" alt="Project Zebra UI: Symptom detail · frequency &amp; severity" loading="lazy" /></a>
+            <div class="shot__text"><p class="eyebrow">Screen 17</p><h3>Symptom detail · frequency &amp; severity</h3><p class="shot__sub">Two questions per symptom</p><ul class="ticks"><li>The vomiting pictogram and name at the top, with a <b>close</b> button.</li><li><b>Q1:</b> “In the last 24 hours, how OFTEN did you have VOMITING?” Never, Rarely, Occasionally, Frequently or Almost constantly.</li><li><b>Q2:</b> “What was the SEVERITY of your VOMITING at its WORST?” None, Mild, Moderate, Severe or Very severe.</li><li>Large pill buttons, a single choice each; <b>Done</b> enables once both are answered.</li></ul></div>
+          </div>
+
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/zebra/ui-symptom-detail.webp" data-lightbox><img src="../assets/zebra/ui-symptom-detail.webp" alt="Symptom detail modals for vomiting and nausea, with Done disabled and enabled" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Detail modals · states</h4><ol><li>Vomiting and nausea modals side by side, showing the <b>default</b>, <b>partially answered</b> and <b>complete</b> states.</li><li><b>Done is disabled (grey)</b> until both frequency and severity are chosen, then turns <b>blue</b>.</li><li>The same pattern is used for every symptom, so patients learn it once.</li></ol></div>
+          </div>
+
+          <div class="scr reveal">
+            <a class="scr__img scr__img--scroll" href="../assets/zebra/ui-checklist.webp" data-lightbox><img src="../assets/zebra/ui-checklist.webp" alt="Project Zebra UI: Checklist · first open" loading="lazy" /></a>
+            <div class="shot__text"><p class="eyebrow">Screen 18</p><h3>Checklist · first open</h3><p class="shot__sub">Nothing pre-selected</p><ul class="ticks"><li>A fresh checklist shows <b>“Answered 0/15”</b>.</li><li>Every row offers ✕ (no) and ✓ (yes); nothing is pre-selected, so each answer is a real one.</li></ul></div>
+          </div>
+
+          <div class="scr reveal">
+            <a class="scr__img scr__img--scroll" href="../assets/zebra/ui-checklist-answered.webp" data-lightbox><img src="../assets/zebra/ui-checklist-answered.webp" alt="Project Zebra UI: Checklist · ready to submit" loading="lazy" /></a>
+            <div class="shot__text"><p class="eyebrow">Screen 19</p><h3>Checklist · ready to submit</h3><p class="shot__sub">The counter becomes Submit</p><ul class="ticks"><li>Answered symptoms show their chips, e.g. <b>Almost constantly · Very severe</b>.</li><li>When all 15 are answered, the counter becomes the <b>Submit</b> button.</li></ul></div>
+          </div>
+
+          <div class="row2 reveal"><a class="wfc__img" href="../assets/zebra/final-dashboard.webp" data-lightbox><img src="../assets/zebra/final-dashboard.webp" alt="Final dashboard states" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a><a class="wfc__img" href="../assets/zebra/final-logging.webp" data-lightbox><img src="../assets/zebra/final-logging.webp" alt="Final logging the symptoms screens" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a></div>
+          <p class="small reveal" style="text-align:center;margin-bottom:2rem">Left: dashboard states, including positive feedback after logging (“Great going! You have logged symptoms four times this week!”). Right: logging the symptoms, from the checklist to the vomiting modal with Done disabled and then enabled.</p>
+          <h3 class="sub reveal">Feedback surveys</h3>
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/zebra/ui-quest.webp" data-lightbox><img src="../assets/zebra/ui-quest.webp" alt="QUEST 2.0 sensor satisfaction survey screens" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>QUEST 2.0 · sensor satisfaction</h4><ol><li>The <b>Quebec User Evaluation of Satisfaction with Assistive Technology</b> asks how satisfied patients are with the sensor’s dimensions, weight, adjustments, safety, durability, ease of use and comfort.</li><li>A <b>1–5 scale</b> from “Not satisfied at all” to “Very satisfied”, split into <b>2 steps</b>.</li><li>Finally, patients <b>select the three items</b> most important to them.</li></ol></div>
+          </div>
+
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/zebra/ui-mauq.webp" data-lightbox><img src="../assets/zebra/ui-mauq.webp" alt="MAUQ mHealth app usability questionnaire screens" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>MAUQ · app usability</h4><ol><li>The <b>mHealth App Usability Questionnaire</b> covers ease of use, interface and satisfaction, and usefulness.</li><li>Statements such as “I like the interface of the app” are rated <b>1–7 (Disagree → Agree)</b> with an <b>NA</b> option.</li><li>Grouped into short steps with a progress indicator, so 16 statements never feel like a wall.</li></ol></div>
+          </div>
+
+          <div class="row2 reveal"><a class="wfc__img" href="../assets/zebra/ui-quest-full.webp" data-lightbox><img src="../assets/zebra/ui-quest-full.webp" alt="QUEST 2.0 single screen" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a><a class="wfc__img" href="../assets/zebra/ui-mauq-full.webp" data-lightbox><img src="../assets/zebra/ui-mauq-full.webp" alt="MAUQ single screen" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a></div>
+        </section>
+
+        <!-- VALIDATION -->
+        <section class="block" id="validation">
+          <p class="num">12 — Validation &amp; learnings</p>
+          <h2>Measuring the experience from inside the app</h2>
+          <p class="reveal">Instead of a one-off test, validation was built into the product. <strong>QUEST 2.0</strong> measures satisfaction with the wearable and <strong>MAUQ</strong> measures app usability, both in the patient’s own context during treatment. Icon designs were also reviewed with the clinical stakeholders over several rounds.</p>
+          <div class="recs">
+            <div class="rec reveal"><span>01</span><h4>Accessibility first</h4><p>Larger type, Roboto’s big x-height, high-contrast blue and one main action per screen, all for patients with blurry vision and fatigue.</p></div>
+            <div class="rec reveal"><span>02</span><h4>Calm over clinical</h4><p>Minimal, non-graphic pictograms, an emoji avatar and positive messages after logging lower the anxiety the journey map revealed.</p></div>
+            <div class="rec reveal"><span>03</span><h4>One minute a day</h4><p>A single checklist with a counter and two-question modals turns a clinical PRO-CTCAE survey into a quick daily habit.</p></div>
+            <div class="rec reveal"><span>04</span><h4>Honest status</h4><p>Offline mode, sensor pairing and battery are always visible, so patients trust that their data is reaching the care team.</p></div>
+          </div>
+        </section>
+
+      </article>
+    </div>
+
+    <a href="in-car-infotainment.html" class="next" style="--c1:#7a3a0c;--c2:#ff8a3d">
+      <div class="container">
+        <p class="eyebrow">Next case study</p>
+        <h2>In-car infotainment: safer interactions, at a glance <i>→</i></h2>
+      </div>
+    </a>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> Prashant Gola. Designed &amp; built with care.</p>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+  <div class="lightbox" hidden><button class="lightbox__close" aria-label="Close">✕</button><img alt="" /></div>
+  <div class="cursor" aria-hidden="true"></div>
+  <script src="../assets/script.js"></script>
+</body>
+</html>

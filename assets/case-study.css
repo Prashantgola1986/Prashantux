@@ -491,3 +491,9 @@ td strong { color: var(--text); }
 @media (max-width: 800px) { .wfc { grid-template-columns: 1fr; } }
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: .4rem 0 .6rem; }
 @media (max-width: 700px) { .row2 { grid-template-columns: 1fr; } }
+/* tall phone screens: scroll inside the frame */
+.scr__img--scroll { max-height: 640px; overflow-y: auto; }
+.row2--4 { grid-template-columns: 1fr 1fr; }
+.swatches { display: flex; flex-wrap: wrap; gap: .8rem; margin: 1rem 0 1.4rem; }
+.swatch { display: flex; align-items: center; gap: .55rem; font-size: .85rem; color: var(--muted); }
+.swatch i { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); display: block; }
