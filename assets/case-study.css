@@ -478,3 +478,14 @@ td strong { color: var(--text); }
 .mx--win { border-top: 3px solid var(--c2); } .mx--bet { border-top: 3px solid var(--c1); } .mx--pit { border-top: 3px solid #e0564a; }
 .sm-branches--5 .sm-tag { font-weight: 400; }
 @media (max-width: 700px) { .emp__grid, .matrix { grid-template-columns: 1fr; } }
+/* Annotated wireframes (Neurolign) */
+.wfc { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1.6rem; align-items: start; margin: 1.4rem 0 2.4rem; }
+.wfc__img { position: relative; display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #fff; }
+.wfc__img img { width: 100%; display: block; }
+.wfc__img:hover .shot__zoom { opacity: 1; }
+.wfc__text h4 { font-size: 1.15rem; margin-bottom: .7rem; }
+.wfc__text ol { list-style: none; counter-reset: n; display: grid; gap: .6rem; }
+.wfc__text li { counter-increment: n; position: relative; padding-left: 2.2rem; font-size: .92rem; color: var(--muted); line-height: 1.55; }
+.wfc__text li::before { content: counter(n); position: absolute; left: 0; top: 0; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #4f9a4b; color: #fff; font-weight: 700; font-size: .8rem; display: grid; place-items: center; }
+.wfc__text b { color: var(--text); }
+@media (max-width: 800px) { .wfc { grid-template-columns: 1fr; } }

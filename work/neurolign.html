@@ -49,7 +49,7 @@
 
     <div class="container cs-layout">
       <aside class="toc"><p class="eyebrow">Contents</p>
-        <a href="#context">Context</a><a href="#problem">Problem</a><a href="#persona">User personas</a><a href="#empathy">Empathy maps</a><a href="#journey">Journey maps</a><a href="#ideation">Brainstorming</a><a href="#ia">Information architecture</a><a href="#solution">Visual design</a><a href="#validation">Usability findings</a><a href="#outcome">Outcome</a>
+        <a href="#context">Context</a><a href="#problem">Problem</a><a href="#persona">User personas</a><a href="#empathy">Empathy maps</a><a href="#journey">Journey maps</a><a href="#ideation">Brainstorming</a><a href="#ia">Information architecture</a><a href="#wireframes">Wireframes</a><a href="#solution">Visual design</a><a href="#validation">Usability findings</a><a href="#outcome">Outcome</a>
       </aside>
 
       <article class="cs-body">
@@ -238,11 +238,50 @@
           </div>
         </section>
 
+        <!-- WIREFRAMES -->
+        <section class="block" id="wireframes">
+          <p class="num">08 — Wireframes</p>
+          <h2>Low-fidelity layouts for every core flow</h2>
+          <p class="reveal">Before visual design, I wireframed each core flow to agree on structure, content and behaviour with PM, engineering and the clinical advisor. The numbers on each wireframe match the notes beside it. Tap any wireframe to view it full size.</p>
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/neurolign/wf-account-setup.webp" data-lightbox><img src="../assets/neurolign/wf-account-setup.webp" alt="Wireframe: Onboarding · Account setup" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Onboarding · Account setup</h4><ol><li>A <b>progress bar</b> shows the whole onboarding up front, so it feels finite.</li><li><b>User type</b> sets the role, which drives the role-filtered navigation from the first login.</li><li>One full-width primary action: <b>Create account</b>.</li></ol></div>
+          </div>
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/neurolign/wf-license.webp" data-lightbox><img src="../assets/neurolign/wf-license.webp" alt="Wireframe: Licensing · Seats &amp; registration" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Licensing · Seats &amp; registration</h4><ol><li>A <b>live seat summary</b>: seats used, expiring soon and next renewal, with an <b>“as of [time]” stamp</b> and <b>Renew now</b>.</li><li>A <b>self-serve activation code</b> field replaces emailing support.</li><li>Every product with its activation code, version, <b>expiry status</b> and upgrade option.</li><li><b>Confirm</b> sits next to support contact details.</li></ol></div>
+          </div>
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/neurolign/wf-dashboard.webp" data-lightbox><img src="../assets/neurolign/wf-dashboard.webp" alt="Wireframe: Dashboard · Role-filtered home" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Dashboard · Role-filtered home</h4><ol><li>The two most frequent tasks, <b>Add New Patient</b> and <b>Patient Records</b>, as big cards.</li><li>An <b>open notes worklist</b>, straight from Elena's persona.</li><li><b>Weekly widgets</b> with a date-range switcher; 3–5 of 8 widgets shown per role.</li><li>A <b>license/seat alert</b> banner with a shortcut to seats.</li></ol></div>
+          </div>
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/neurolign/wf-patient-profile.webp" data-lightbox><img src="../assets/neurolign/wf-patient-profile.webp" alt="Wireframe: Patients · Profile hub" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Patients · Profile hub</h4><ol><li>A <b>persistent patient strip</b> with <b>Start assessment</b> always in reach.</li><li><b>Seven tabs</b> keep history, progress and documents on one profile.</li><li>Assessment history shows every test as a chip, with <b>Analysis</b> one click away.</li><li>Collapsible sections flag an <b>incomplete assessment</b> with a clear Complete action.</li></ol></div>
+          </div>
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/neurolign/wf-goggle-setup.webp" data-lightbox><img src="../assets/neurolign/wf-goggle-setup.webp" alt="Wireframe: Assessment · Goggle setup" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Assessment · Goggle setup</h4><ol><li><b>Exit assessment</b> is always available.</li><li>An <b>8-step stepper</b> (operator, IPD, patient, ROI, threshold, torsion, advanced, focus) shows where the operator is.</li><li><b>Illustrated instruction cards</b> for preparing the patient.</li><li>Space for a supporting illustration.</li><li><b>Previous / Next</b> moves through the steps.</li></ol></div>
+          </div>
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/neurolign/wf-assessment.webp" data-lightbox><img src="../assets/neurolign/wf-assessment.webp" alt="Wireframe: Assessment · Live test" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Assessment · Live test</h4><ol><li>The <b>test list</b> with the current test highlighted.</li><li><b>Instructions</b> with settings and audio controls for the patient.</li><li><b>Live video per eye</b>.</li><li>A chart per eye plotting horizontal, vertical, torsion, pupil and stimulus signals.</li><li>A <b>control bar</b>: layouts, autoplay and fixation toggles, play/previous/next, progress and View reports.</li></ol></div>
+          </div>
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/neurolign/wf-analysis.webp" data-lightbox><img src="../assets/neurolign/wf-analysis.webp" alt="Wireframe: Analytics · Two-tier view" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Analytics · Two-tier view</h4><ol><li>A <b>Plain language / Clinical detail</b> toggle: simple first, detail one tap away.</li><li>A clear status (“On track”) with <b>next steps</b>.</li><li><b>Milestones</b> to show visible progress.</li><li>A trend chart with a <b>shaded normal range</b>, so a dip reads as normal variance.</li></ol></div>
+          </div>
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/neurolign/wf-user-accounts.webp" data-lightbox><img src="../assets/neurolign/wf-user-accounts.webp" alt="Wireframe: Admin · User accounts" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Admin · User accounts</h4><ol><li><b>Search and filter</b> staff.</li><li>An <b>“Invite sent”</b> status with <b>Resend</b>, so admins never have to guess.</li><li>Inactive accounts are dimmed, with <b>Activate</b>.</li><li><b>Add new account</b> as the primary action.</li></ol></div>
+          </div>
+        </section>
+
         <!-- SOLUTION -->
         <section class="block" id="solution">
-          <p class="num">08 — Visual design</p>
+          <p class="num">09 — Visual design</p>
           <h2>A live seat counter, a plain-language layer and one onboarding flow</h2>
-          <p class="reveal">Final screens from the redesigned prototype, tested with 8 participants across every role. Tap any screen to view it full size.</p>
+          <p class="reveal">Final screens from the redesigned prototype, tested with 8 participants across every role, from onboarding and licensing to running an assessment and reading the results. Tap any screen to view it full size.</p>
           <div class="shot reveal">
             <a class="shot__img" href="../assets/neurolign/ui-welcome.webp" data-lightbox><img src="../assets/neurolign/ui-welcome.webp" alt="Neurolign UI: Welcome &amp; onboarding intro" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
             <div class="shot__text"><p class="eyebrow">Onboarding</p><h3>Welcome &amp; onboarding intro</h3><p class="shot__sub">Set expectations before the first step</p><ul class="ticks"><li>A calm welcome with the Neurolign promise: <b>“Brain Health Is Overall Health”</b>.</li><li>One short paragraph explains what the platform does: assessments, instant results and support for diagnosis and treatment.</li><li>A single <b>Get Started</b> action and a <b>progress bar</b> show how far through setup the user is, so onboarding feels finite.</li></ul></div>
@@ -260,8 +299,24 @@
             <div class="shot__text"><p class="eyebrow">Dashboard</p><h3>Home dashboard</h3><p class="shot__sub">The day's work in one view</p><ul class="ticks"><li>Two big <b>Navigate</b> cards: <b>Add New Patient</b> and <b>Patient Records</b>, the most frequent tasks.</li><li><b>Weekly Data</b> widgets: assessments performed, new patients, repeated patients and average time per assessment.</li><li>A <b>date-range switcher</b> moves between weeks; widgets are role-filtered (3–5 of 8 per role).</li></ul></div>
           </div>
           <div class="shot reveal">
-            <a class="shot__img" href="../assets/neurolign/ui-patient-profile.webp" data-lightbox><img src="../assets/neurolign/ui-patient-profile.webp" alt="Neurolign UI: Patient profile &amp; assessment record" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
-            <div class="shot__text"><p class="eyebrow">Patients</p><h3>Patient profile &amp; assessment record</h3><p class="shot__sub">The patient profile as the hub</p><ul class="ticks"><li>A summary strip of the assessment (patient, test, date, status) sits above the details.</li><li>Patient, contact and clinical information are grouped into scannable sections, with an <b>edit</b> action per section.</li><li>History, analytics and documents live as <b>tabs on one profile</b>, instead of scattered top-level pages.</li></ul></div>
+            <a class="shot__img" href="../assets/neurolign/ui-user-accounts.webp" data-lightbox><img src="../assets/neurolign/ui-user-accounts.webp" alt="Neurolign UI: User accounts" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="shot__text"><p class="eyebrow">Admin</p><h3>User accounts</h3><p class="shot__sub">Staff and permissions, with invite status in plain sight</p><ul class="ticks"><li>A clean table of staff: email, name, <b>user type</b>, speciality and <b>admin rights</b>.</li><li><b>Edit</b> and <b>disable</b> icons on every row for quick changes.</li><li>Pending staff show <b>“Invitation sent”</b> with a <b>Resend invite</b> button, so admins never wonder if it went out.</li><li>Inactive accounts are greyed out with an <b>Activate account</b> action; <b>Add new account</b> sits at the bottom.</li></ul></div>
+          </div>
+          <div class="shot shot--tall reveal">
+            <a class="shot__img" href="../assets/neurolign/ui-patient-record.webp" data-lightbox><img src="../assets/neurolign/ui-patient-record.webp" alt="Neurolign UI: Patient profile" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="shot__text"><p class="eyebrow">Patients</p><h3>Patient profile</h3><p class="shot__sub">Everything about a patient on one scrolling record</p><ul class="ticks"><li>A persistent <b>patient strip</b> (ID, name, DOB, gender, clinician, tags, last visit) with <b>Start assessment</b>.</li><li>Collapsible sections: <b>Patient information</b>, <b>Assessment history</b>, <b>Medical history</b> and <b>Symptom history</b>, each editable in place.</li><li>Assessment history lists every test as a chip, with <b>Report summary</b>, <b>View report</b> and <b>Analysis</b>; incomplete assessments are flagged with <b>Complete the assessment</b>.</li><li><b>Symptom graphs</b> show the score over visits and the top three symptoms, with colour-coded severity per symptom.</li><li>An inline tooltip confirms a new entry and that it can still be edited within 24 hours.</li></ul></div>
+          </div>
+          <div class="shot reveal">
+            <a class="shot__img" href="../assets/neurolign/ui-patient-profile.webp" data-lightbox><img src="../assets/neurolign/ui-patient-profile.webp" alt="Neurolign UI: Assessment record" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="shot__text"><p class="eyebrow">Patients</p><h3>Assessment record</h3><p class="shot__sub">Each assessment, tied back to the patient</p><ul class="ticks"><li>A summary strip of the assessment (patient, test, date, status) sits above the details.</li><li>Patient, contact and clinical information are grouped into scannable sections, with an <b>edit</b> action per section.</li><li>History, analytics and documents live as <b>tabs on one profile</b>, instead of scattered top-level pages.</li></ul></div>
+          </div>
+          <div class="shot reveal">
+            <a class="shot__img" href="../assets/neurolign/ui-goggle-setup.webp" data-lightbox><img src="../assets/neurolign/ui-goggle-setup.webp" alt="Neurolign UI: Goggle setup" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="shot__text"><p class="eyebrow">Assessment</p><h3>Goggle setup</h3><p class="shot__sub">A guided, eight-step device setup</p><ul class="ticks"><li>An <b>8-step progress stepper</b>: operator instructions, measure IPD, patient instructions, ROI setup, threshold, torsion, advanced settings and focus.</li><li><b>Illustrated cards</b> walk the operator through preparing the patient: bouffant cap, face covering, placing the Neurolign Dx goggle and tightening the straps.</li><li><b>Patient tips</b> (keep eyes open, stay alert, avoid sudden movements) are listed for the operator to read aloud.</li><li>Clear <b>Previous / Next</b> buttons and an always-visible <b>Exit assessment</b>.</li></ul></div>
+          </div>
+          <div class="shot reveal">
+            <a class="shot__img" href="../assets/neurolign/ui-assessment.webp" data-lightbox><img src="../assets/neurolign/ui-assessment.webp" alt="Neurolign UI: Live assessment" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="shot__text"><p class="eyebrow">Assessment</p><h3>Live assessment</h3><p class="shot__sub">Running a brain health test in real time</p><ul class="ticks"><li>The <b>test list</b> (saccades, subjective visual, gaze nystagmus, OKN, smooth pursuit) highlights the current test, with a restart action.</li><li><b>Instructions</b> for the patient, with settings, audio and fullscreen controls; <b>Test indicators</b> show fixation timer, fixation status and caloric length.</li><li><b>Live video of each eye</b> sits next to a chart plotting horizontal, vertical, torsion, pupil area and stimulus, with zoom controls.</li><li>A bottom <b>control bar</b>: three layout options, autoplay and fixation toggles, previous/play/next test, a progress bar and <b>View reports</b>.</li><li><b>Goggle setup</b> and <b>Save &amp; exit assessment</b> are always one click away.</li></ul></div>
           </div>
           <div class="shot reveal">
             <a class="shot__img" href="../assets/neurolign/ui-analytics.webp" data-lightbox><img src="../assets/neurolign/ui-analytics.webp" alt="Neurolign UI: Plain-language &amp; clinical analysis view" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
@@ -271,7 +326,7 @@
 
         <!-- VALIDATION -->
         <section class="block" id="validation">
-          <p class="num">09 — Usability findings</p>
+          <p class="num">10 — Usability findings</p>
           <h2>Moderated testing with all five roles, before launch</h2>
           <p class="reveal">Eight participants, 40-minute remote sessions, think-aloud protocol, five tasks each, benchmarked against a SUS baseline on the live production app.</p>
           <div class="two-col">
@@ -310,7 +365,7 @@
 
         <!-- OUTCOME -->
         <section class="block" id="outcome">
-          <p class="num">10 — Outcome &amp; reflection</p>
+          <p class="num">11 — Outcome &amp; reflection</p>
           <h2>Licensing stopped being an email thread</h2>
           <p class="reveal">The redesigned license dashboard, plain-language progress layer and revised IA measurably outperformed the production app: <strong>SUS rose from 58.2 to 78.4</strong>, <strong>task success from 62% to 87%</strong>, and every participant who had struggled with analytics comprehension in the February interviews correctly read their own progress in testing.</p>
           <p class="reveal">Clinic Admin remained the weakest-scoring role, tied directly to the two confirmation-state issues found in testing. Both were scoped as launch blockers, with a four-person follow-up test planned after the fix shipped.</p>
