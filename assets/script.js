@@ -27,18 +27,16 @@ const io = new IntersectionObserver(entries => {
 }, { threshold: 0.12 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-// Contact form -> opens email client (replace with Formspree for direct delivery)
-const form = document.getElementById('contact-form');
-if (form && !form.getAttribute('action')) {
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const d = new FormData(form);
-    const to = document.querySelector('.contact__list a[href^="mailto:"]').href.replace('mailto:', '');
-    const subject = encodeURIComponent('Portfolio enquiry from ' + d.get('name'));
-    const body = encodeURIComponent(d.get('message') + '\n\n— ' + d.get('name') + ' (' + d.get('email') + ')');
-    window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+// Copy buttons in contact cards
+document.querySelectorAll('[data-copy]').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const text = btn.dataset.copy;
+    try { await navigator.clipboard.writeText(text); }
+    catch { const t = document.createElement('textarea'); t.value = text; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
+    btn.textContent = 'Copied ✓'; btn.classList.add('done');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1800);
   });
-}
+});
 
 document.getElementById('year').textContent = new Date().getFullYear();
 
