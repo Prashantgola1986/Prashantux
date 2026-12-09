@@ -441,10 +441,8 @@ td strong { color: var(--text); }
 .theme .small { color: var(--muted); margin: .3rem 0 .6rem; }
 
 /* Visual design boards (Pioneer) */
-.vd-board { background: #8e9aa6; border-radius: 14px; padding: 18px; margin: .6rem 0 1rem; overflow-x: auto; }
-.vd-board .jimg img { width: 100%; min-width: 0; height: auto; display: block; border-radius: 8px; }
-.vd-board--sm { max-width: 520px; }
-.vd-pair { display: grid; grid-template-columns: 1fr 2fr; gap: 1.2rem; align-items: start; }
-.vd-pair > div { min-width: 0; }
-.vd-pair .vd-board .jimg img { max-height: 420px; width: auto; max-width: 100%; margin: 0 auto; }
-@media (max-width: 700px) { .vd-pair { grid-template-columns: 1fr; } .vd-board { padding: 10px; } .vd-board:not(.vd-board--sm) .jimg img { min-width: 640px; } .vd-pair .vd-board .jimg img { min-width: 0; } }
+.vd-board { background: linear-gradient(160deg, #f4eef0, #e7e2e6); border-radius: 18px; padding: 26px; margin: .6rem 0 1.4rem; }
+.vd-row { display: flex; gap: 18px; align-items: flex-start; justify-content: center; }
+.vd-row .jimg { min-width: 0; display: block; }
+.vd-row .jimg img { width: 100%; min-width: 0; height: auto; display: block; filter: drop-shadow(0 10px 24px rgba(40,20,30,.18)); }
+@media (max-width: 700px) { .vd-board { padding: 12px; } .vd-row { gap: 8px; } }
