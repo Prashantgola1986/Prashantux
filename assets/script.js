@@ -145,3 +145,60 @@ document.querySelectorAll('.count').forEach(el => {
   const step = t => { if (!start) start = t; const p = Math.min((t - start) / 1400, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
   setTimeout(() => requestAnimationFrame(step), 400);
 });
+
+/* ===== Hero: slow flight through space with shooting stars ===== */
+(() => {
+  const cv = document.querySelector('.hero__space');
+  if (!cv) return;
+  const hero = cv.parentElement, ctx = cv.getContext('2d');
+  let w, h, dpr, cx, cy, stars = [], shooters = [], nextShot = 0, visible = true, last = 0;
+  const N = () => Math.round(Math.min(260, (w * h) / 5200));
+  const tints = ['255,255,255', '200,235,255', '220,205,255'];
+  function newStar(far) {
+    return { x: (Math.random() - .5) * w * 1.6, y: (Math.random() - .5) * h * 1.6,
+      z: far ? Math.random() * w : w, pz: 0, c: tints[(Math.random() * 3) | 0], s: Math.random() * .8 + .5 };
+  }
+  function size() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    w = hero.clientWidth; h = hero.clientHeight; cx = w / 2; cy = h / 2;
+    cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    stars = Array.from({ length: N() }, () => newStar(true));
+  }
+  function shoot() {
+    const fromLeft = Math.random() < .5;
+    shooters.push({ x: fromLeft ? Math.random() * w * .5 : w * .5 + Math.random() * w * .5, y: Math.random() * h * .45,
+      vx: (fromLeft ? 1 : -1) * (5 + Math.random() * 3), vy: 2.2 + Math.random() * 1.5, life: 1 });
+  }
+  function frame(t) {
+    const dt = Math.min(50, t - (last || t)); last = t;
+    ctx.clearRect(0, 0, w, h);
+    const speed = .35 * dt / 16.7;           // slow, calm forward drift
+    for (const st of stars) {
+      st.pz = st.z; st.z -= speed * (1 + (w - st.z) / w);
+      if (st.z < 1) { Object.assign(st, newStar(false)); st.pz = st.z; continue; }
+      const k = 140 / st.z, x = cx + st.x * k, y = cy + st.y * k;
+      if (x < -20 || x > w + 20 || y < -20 || y > h + 20) { Object.assign(st, newStar(false)); st.pz = st.z; continue; }
+      const pk = 140 / st.pz, px = cx + st.x * pk, py = cy + st.y * pk;
+      const near = 1 - st.z / w, a = Math.min(1, .15 + near * 1.1), r = Math.max(.35, near * 2.1 * st.s);
+      ctx.strokeStyle = `rgba(${st.c},${a * .6})`; ctx.lineWidth = r;
+      ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke();
+      ctx.fillStyle = `rgba(${st.c},${a})`; ctx.beginPath(); ctx.arc(x, y, r * .7, 0, 6.283); ctx.fill();
+    }
+    if (t > nextShot) { shoot(); nextShot = t + 2800 + Math.random() * 3500; }
+    for (let i = shooters.length - 1; i >= 0; i--) {
+      const s = shooters[i]; s.x += s.vx * dt / 16.7; s.y += s.vy * dt / 16.7; s.life -= .009 * dt / 16.7;
+      if (s.life <= 0) { shooters.splice(i, 1); continue; }
+      const len = 26, tx = s.x - s.vx * len, ty = s.y - s.vy * len;
+      const g = ctx.createLinearGradient(s.x, s.y, tx, ty);
+      g.addColorStop(0, `rgba(255,255,255,${.9 * s.life})`); g.addColorStop(.3, `rgba(165,243,252,${.4 * s.life})`); g.addColorStop(1, 'rgba(165,243,252,0)');
+      ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(tx, ty); ctx.stroke();
+      ctx.fillStyle = `rgba(255,255,255,${s.life})`; ctx.beginPath(); ctx.arc(s.x, s.y, 1.6, 0, 6.283); ctx.fill();
+    }
+    if (visible) requestAnimationFrame(frame);
+  }
+  size(); addEventListener('resize', size);
+  if (reduceMotion) { last = 0; frame(0); visible = false; return; }   // one still frame of stars
+  new IntersectionObserver(([e]) => { const was = visible; visible = e.isIntersecting; if (visible && !was) { last = 0; requestAnimationFrame(frame); } }).observe(hero);
+  requestAnimationFrame(frame);
+})();
