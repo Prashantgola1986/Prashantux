@@ -130,26 +130,20 @@
         <!-- IA -->
         <section class="block" id="ia">
           <p class="num">05 — Information architecture</p>
-          <h2>Five tabs, organised around how people think about home</h2>
-          <p class="reveal">The structure follows the persona's mental model: <strong>rooms first</strong>, then the devices in them. Routines and media are always one tap away, and devices and settings sit behind a single tab.</p>
-          <div class="sitemap reveal">
-            <div class="sm-root" style="color:#fff">Simpli-Fi app</div>
-            <div class="sm-branches sm-branches--5">
-              <div class="sm-branch"><div class="sm-head" style="background:#6d28d9">Onboarding<small>first run</small></div>
-                <div class="sm-node">Splash</div><div class="sm-node">Login<ul><li>Email</li><li>Mobile + OTP</li><li>Social login</li></ul></div><div class="sm-node">Registration<ul><li>Success</li><li>Register device</li></ul></div></div>
-              <div class="sm-branch"><div class="sm-head" style="background:#7c3aed">Home<small>tab 1</small></div>
-                <div class="sm-node">Recent activities</div><div class="sm-node">My routines</div><div class="sm-node">My devices</div><div class="sm-node">Recently played</div></div>
-              <div class="sm-branch"><div class="sm-head" style="background:#a21caf">My Spaces<small>tab 2</small></div>
-                <div class="sm-node sm-node--key">Rooms<ul><li>Bedroom, kitchen, living…</li><li>Add / delete space</li></ul></div><div class="sm-node">Sensors &amp; appliances<ul><li>On / off</li><li>Switch off room</li></ul></div><div class="sm-node">Remotes<ul><li>Music system</li><li>Television</li><li>Air conditioner</li><li>Smart light</li></ul></div></div>
-              <div class="sm-branch"><div class="sm-head" style="background:#db2777">Routines<small>tab 3</small></div>
-                <div class="sm-node sm-node--key">Create routine<ul><li>When you say</li><li>At scheduled time</li><li>Add actions: smart home / music</li></ul></div><div class="sm-node">Routine history</div><div class="sm-node">Edit · play · delete</div></div>
-              <div class="sm-branch"><div class="sm-head" style="background:#e11d48">Devices<small>tab 4</small></div>
-                <div class="sm-node sm-node--key">HK-TREBL<ul><li>About: battery, storage</li><li>Bluetooth, LTE, Wi-Fi</li><li>Volume</li></ul></div><div class="sm-node">Sensors<ul><li>Pair sensor</li><li>Rename · deactivate · unpair</li></ul></div><div class="sm-node">IR blaster</div></div>
-              <div class="sm-branch"><div class="sm-head" style="background:#f97316">Media<small>tab 5</small></div>
-                <div class="sm-node">Audio · Video</div><div class="sm-node">Recently played</div><div class="sm-node">Playlists</div><div class="sm-node">Local media</div><div class="sm-node">Play on HK-TREBL</div></div>
-            </div>
-            <div class="sm-global"><span>Sliding menu</span><span>Search</span><span>Notifications</span><span>Alexa: links &amp; skills</span><span>User &amp; space settings</span><span>Help</span></div>
-          </div>
+          <h2>One home landing, eight clear branches</h2>
+          <p class="reveal">The IA maps every screen from first launch to the deepest setting. Onboarding and device registration happen once on the left; everything else hangs off a single <strong>Home landing</strong>, organised the way people think about their home: <strong>spaces first</strong>, then the devices, routines and media inside them. Tap the map to view it full size.</p>
+          <div class="jimg-wrap reveal"><a class="jimg" href="../assets/simplifi/information-architecture.webp" data-lightbox><img src="../assets/simplifi/information-architecture.webp" alt="Simpli-Fi information architecture: splash, login and device registration leading to the home landing with My Spaces, Routines, Media, My Devices, Notifications, Settings, Alexa app links and Help" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a></div>
+          <div class="wfc__text reveal" style="margin:1rem 0 1.4rem"><h4>Reading the map</h4><ol>
+            <li><b>Splash → Login:</b> Facebook, Google or user login, then <b>user registration</b> (user info and OTP verification) until the user is registered.</li>
+            <li><b>Device registration</b> (yellow panel) has two guided paths. <b>Simpli-Fi:</b> turn on, connect to Wi-Fi, select home Wi-Fi, register with the cloud, then enable Alexa with an Amazon login. <b>IR blaster:</b> create a space, add the IR blaster, connect it to Wi-Fi, finish setup, then rename and start using it.</li>
+            <li><b>My Spaces:</b> a spaces list (living room, kitchen, bedrooms, garage, terrace garden and any other area) and <b>Create space</b> (type, name, photo) → space created → <b>Add appliance / sensor</b>, with step-by-step pairing for Simpli-Fi sensors and IR-blaster appliances, including an “appliance not found” learning flow.</li>
+            <li><b>Routines:</b> create a new routine, either <b>command / voice based</b> (set a command, define tasks, add device actions) or <b>time based</b> (select a time, define tasks, add actions, add an appliance if it’s missing), then save. A routine list offers presets like Good Morning, Lower the Temp, Camera On and Good Night.</li>
+            <li><b>Media:</b> copy media through USB, audio and video, search, create or edit playlists, play audio or video, with a media list and playlists.</li>
+            <li><b>My Devices:</b> a device list split into <b>Simpli-Fi / IR blasters</b> (list, add new, select or create an area, add device) and <b>sensors &amp; appliances</b> (add new, select area, select and control a device: smart light, television, smart plug, air conditioner; remove, edit or move to a new space). The team was to finalise the appliance list and features per appliance.</li>
+            <li><b>Notifications:</b> security, device, battery and sensor alerts shown on screen, a notification list and delete.</li>
+            <li><b>Settings, Alexa app links and Help:</b> user profile, Simpli-Fi, IR blaster, Alexa and cloud settings; Alexa links, alarms and reminders, history and skills; and FAQs.</li>
+          </ol></div>
+          <div class="hmw reveal"><span>Why it’s shaped this way</span><p><strong>Set up once, then live in spaces.</strong> All the one-time technical work (registration, pairing, IR set-up) is kept out of daily use, and every daily area (spaces, routines, media, devices) is one tap from the Home landing.</p></div>
         </section>
 
         <!-- WIREFRAMES -->
