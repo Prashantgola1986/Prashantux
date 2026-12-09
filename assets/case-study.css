@@ -435,3 +435,7 @@ td strong { color: var(--text); }
 /* Photo cover on case-study hero */
 .cs-cover--photo { padding: 0; background: #eef4fb; }
 .cs-cover--photo img { width: 100%; display: block; }
+
+/* Fit-to-width images (personas, empathy maps) */
+.jimg--fit img { min-width: 0; }
+.theme .small { color: var(--muted); margin: .3rem 0 .6rem; }

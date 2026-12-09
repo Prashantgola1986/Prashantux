@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pioneer Smart Dashcam app — UX case study · Prashant Gola</title>
+  <meta property="og:image" content="https://prashantgola1986.github.io/prashantux/assets/pioneer/thumbnail.webp" />
+  <meta name="description" content="UX case study: why first-time setup and reconnection drive over a third of support volume for the Pioneer Smart Dashcam app, and the three concepts we chose to prototype." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="../assets/case-study.css" />
+</head>
+<body class="cs" style="--c1:#2563eb;--c2:#38bdf8">
+  <div class="progress" aria-hidden="true"></div>
+  <header class="nav" id="top">
+    <div class="container nav__inner">
+      <a href="../index.html" class="logo">Prashant<span>.</span></a>
+      <button class="nav__toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+      <nav class="nav__links">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#process">Process</a>
+        <a href="../index.html#contact" class="btn btn--small">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="cs-hero">
+      <div class="container">
+        <a href="../index.html#work" class="back link"><i>←</i> All case studies</a>
+        <p class="eyebrow reveal">Automotive safety · Mobile app · India &amp; U.S.</p>
+        <h1 class="cs-hero__title reveal">Pioneer Smart Dashcam: “Is it actually recording?”</h1>
+        <p class="cs-hero__sub reveal">A mixed-methods study of why first-time setup and daily reconnection drive over a third of support tickets, and how 12 drivers in two markets shaped the three concepts we chose to prototype.</p>
+        <div class="cs-cover cs-cover--photo reveal"><img src="../assets/pioneer/thumbnail.webp" alt="Pioneer Smart Dashcam concept: a lock-screen recording status and a trip-end recording and sync receipt" /></div>
+      </div>
+    </section>
+
+    <section class="cs-meta" id="overview">
+      <div class="container meta meta--role">
+        <div class="meta__role"><p class="eyebrow">Role</p><div class="role-pills"><span>UX Research</span><span>Workshop Facilitation</span><span>Information Architecture</span><span>Interaction Design</span><span>Collaboration</span></div></div>
+        <div><p class="eyebrow">Methods</p><p>Contextual inquiry, remote interviews, 7-day diary, ticket &amp; review audit, empathy maps, HMW, Crazy 8s</p></div>
+        <div><p class="eyebrow">Timeline</p><p>5 weeks · fieldwork Mar 10–21, 2025 · Bengaluru, Pune, Austin, Denver, Newark</p></div>
+      </div>
+    </section>
+
+    <div class="container cs-layout">
+      <aside class="toc"><p class="eyebrow">Contents</p>
+        <a href="#context">Context</a><a href="#problem">Problem</a><a href="#goals">Goals &amp; questions</a><a href="#method">Methodology</a><a href="#participants">Participants</a><a href="#findings">Findings</a><a href="#painpoints">Pain points ranked</a><a href="#persona">Personas</a><a href="#empathy">Empathy maps</a><a href="#journey">Journey map</a><a href="#hmw">How might we</a><a href="#brainstorm">Brainstorm</a><a href="#concepts">Concepts</a><a href="#ia">Information architecture</a><a href="#flow">User flow</a><a href="#wireframes">Wireframes</a><a href="#risks">Risks &amp; metrics</a><a href="#learnings">Learnings</a>
+      </aside>
+
+      <article class="cs-body">
+
+        <!-- CONTEXT -->
+        <section class="block" id="context">
+          <p class="num">01 — Background &amp; context</p>
+          <h2>Growth has outpaced setup reliability</h2>
+          <div class="bigstats">
+            <div class="bigstat reveal"><strong>310K+</strong><span>monthly active users, up from 40K eighteen months ago</span></div>
+            <div class="bigstat reveal"><strong>3.4★</strong><span>average app-store rating across iOS and Android</span></div>
+            <div class="bigstat reveal"><strong>38%</strong><span>of support tickets tagged “can't connect” or “camera offline”</span></div>
+          </div>
+          <p class="reveal">Product and Support agreed that first-time setup and day-to-day WiFi re-pairing caused the most frustration. But neither team had watched what actually happens when someone unboxes the camera or loses connection mid-drive. The Connected Car product group commissioned this study ahead of Q3 roadmap planning.</p>
+        </section>
+
+        <!-- PROBLEM -->
+        <section class="block" id="problem">
+          <p class="num">02 — Problem statement</p>
+          <h2>What we didn't understand</h2>
+          <div class="hmw reveal"><span>Problem statement</span><p>“We don't understand why setup and reconnection fail often enough to drive over a third of support volume, or how much of that friction causes outright abandonment before a first recording is ever saved.”</p></div>
+        </section>
+
+        <!-- GOALS -->
+        <section class="block" id="goals">
+          <p class="num">03 — Goals &amp; research questions</p>
+          <h2>What we set out to learn</h2>
+          <div class="two-col">
+            <div class="panel reveal"><h4>🎯 Goals</h4><ul class="ticks"><li>Understand the mental model users bring to WiFi pairing</li><li>Identify moments where trust in the app breaks down</li><li>Surface differences in context between India and the U.S.</li><li>Generate prioritised opportunity areas for Q3 design</li></ul></div>
+            <div class="panel reveal"><h4>❓ Research questions</h4><ul class="ticks"><li>Where does actual pairing behaviour diverge from expectations?</li><li>How do users notice and recover from a dropped connection?</li><li>What role does the app play in users' sense of safety?</li><li>How do storage limits and backup fit real habits?</li><li>Where do market or vehicle differences reshape these problems?</li></ul></div>
+          </div>
+        </section>
+
+        <!-- METHOD -->
+        <section class="block" id="method">
+          <p class="num">04 — Methodology</p>
+          <h2>A mixed-methods approach</h2>
+          <div class="methods">
+            <div class="mcard reveal"><span class="mcard__ico">🚗</span><h4>Contextual inquiry (in-vehicle)</h4><p><strong>6 participants · 60–75 min.</strong> Observed a live first-time setup and a real drive, in the user's own car.</p></div>
+            <div class="mcard reveal"><span class="mcard__ico">💻</span><h4>Moderated remote interviews</h4><p><strong>6 participants · 45 min.</strong> Deeper probing on habits, trust and past incidents, with a screen-share walkthrough.</p></div>
+            <div class="mcard reveal"><span class="mcard__ico">📓</span><h4>7-day connectivity diary</h4><p><strong>All 12 participants.</strong> Captured drop-off and reconnect events in the moment, via WhatsApp/SMS prompts.</p></div>
+            <div class="mcard reveal"><span class="mcard__ico">🎫</span><h4>Support ticket &amp; review audit</h4><p><strong>412 tickets · 180 reviews.</strong> Triangulated the qualitative themes against existing quantitative signal.</p></div>
+          </div>
+
+          <h3 class="sub reveal">Five weeks, plan to readout</h3>
+          <div class="agenda reveal">
+            <div><b>Week 1</b><span>Screener finalisation, recruitment, discussion guide review</span></div>
+            <div><b>Week 2</b><span>Contextual inquiries in India + diary study kickoff</span></div>
+            <div><b>Week 3</b><span>Remote interviews in the U.S. + continued diary collection</span></div>
+            <div><b>Week 4</b><span>Synthesis: affinity mapping, personas, journey &amp; empathy maps</span></div>
+            <div><b>Week 5</b><span>HMW workshop, brainstorm session, readout deck &amp; presentation</span></div>
+          </div>
+        </section>
+
+        <!-- PARTICIPANTS -->
+        <section class="block" id="participants">
+          <p class="num">05 — Participants &amp; recruitment</p>
+          <h2>12 participants, evenly split across markets</h2>
+          <div class="table-wrap reveal"><table>
+            <thead><tr><th>Segment</th><th>Criteria</th><th>n</th></tr></thead>
+            <tbody>
+              <tr><td>Rideshare / commercial drivers</td><td>India-based; owns dashcam 1–12 months; drives 4+ hrs/day</td><td>4</td></tr>
+              <tr><td>Personal vehicle owners</td><td>Owns dashcam 1–12 months; daily commute + occasional trips</td><td>5</td></tr>
+              <tr><td>Road-trip / RV enthusiasts</td><td>U.S.-based; 3+ multi-day road trips per year</td><td>3</td></tr>
+            </tbody>
+          </table></div>
+          <h3 class="sub reveal">Who we spoke with</h3>
+          <div class="table-wrap reveal"><table>
+            <thead><tr><th>ID</th><th>Market</th><th>Segment</th><th>Vehicle use</th></tr></thead>
+            <tbody>
+              <tr><td>P01</td><td>Bengaluru, IN</td><td>Rideshare driver</td><td>Commercial, 9+ hrs/day</td></tr>
+              <tr><td>P02</td><td>Bengaluru, IN</td><td>Rideshare driver</td><td>Commercial, 8 hrs/day</td></tr>
+              <tr><td>P03</td><td>Pune, IN</td><td>Personal owner</td><td>Daily commute</td></tr>
+              <tr><td>P04</td><td>Pune, IN</td><td>Personal owner</td><td>Commute + family trips</td></tr>
+              <tr><td>P05</td><td>Bengaluru, IN</td><td>Rideshare driver</td><td>Commercial, 10 hrs/day</td></tr>
+              <tr><td>P06</td><td>Pune, IN</td><td>Personal owner</td><td>Daily commute</td></tr>
+              <tr><td>P07</td><td>Austin, US</td><td>Personal owner</td><td>Daily commute</td></tr>
+              <tr><td>P08</td><td>Denver, US</td><td>Road-trip enthusiast</td><td>Weekend/long trips</td></tr>
+              <tr><td>P09</td><td>Newark, US</td><td>Personal owner</td><td>Daily commute</td></tr>
+              <tr><td>P10</td><td>Austin, US</td><td>Road-trip enthusiast</td><td>Weekend/long trips</td></tr>
+              <tr><td>P11</td><td>Denver, US</td><td>Personal owner</td><td>Daily commute</td></tr>
+              <tr><td>P12</td><td>Newark, US</td><td>Road-trip enthusiast</td><td>Weekend/long trips</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+
+        <!-- FINDINGS -->
+        <section class="block" id="findings">
+          <p class="num">06 — Research findings</p>
+          <h2>Five themes from the field</h2>
+          <p class="reveal">Between March 10 and 21, 2025 we ran 12 sessions: 6 contextual inquiries in India and 6 remote moderated interviews in the U.S., plus a 7-day connectivity diary with every participant.</p>
+          <div class="themes">
+            <div class="theme reveal"><span>01</span><h4>First pairing rarely works on the first try</h4><p><strong>9 of 12</strong> participants needed more than one attempt. The app asks users to leave their phone's normal WiFi, manually join the camera's own network, then switch back. Most expected this to happen automatically, as it does with Bluetooth speakers. Five needed the printed manual or a YouTube video to get through it.</p>
+              <div class="pairq"><q>I thought my phone was broken because the app just sat there spinning. Nobody told me I had to go into my phone settings first.</q><cite>P04, Pune</cite><q>I've paired a lot of gadgets. This is the only one where I had to leave the app to fix the app.</q><cite>P09, Newark</cite></div></div>
+            <div class="theme reveal"><span>02</span><h4>“Is it actually recording?” is a constant, low-grade anxiety</h4><p><strong>8 of 12</strong> rated the in-app status indicator “not trustworthy enough”. Every rideshare driver described pulling over, or waiting at a light, to check the app was still live after a passenger dispute or near-miss. Several trust only the camera's physical LED, not the app.</p>
+              <div class="pairq"><q>If I get into an argument with a rider, I need to know right then that it's recording, not find out three hours later it wasn't connected.</q><cite>P05, Bengaluru</cite></div></div>
+            <div class="theme reveal"><span>03</span><h4>Reconnection after a drop is silent and unexplained</h4><p><strong>47 disconnect events</strong> were logged in 7 days, an average of 0.56 a day per participant. In <strong>31 of 47</strong>, the app gave no clear reason (just a generic “camera disconnected”) and no word on whether footage from the gap was lost. Parking-lot re-pairing was the single largest cause.</p>
+              <div class="pairq"><q>It just says ‘disconnected.’ Disconnected from what, since when, did it save the drive to my hotel or not?</q><cite>P08, Denver</cite></div></div>
+            <div class="theme reveal"><span>04</span><h4>Storage anxiety drives risk-averse hoarding</h4><p><strong>7 of 12</strong> manually review and download clips “just in case”. People using the bundled 32GB card hit “storage full” warnings within 2–3 weeks. Rather than trusting loop recording, most reviewed footage by hand, which they called tedious on a small screen with no bulk actions.</p></div>
+            <div class="theme reveal"><span>05</span><h4>India and the U.S. share the problems but differ on urgency</h4>
+              <div class="two-col" style="margin-top:1rem">
+                <div class="panel"><h4>🇮🇳 India · rideshare drivers</h4><p>Reliability is an income-and-safety issue tied to daily disputes and traffic incidents. They check the app <strong>8–15 times a day</strong>. None had used cloud backup.</p></div>
+                <div class="panel"><h4>🇺🇸 U.S. · road-trip users</h4><p>They care most about long, unattended recording and cloud backup across multi-day trips without WiFi. They check the app <strong>1–3 times a day</strong>.</p></div>
+              </div></div>
+          </div>
+        </section>
+
+        <!-- PAIN POINTS -->
+        <section class="block" id="painpoints">
+          <p class="num">07 — Synthesis</p>
+          <h2>Pain points, ranked by frequency and severity</h2>
+          <div class="table-wrap reveal"><table>
+            <thead><tr><th>#</th><th>Pain point</th><th>Frequency</th><th>Severity</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Ambiguous connection status: can't tell if it's recording</td><td>12/12</td><td>High</td></tr>
+              <tr><td>2</td><td>Manual OS-level WiFi switching, unexplained upfront</td><td>9/12</td><td>High</td></tr>
+              <tr><td>3</td><td>Disconnect errors give no cause or recovery guidance</td><td>10/12</td><td>High</td></tr>
+              <tr><td>4</td><td>No bulk clip review, download or delete</td><td>7/12</td><td>Medium</td></tr>
+              <tr><td>5</td><td>Cloud backup undiscovered or unused by the India segment</td><td>6/6 (India)</td><td>Medium</td></tr>
+              <tr><td>6</td><td>Software update prompts interrupt active recording</td><td>5/12</td><td>Medium</td></tr>
+            </tbody>
+          </table></div>
+          <h3 class="sub reveal">Five opportunity areas for Q3</h3>
+          <div class="insights">
+            <div class="insight reveal"><span>01</span><h4>Make recording status unmistakable</h4><p>Glanceable in under a second, and it survives backgrounding the app.</p></div>
+            <div class="insight reveal"><span>02</span><h4>Guide first pairing as one continuous flow</h4><p>Including the OS WiFi hand-off.</p></div>
+            <div class="insight reveal"><span>03</span><h4>Explain disconnects in plain language</h4><p>Cause, footage impact, and one clear recovery action.</p></div>
+            <div class="insight reveal"><span>04</span><h4>Lightweight clip triage</h4><p>Tools to review clips quickly, so people stop hoarding by hand.</p></div>
+            <div class="insight reveal"><span>05</span><h4>Localise cloud backup's value</h4><p>Make the case for backup to India users who have never needed it.</p></div>
+          </div>
+        </section>
+
+        <!-- PERSONAS -->
+        <section class="block" id="persona">
+          <p class="num">08 — Personas</p>
+          <h2>Three drivers, three relationships with the app</h2>
+          <p class="reveal">Built from the contextual inquiries, interviews and diary: two personas from India and one from the U.S. Tap any image to view it full size.</p>
+          <div class="jimg-wrap reveal"><a class="jimg jimg--fit" href="../assets/pioneer/persona-rajesh.webp" data-lightbox><img src="../assets/pioneer/persona-rajesh.webp" alt="Persona 1: Rajesh Menon, rideshare driver in Bengaluru. Goals, behaviours, frustrations and priorities" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a></div>
+          <div class="jimg-wrap reveal"><a class="jimg jimg--fit" href="../assets/pioneer/persona-priya.webp" data-lightbox><img src="../assets/pioneer/persona-priya.webp" alt="Persona 2: Priya Nair, personal vehicle owner in Pune. Goals, behaviours, frustrations and priorities" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a></div>
+          <div class="jimg-wrap reveal"><a class="jimg jimg--fit" href="../assets/pioneer/persona-derek.webp" data-lightbox><img src="../assets/pioneer/persona-derek.webp" alt="Persona 3: Derek Coleman, road-trip enthusiast in Austin. Goals, behaviours, frustrations and priorities" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a></div>
+        </section>
+
+        <!-- EMPATHY -->
+        <section class="block" id="empathy">
+          <p class="num">09 — Empathy maps</p>
+          <h2>Inside the moment of using the dashcam app</h2>
+          <p class="reveal">Each map captures a specific, real moment: mid-shift at a red light, alone in the driveway at setup, and back at the hotel after a day in low-signal areas.</p>
+          <div class="jimg-wrap reveal"><a class="jimg jimg--fit" href="../assets/pioneer/empathy-rajesh.webp" data-lightbox><img src="../assets/pioneer/empathy-rajesh.webp" alt="Empathy map for Rajesh Menon: says, thinks, does, feels, pain and gain" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a></div>
+          <div class="jimg-wrap reveal"><a class="jimg jimg--fit" href="../assets/pioneer/empathy-priya.webp" data-lightbox><img src="../assets/pioneer/empathy-priya.webp" alt="Empathy map for Priya Nair: says, thinks, does, feels, pain and gain" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a></div>
+          <div class="jimg-wrap reveal"><a class="jimg jimg--fit" href="../assets/pioneer/empathy-derek.webp" data-lightbox><img src="../assets/pioneer/empathy-derek.webp" alt="Empathy map for Derek Coleman: says, thinks, does, feels, pain and gain" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a></div>
+        </section>
+
+        <!-- JOURNEY -->
+        <section class="block" id="journey">
+          <p class="num">10 — Journey map</p>
+          <h2>From unboxing to “did it save?”</h2>
+          <p class="reveal">One composite journey across six stages. The emotional low points line up with the top-ranked pain points: first pairing and the unexplained disconnect.</p>
+          <div class="jimg-wrap reveal"><a class="jimg" href="../assets/pioneer/journey-map.webp" data-lightbox><img src="../assets/pioneer/journey-map.webp" alt="Journey map across six stages: unbox and pair, first recording, daily driving, disconnect, review clips, backup and update. Rows for doing, saying, feeling, pain points and opportunities" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a></div>
+        </section>
+
+        <!-- HMW -->
+        <section class="block" id="hmw">
+          <p class="num">11 — How might we</p>
+          <h2>Turning findings into design questions</h2>
+          <p class="reveal">Each statement reframes a specific pain point as an open, optimistic design question. The research and design team drafted them individually, then refined them together in the March 26 workshop: <strong>14 statements across five themes</strong>.</p>
+          <div class="themes">
+            <div class="theme reveal"><span>Theme 1 · Trust &amp; status clarity</span><p class="small">Rooted in: 12/12 participants distrust the in-app status indicator</p><ul class="ticks"><li>HMW make recording status trustworthy at a single glance, even from across the car?</li><li>HMW make the app's status match what the camera's own LED is already telling the user?</li><li>HMW reassure a user mid-drive without requiring them to unlock their phone?</li></ul></div>
+            <div class="theme reveal"><span>Theme 2 · Onboarding &amp; pairing</span><p class="small">Rooted in: 9/12 failed first-time pairing on the first attempt</p><ul class="ticks"><li>HMW guide a user through the OS-level WiFi switch instead of assuming they'll figure it out?</li><li>HMW make first setup feel as automatic as pairing a Bluetooth speaker?</li><li>HMW let a struggling user recover without leaving the app to search for help?</li></ul></div>
+            <div class="theme reveal"><span>Theme 3 · Connectivity recovery</span><p class="small">Rooted in: 47 disconnect events in 7 days, 31 with no explanation given</p><ul class="ticks"><li>HMW tell a user exactly what caused a disconnect, in plain language?</li><li>HMW show whether footage was still captured locally during a drop?</li><li>HMW give every trip a clear “recorded &amp; synced” receipt at the end?</li></ul></div>
+            <div class="theme reveal"><span>Theme 4 · Storage &amp; retrieval</span><p class="small">Rooted in: 7/12 manually hoard clips out of storage anxiety</p><ul class="ticks"><li>HMW help users trust loop recording enough to stop manually hoarding clips?</li><li>HMW surface “notable” clips automatically instead of requiring manual review?</li><li>HMW make bulk review and cleanup fast on a small phone screen?</li></ul></div>
+            <div class="theme reveal"><span>Theme 5 · Market-specific fit</span><p class="small">Rooted in: cloud backup unused by 6/6 India participants, essential for U.S. road-trippers</p><ul class="ticks"><li>HMW make the value of cloud backup obvious to users who've never needed it before?</li><li>HMW tailor onboarding emphasis by real-world use case: daily disputes vs. multi-day trips?</li><li>HMW design for drivers who check the app 15 times a day and drivers who check it once a week, in one interface?</li></ul></div>
+          </div>
+          <h3 class="sub reveal">Prioritisation going into ideation</h3>
+          <div class="table-wrap reveal"><table>
+            <thead><tr><th>Theme</th><th>Impact</th><th>Feasibility (Q3)</th></tr></thead>
+            <tbody>
+              <tr><td>Trust &amp; status clarity</td><td>High</td><td>High</td></tr>
+              <tr><td>Connectivity recovery</td><td>High</td><td>Medium</td></tr>
+              <tr><td>Onboarding &amp; pairing</td><td>High</td><td>Medium</td></tr>
+              <tr><td>Storage &amp; retrieval</td><td>Medium</td><td>High</td></tr>
+              <tr><td>Market-specific fit</td><td>Medium</td><td>Low: needs localisation resourcing</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+
+        <!-- BRAINSTORM -->
+        <section class="block" id="brainstorm">
+          <p class="num">12 — Brainstorming session</p>
+          <h2>From How Might We to concepts worth prototyping</h2>
+          <p class="reveal">I co-facilitated a <strong>90-minute, in-person session</strong> on March 26, 2025 with the Product Manager. There were <strong>8 cross-functional participants</strong>: UX research, product management, connectivity and mobile engineering, customer support, and visual design.</p>
+          <div class="agenda reveal">
+            <div><b>Input</b><span>14 How Might We statements across 5 themes</span></div>
+            <div><b>Crazy 8s</b><span>8 minutes, 8 ideas each, no discussion, on the Trust &amp; Status HMWs</span></div>
+            <div><b>Silent ideation</b><span>Individual sticky notes across all themes</span></div>
+            <div><b>Clustering</b><span>Group affinity clustering on the whiteboard</span></div>
+            <div><b>Dot voting</b><span>3 dots per person, placed on any idea</span></div>
+          </div>
+          <h3 class="sub reveal">Three clusters, 33 ideas</h3>
+          <div class="themes">
+            <div class="theme reveal"><span>Cluster 1 · Trust &amp; status clarity · 11 ideas</span><ul class="ticks"><li>Full-screen colour wash (green/red) while the camera is open, visible from across the car</li><li>Home-screen widget showing live status without opening the app</li><li>Sync the app's status dot colour and blink pattern to the camera's physical LED</li><li>Audible chime on connect/disconnect, configurable per user</li><li>Dash-mount companion light that mirrors app status (hardware add-on)</li><li>★ Persistent lock-screen live activity showing recording status in real time</li></ul></div>
+            <div class="theme reveal"><span>Cluster 2 · Onboarding &amp; pairing · 9 ideas</span><ul class="ticks"><li>★ Single guided flow that hands off to OS WiFi settings and auto-returns to the app</li><li>In-app AR overlay showing exactly where to tap in phone settings</li><li>QR code on the camera that pre-fills WiFi credentials</li><li>15-second animated explainer shown before the WiFi switch happens</li><li>Progress bar spanning the whole setup, including the OS detour</li></ul></div>
+            <div class="theme reveal"><span>Cluster 3 · Connectivity recovery · 13 ideas</span><ul class="ticks"><li>★ Trip-end “recording &amp; sync receipt” summarising what was captured and backed up</li><li>Plain-language disconnect causes (“out of WiFi range”, “camera powered off”)</li><li>Timeline view showing exactly when gaps occurred during a trip</li><li>Push notification the moment the connection is restored, not just when it drops</li><li>Automatic background retry with a visible countdown</li></ul></div>
+          </div>
+          <h3 class="sub reveal">Dot-voting results <small>(8 participants × 3 dots)</small></h3>
+          <div class="bars reveal">
+            <div class="bar"><span class="bar__label">Trip-end recording &amp; sync receipt</span><span class="bar__track"><span class="bar__fill" style="--w:100%"></span></span><span class="bar__val">11</span></div>
+            <div class="bar"><span class="bar__label">Single guided pairing flow with OS hand-off</span><span class="bar__track"><span class="bar__fill" style="--w:82%"></span></span><span class="bar__val">9</span></div>
+            <div class="bar"><span class="bar__label">Persistent lock-screen recording status</span><span class="bar__track"><span class="bar__fill" style="--w:73%"></span></span><span class="bar__val">8</span></div>
+            <div class="bar"><span class="bar__label">Plain-language disconnect causes</span><span class="bar__track"><span class="bar__fill" style="--w:55%"></span></span><span class="bar__val">6</span></div>
+            <div class="bar"><span class="bar__label">QR-code WiFi credential pairing</span><span class="bar__track"><span class="bar__fill" style="--w:36%"></span></span><span class="bar__val">4</span></div>
+            <div class="bar"><span class="bar__label">Home-screen live status widget</span><span class="bar__track"><span class="bar__fill" style="--w:27%"></span></span><span class="bar__val">3</span></div>
+          </div>
+        </section>
+
+        <!-- CONCEPTS -->
+        <section class="block" id="concepts">
+          <p class="num">13 — Concepts selected to prototype</p>
+          <h2>The top three, by votes and feasibility</h2>
+          <div class="recs">
+            <div class="rec reveal"><span>01</span><div><h4>Trip-end recording &amp; sync receipt · 11 votes</h4><p>A short summary after each drive: minutes recorded, whether it synced to the cloud, and any gaps with plain-language causes. It directly answers Derek's “did it back up or not?”</p></div></div>
+            <div class="rec reveal"><span>02</span><div><h4>Single guided pairing flow · 9 votes</h4><p>The app walks the user into the phone's WiFi settings and back, narrating each step, instead of leaving them to discover the OS detour on their own. It directly answers Priya's biggest setup frustration.</p></div></div>
+            <div class="rec reveal"><span>03</span><div><h4>Persistent recording-status indicator · 8 votes</h4><p>A lock-screen live activity, an always-visible status that survives backgrounding the app and can be read in under a second. It directly answers Rajesh's mid-shift anxiety.</p></div></div>
+          </div>
+        </section>
+
+        <!-- IA -->
+        <section class="block" id="ia">
+          <p class="num">14 — Information architecture</p>
+          <h2>Re-organising the app around one question</h2>
+          <p class="reveal">I reshaped the navigation so that every opportunity area has a home. Recording status is no longer a screen you navigate to. It persists on the lock screen and at the top of every tab. Green nodes are new from the research, and amber nodes are reworked.</p>
+          <div class="jimg-wrap reveal"><a class="jimg" href="../assets/pioneer/information-architecture.webp" data-lightbox><img src="../assets/pioneer/information-architecture.webp" alt="Proposed information architecture: Onboarding, Live, Trips, Clips, Cloud and Settings, with new and reworked screens marked" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a></div>
+        </section>
+
+        <!-- FLOW -->
+        <section class="block" id="flow">
+          <p class="num">15 — User flow</p>
+          <h2>Guided pairing, across app, OS and camera</h2>
+          <p class="reveal">A swimlane view of concept #2. One progress bar spans the OS detour. The app explains the WiFi switch before it happens, and the camera LED confirms the same status the app shows.</p>
+          <div class="jimg-wrap reveal"><a class="jimg" href="../assets/pioneer/pairing-flow.webp" data-lightbox><img src="../assets/pioneer/pairing-flow.webp" alt="Swimlane user flow for the guided pairing concept across the app, phone OS and camera" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a></div>
+        </section>
+
+        <!-- WIREFRAMES -->
+        <section class="block" id="wireframes">
+          <p class="num">16 — Wireframes</p>
+          <h2>The three concepts, sketched</h2>
+          <p class="reveal">Low-fidelity wireframes for the three dot-voting winners, plus clip triage from the storage theme, ready for prototype testing.</p>
+          <div class="jimg-wrap reveal"><a class="jimg" href="../assets/pioneer/wireframes.webp" data-lightbox><img src="../assets/pioneer/wireframes.webp" alt="Five low-fidelity wireframes: guided pairing, auto-return, lock-screen status, trip receipt and clip triage" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a></div>
+        </section>
+
+        <!-- RISKS -->
+        <section class="block" id="risks">
+          <p class="num">17 — Risks &amp; method</p>
+          <h2>What could go wrong, and how we planned for it</h2>
+          <div class="table-wrap reveal"><table>
+            <thead><tr><th>Risk</th><th>Mitigation</th></tr></thead>
+            <tbody>
+              <tr><td>India sessions depend on field-partner scheduling and traffic</td><td>Buffer day in Week 2; remote fallback pre-arranged</td></tr>
+              <tr><td>Diary compliance drop-off</td><td>Daily WhatsApp nudge; pro-rata incentive</td></tr>
+              <tr><td>Self-reported issues may undercount real frequency</td><td>Cross-reference with app telemetry, with consent</td></tr>
+            </tbody>
+          </table></div>
+          <p class="callout reveal"><strong>A note on method:</strong> the findings are qualitative and directional, drawn from a sample of 12. Frequency counts reflect this sample and aren't statistically representative of the full user base. They exist to prioritise which problems warrant deeper quantitative validation through in-app analytics or a follow-up survey.</p>
+        </section>
+
+        <!-- LEARNINGS -->
+        <section class="block" id="learnings">
+          <p class="num">18 — Reflection</p>
+          <h2>What I learned</h2>
+          <ul class="learn">
+            <li class="reveal">Watching a real setup in the user's own car showed things tickets never could. The OS WiFi detour was invisible in the data, but obvious within minutes of observation.</li>
+            <li class="reveal">The same problem carries different stakes in different markets. For Bengaluru drivers status is about income and safety. For U.S. road-trippers it's about proof of backup, so one interface has to serve both.</li>
+            <li class="reveal">Tracing every HMW and concept back to a specific finding kept a cross-functional room aligned. Engineering and Support could see exactly which pain point each idea answered.</li>
+          </ul>
+        </section>
+      </article>
+    </div>
+
+    <a href="healthcare.html" class="next" style="--c1:#f97316;--c2:#facc15">
+      <div class="container">
+        <p class="eyebrow">Next case study</p>
+        <h2>Patient appointment booking <i>→</i></h2>
+      </div>
+    </a>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> Prashant Gola. Designed &amp; built with care.</p>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+  <div class="lightbox" hidden><button class="lightbox__close" aria-label="Close">✕</button><img alt="" /></div>
+  <div class="cursor" aria-hidden="true"></div>
+  <script src="../assets/script.js"></script>
+</body>
+</html>
