@@ -401,3 +401,10 @@ td strong { color: var(--text); }
 .jimg { position: relative; display: block; }
 .jimg img { width: 100%; min-width: 760px; display: block; }
 .jimg:hover .shot__zoom { opacity: 1; }
+
+/* Role pills in case study meta */
+.meta--role { grid-template-columns: 2fr 1fr 1fr; }
+.role-pills { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .3rem; }
+.role-pills span { padding: .55rem 1.05rem; border-radius: 999px; background: #1e1e22; border: 1px solid #2a2a30; color: #e6e6ea; font-size: .92rem; font-weight: 500; white-space: nowrap; }
+@media (max-width: 900px) { .meta--role { grid-template-columns: 1fr 1fr; } .meta__role { grid-column: 1 / -1; } }
+@media (max-width: 720px) { .meta--role { grid-template-columns: 1fr; } }
