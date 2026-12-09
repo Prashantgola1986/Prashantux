@@ -489,3 +489,5 @@ td strong { color: var(--text); }
 .wfc__text li::before { content: counter(n); position: absolute; left: 0; top: 0; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #4f9a4b; color: #fff; font-weight: 700; font-size: .8rem; display: grid; place-items: center; }
 .wfc__text b { color: var(--text); }
 @media (max-width: 800px) { .wfc { grid-template-columns: 1fr; } }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: .4rem 0 .6rem; }
+@media (max-width: 700px) { .row2 { grid-template-columns: 1fr; } }
