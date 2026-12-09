@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harman Simpli-Fi: Smart home made simple — UX case study · Prashant Gola</title>
+  <meta property="og:image" content="https://prashantgola1986.github.io/prashantux/assets/simplifi/thumbnail.webp" />
+  <meta name="description" content="UX case study: designing Harman Simpli-Fi, a mobile app that brings spaces, sensors, appliances, routines and media for the HK-TREBL smart-home hub into one simple place." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="../assets/case-study.css" />
+</head>
+<body class="cs" style="--c1:#8b5cf6;--c2:#ec4899">
+  <div class="progress" aria-hidden="true"></div>
+  <header class="nav" id="top">
+    <div class="container nav__inner">
+      <a href="../index.html" class="logo">Prashant<span>.</span></a>
+      <button class="nav__toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+      <nav class="nav__links">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#process">Process</a>
+        <a href="../index.html#contact" class="btn btn--small">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="cs-hero">
+      <div class="container">
+        <a href="../index.html#work" class="back link"><i>←</i> All case studies</a>
+        <p class="eyebrow reveal">Smart home · IoT · Mobile app</p>
+        <h1 class="cs-hero__title reveal">Harman Simpli-Fi: one simple app for the whole smart home</h1>
+        <p class="cs-hero__sub reveal">Simpli-Fi pairs with the HK-TREBL hub to control lights, AC, TV, music and sensors across every room. I designed the mobile app end to end, from research and information architecture to wireframes and the final UI, so that setting up and running a connected home feels as easy as using a remote.</p>
+        <div class="cs-cover cs-cover--photo reveal"><img src="../assets/simplifi/thumbnail.webp" alt="Harman Simpli-Fi app: home dashboard and paired sensors" /></div>
+      </div>
+    </section>
+
+    <section class="cs-meta" id="overview">
+      <div class="container meta meta--role">
+        <div class="meta__role"><p class="eyebrow">Role</p><div class="role-pills"><span>UX/UI Design</span><span>Product Design</span><span>UX Research</span><span>Information Architecture</span><span>Interaction Design</span><span>Visual Design</span></div></div>
+        <div><p class="eyebrow">Client</p><p>Harman · Simpli-Fi mobile app for the HK-TREBL hub</p></div>
+        <div><p class="eyebrow">Deliverables</p><p>Persona, brainstorm, information architecture, wireframes (home, remotes, routines, media), high-fidelity UI</p></div>
+      </div>
+    </section>
+
+    <div class="container cs-layout">
+      <aside class="toc"><p class="eyebrow">Contents</p>
+        <a href="#context">Context</a><a href="#research">User research</a><a href="#persona">User persona</a><a href="#brainstorm">Brainstorming</a><a href="#ia">Information architecture</a><a href="#wireframes">Wireframes</a><a href="#visual">Visual design</a>
+      </aside>
+
+      <article class="cs-body">
+
+        <!-- CONTEXT -->
+        <section class="block" id="context">
+          <p class="num">01 — Context &amp; problem</p>
+          <h2>Many smart devices, too many apps</h2>
+          <p class="lead reveal">A modern home has a smart bulb from one brand, an AC with an IR remote, a TV, a speaker and a handful of sensors, and each one comes with its own app or remote. <strong>Simpli-Fi</strong> is Harman's answer: the <strong>HK-TREBL</strong> hub connects them all, and one app lets people control them room by room, automate them with routines and play their media.</p>
+          <div class="hmw reveal"><span>Problem statement</span><p>People want a smart home, but setting one up means pairing many devices, learning many apps and remembering which remote does what. How might we make pairing, controlling and automating every device in the home feel simple, even for someone who has never set up a smart device before?</p></div>
+          <div class="insights">
+            <div class="insight reveal"><span>🏠</span><h4>Organise by room</h4><p>People think in spaces (bedroom, kitchen), not in device lists.</p></div>
+            <div class="insight reveal"><span>🔗</span><h4>Easy pairing</h4><p>Adding a sensor or appliance to HK-TREBL should take one tap and clear feedback.</p></div>
+            <div class="insight reveal"><span>⏰</span><h4>Routines</h4><p>“Good morning” should turn on the lights, the AC and the music in one go.</p></div>
+            <div class="insight reveal"><span>🎵</span><h4>Media built in</h4><p>Music and video play on HK-TREBL from the same app.</p></div>
+          </div>
+        </section>
+
+        <!-- RESEARCH -->
+        <section class="block" id="research">
+          <p class="num">02 — User research</p>
+          <h2>Understanding how people live with smart devices</h2>
+          <p class="reveal">Before designing, I wanted to understand how people actually use the connected devices they already own, and where they give up.</p>
+          <div class="methods">
+            <div class="mcard reveal"><span class="mcard__ico">🎙️</span><h4>User interviews</h4><p>Conversations with smart-home owners and first-time buyers about their devices, apps and daily routines</p></div>
+            <div class="mcard reveal"><span class="mcard__ico">🔍</span><h4>Competitive review</h4><p>Setup, control and automation flows in leading smart-home and voice-assistant apps</p></div>
+            <div class="mcard reveal"><span class="mcard__ico">🤝</span><h4>Stakeholder sessions</h4><p>Workshops with the Harman product and engineering teams on HK-TREBL's capabilities and IR blaster</p></div>
+          </div>
+          <h3 class="sub reveal">What we heard</h3>
+          <div class="themes">
+            <div class="theme reveal"><span>01</span><h4>Too many apps and remotes</h4><p>People switch between a different app for the lights, the AC and the speaker, and still reach for the physical remote for the TV.</p></div>
+            <div class="theme reveal"><span>02</span><h4>Pairing is where people give up</h4><p>Adding a device with no clear progress or feedback felt risky, and users weren't sure whether it had worked.</p></div>
+            <div class="theme reveal"><span>03</span><h4>Rooms, not device names</h4><p>People describe their home as “the bedroom lamp”, not “SideTable2 Lamp”. Grouping by space made control faster.</p></div>
+            <div class="theme reveal"><span>04</span><h4>Automation feels technical</h4><p>Routines are valued but rarely set up, because building them felt like programming. People wanted simple triggers: a phrase they say, or a time.</p></div>
+            <div class="theme reveal"><span>05</span><h4>Status must be visible</h4><p>Users want to see at a glance whether the hub is online, its battery and storage, and which sensors are active.</p></div>
+          </div>
+        </section>
+
+        <!-- PERSONA -->
+        <section class="block" id="persona">
+          <p class="num">03 — User persona</p>
+          <h2>Who we designed for</h2>
+          <div class="pcards">
+            <div class="pcard reveal"><div class="pcard__photo"><span style="background:#7c3aed">AR</span></div><div class="pcard__body">
+              <p class="pcard__label" style="color:#7c3aed !important">Primary persona</p>
+              <p class="pcard__name">Ananya Rao</p>
+              <p class="pcard__sub">32 · IT professional · lives with her partner and parents · 3BHK apartment</p>
+              <div class="pcard__grid">
+                <p><b>Goals</b><br>Control lights, AC, TV and music from one app. Set a “Good morning” and “Good night” routine once and forget it. Make the home easy for her parents too.</p>
+                <p><b>Frustrations</b><br>Five apps and three remotes. Pairing that fails without explanation. Device names that mean nothing. Automations that feel like coding.</p>
+                <p><b>Behaviours</b><br>Uses her phone for everything. Plays music while cooking. Checks the AC from the office before heading home.</p>
+                <p><b>Needs</b><br>Room-based control, one-tap pairing with clear feedback, simple routines by voice phrase or time, and device status at a glance.</p>
+              </div>
+              <p class="pcard__quote">“I don't want to manage my smart home. I want it to just work when I walk in.”</p>
+            </div></div>
+          </div>
+        </section>
+
+        <!-- BRAINSTORM -->
+        <section class="block" id="brainstorm">
+          <p class="num">04 — Brainstorming</p>
+          <h2>From research themes to app features</h2>
+          <p class="reveal">With the Harman product and engineering teams, I turned the research themes into How Might We questions, ran a quick ideation round, then clustered and prioritised the ideas into the core of the app.</p>
+          <div class="agenda reveal">
+            <div><b>How Might We</b><span>One question for each research theme</span></div>
+            <div><b>Ideation</b><span>Individual sketches and sticky notes</span></div>
+            <div><b>Clustering</b><span>Affinity grouping into feature areas</span></div>
+            <div><b>Prioritising</b><span>Impact vs. effort with engineering</span></div>
+          </div>
+          <div class="themes">
+            <div class="theme reveal"><span>HMW · make control feel like one remote?</span><ul class="ticks"><li>★ Spaces: group every device by room</li><li>★ Universal remotes for music, TV and AC through the IR blaster</li><li>Quick toggles on the home screen</li></ul></div>
+            <div class="theme reveal"><span>HMW · make pairing feel safe?</span><ul class="ticks"><li>★ Guided “Adding sensor to HK-TREBL” screen with live feedback</li><li>Friendly empty state: “Tap this button to pair a sensor”</li><li>Rename, deactivate and unpair with confirmation dialogs</li></ul></div>
+            <div class="theme reveal"><span>HMW · make automation effortless?</span><ul class="ticks"><li>★ Routines with two triggers: “When you say” or “At scheduled time”</li><li>Suggested phrases: “Good morning”, “Good night”, “Off to office”</li><li>Routine history on the home screen</li></ul></div>
+            <div class="theme reveal"><span>HMW · keep people confident?</span><ul class="ticks"><li>★ Device card with online status, battery and storage</li><li>Recent activities on home</li><li>Media that plays on HK-TREBL in one tap</li></ul></div>
+          </div>
+        </section>
+
+        <!-- IA -->
+        <section class="block" id="ia">
+          <p class="num">05 — Information architecture</p>
+          <h2>Five tabs, organised around how people think about home</h2>
+          <p class="reveal">The structure follows the persona's mental model: <strong>rooms first</strong>, then the devices in them. Routines and media are always one tap away, and devices and settings sit behind a single tab.</p>
+          <div class="sitemap reveal">
+            <div class="sm-root" style="color:#fff">Simpli-Fi app</div>
+            <div class="sm-branches sm-branches--5">
+              <div class="sm-branch"><div class="sm-head" style="background:#6d28d9">Onboarding<small>first run</small></div>
+                <div class="sm-node">Splash</div><div class="sm-node">Login<ul><li>Email</li><li>Mobile + OTP</li><li>Social login</li></ul></div><div class="sm-node">Registration<ul><li>Success</li><li>Register device</li></ul></div></div>
+              <div class="sm-branch"><div class="sm-head" style="background:#7c3aed">Home<small>tab 1</small></div>
+                <div class="sm-node">Recent activities</div><div class="sm-node">My routines</div><div class="sm-node">My devices</div><div class="sm-node">Recently played</div></div>
+              <div class="sm-branch"><div class="sm-head" style="background:#a21caf">My Spaces<small>tab 2</small></div>
+                <div class="sm-node sm-node--key">Rooms<ul><li>Bedroom, kitchen, living…</li><li>Add / delete space</li></ul></div><div class="sm-node">Sensors &amp; appliances<ul><li>On / off</li><li>Switch off room</li></ul></div><div class="sm-node">Remotes<ul><li>Music system</li><li>Television</li><li>Air conditioner</li><li>Smart light</li></ul></div></div>
+              <div class="sm-branch"><div class="sm-head" style="background:#db2777">Routines<small>tab 3</small></div>
+                <div class="sm-node sm-node--key">Create routine<ul><li>When you say</li><li>At scheduled time</li><li>Add actions: smart home / music</li></ul></div><div class="sm-node">Routine history</div><div class="sm-node">Edit · play · delete</div></div>
+              <div class="sm-branch"><div class="sm-head" style="background:#e11d48">Devices<small>tab 4</small></div>
+                <div class="sm-node sm-node--key">HK-TREBL<ul><li>About: battery, storage</li><li>Bluetooth, LTE, Wi-Fi</li><li>Volume</li></ul></div><div class="sm-node">Sensors<ul><li>Pair sensor</li><li>Rename · deactivate · unpair</li></ul></div><div class="sm-node">IR blaster</div></div>
+              <div class="sm-branch"><div class="sm-head" style="background:#f97316">Media<small>tab 5</small></div>
+                <div class="sm-node">Audio · Video</div><div class="sm-node">Recently played</div><div class="sm-node">Playlists</div><div class="sm-node">Local media</div><div class="sm-node">Play on HK-TREBL</div></div>
+            </div>
+            <div class="sm-global"><span>Sliding menu</span><span>Search</span><span>Notifications</span><span>Alexa: links &amp; skills</span><span>User &amp; space settings</span><span>Help</span></div>
+          </div>
+        </section>
+
+        <!-- WIREFRAMES -->
+        <section class="block" id="wireframes">
+          <p class="num">06 — Wireframes</p>
+          <h2>Low-fidelity flows for every part of the home</h2>
+          <p class="reveal">I wireframed the key flows to agree on structure and behaviour with Harman before any visual design. Scroll sideways to see each flow, and tap a screen to view it full size.</p>
+          <h3 class="sub reveal">Home, spaces &amp; remote controls</h3>
+          <div class="vd-strip reveal"><a class="jimg" href="../assets/simplifi/wf-w-02.webp" data-lightbox><img src="../assets/simplifi/wf-w-02.webp" alt="Wireframe: Home: spaces, routines and media" loading="lazy" /></a><a class="jimg" href="../assets/simplifi/wf-w-04.webp" data-lightbox><img src="../assets/simplifi/wf-w-04.webp" alt="Wireframe: Home: tile launcher variant" loading="lazy" /></a><a class="jimg" href="../assets/simplifi/wf-w-05.webp" data-lightbox><img src="../assets/simplifi/wf-w-05.webp" alt="Wireframe: Sliding menu" loading="lazy" /></a><a class="jimg" href="../assets/simplifi/wf-w-07.webp" data-lightbox><img src="../assets/simplifi/wf-w-07.webp" alt="Wireframe: Remote control: music system" loading="lazy" /></a><a class="jimg" href="../assets/simplifi/wf-w-09.webp" data-lightbox><img src="../assets/simplifi/wf-w-09.webp" alt="Wireframe: Remote control: television" loading="lazy" /></a><a class="jimg" href="../assets/simplifi/wf-w-11.webp" data-lightbox><img src="../assets/simplifi/wf-w-11.webp" alt="Wireframe: Remote control: air conditioner" loading="lazy" /></a><a class="jimg" href="../assets/simplifi/wf-w-13.webp" data-lightbox><img src="../assets/simplifi/wf-w-13.webp" alt="Wireframe: My Space: bedroom devices" loading="lazy" /></a><a class="jimg" href="../assets/simplifi/wf-w-20.webp" data-lightbox><img src="../assets/simplifi/wf-w-20.webp" alt="Wireframe: Smart light control" loading="lazy" /></a><a class="jimg" href="../assets/simplifi/wf-w-21.webp" data-lightbox><img src="../assets/simplifi/wf-w-21.webp" alt="Wireframe: Simpli-Fi status and settings" loading="lazy" /></a></div>
+          <h3 class="sub reveal">Routines</h3>
+          <div class="vd-strip reveal"><a class="jimg" href="../assets/simplifi/wf-r-01.webp" data-lightbox><img src="../assets/simplifi/wf-r-01.webp" alt="Wireframe: Create routine empty state" loading="lazy" /></a><a class="jimg" href="../assets/simplifi/wf-r-03.webp" data-lightbox><img src="../assets/simplifi/wf-r-03.webp" alt="Wireframe: Choose trigger: when you say, or at a scheduled time" loading="lazy" /></a><a class="jimg" href="../assets/simplifi/wf-r-06.webp" data-lightbox><img src="../assets/simplifi/wf-r-06.webp" alt="Wireframe: Voice phrase trigger" loading="lazy" /></a><a class="jimg" href="../assets/simplifi/wf-r-10.webp" data-lightbox><img src="../assets/simplifi/wf-r-10.webp" alt="Wireframe: Scheduled time trigger" loading="lazy" /></a><a class="jimg" href="../assets/simplifi/wf-r-13.webp" data-lightbox><img src="../assets/simplifi/wf-r-13.webp" alt="Wireframe: Add actions: smart home or music" loading="lazy" /></a><a class="jimg" href="../assets/simplifi/wf-r-15.webp" data-lightbox><img src="../assets/simplifi/wf-r-15.webp" alt="Wireframe: Pick an appliance by room" loading="lazy" /></a><a class="jimg" href="../assets/simplifi/wf-r-18.webp" data-lightbox><img src="../assets/simplifi/wf-r-18.webp" alt="Wireframe: Routine history and all routines" loading="lazy" /></a></div>
+          <h3 class="sub reveal">Media</h3>
+          <div class="vd-strip reveal"><a class="jimg" href="../assets/simplifi/wf-m-1.webp" data-lightbox><img src="../assets/simplifi/wf-m-1.webp" alt="Wireframe: Media: audio home" loading="lazy" /></a><a class="jimg" href="../assets/simplifi/wf-m-2.webp" data-lightbox><img src="../assets/simplifi/wf-m-2.webp" alt="Wireframe: Search" loading="lazy" /></a><a class="jimg" href="../assets/simplifi/wf-m-4.webp" data-lightbox><img src="../assets/simplifi/wf-m-4.webp" alt="Wireframe: Playlist" loading="lazy" /></a><a class="jimg" href="../assets/simplifi/wf-m-5.webp" data-lightbox><img src="../assets/simplifi/wf-m-5.webp" alt="Wireframe: Now playing" loading="lazy" /></a><a class="jimg" href="../assets/simplifi/wf-m-6.webp" data-lightbox><img src="../assets/simplifi/wf-m-6.webp" alt="Wireframe: Media: video home" loading="lazy" /></a><a class="jimg" href="../assets/simplifi/wf-m-8.webp" data-lightbox><img src="../assets/simplifi/wf-m-8.webp" alt="Wireframe: Video player" loading="lazy" /></a></div>
+        </section>
+
+        <!-- VISUAL -->
+        <section class="block" id="visual">
+          <p class="num">07 — Visual design</p>
+          <h2>A bright, friendly UI for the HK-TREBL hub</h2>
+          <p class="reveal">The final UI uses a purple-to-pink brand gradient, colour-coded room cards and large, rounded controls. The journey runs from login and registration, through pairing and managing sensors, to spaces and media. Scroll sideways to see all 13 screens.</p>
+          <div class="vd-strip reveal"><a class="jimg" href="../assets/simplifi/ui-home.webp" data-lightbox><img src="../assets/simplifi/ui-home.webp" alt="Simpli-Fi UI: Home dashboard" loading="lazy" /></a><a class="jimg" href="../assets/simplifi/ui-login-email.webp" data-lightbox><img src="../assets/simplifi/ui-login-email.webp" alt="Simpli-Fi UI: Login with email" loading="lazy" /></a><a class="jimg" href="../assets/simplifi/ui-login-email-2.webp" data-lightbox><img src="../assets/simplifi/ui-login-email-2.webp" alt="Simpli-Fi UI: Login with email, filled" loading="lazy" /></a><a class="jimg" href="../assets/simplifi/ui-login-mobile.webp" data-lightbox><img src="../assets/simplifi/ui-login-mobile.webp" alt="Simpli-Fi UI: Login with mobile number" loading="lazy" /></a><a class="jimg" href="../assets/simplifi/ui-registration-success.webp" data-lightbox><img src="../assets/simplifi/ui-registration-success.webp" alt="Simpli-Fi UI: Registration successful" loading="lazy" /></a><a class="jimg" href="../assets/simplifi/ui-device-about.webp" data-lightbox><img src="../assets/simplifi/ui-device-about.webp" alt="Simpli-Fi UI: HK-TREBL device: about" loading="lazy" /></a><a class="jimg" href="../assets/simplifi/ui-sensors-empty.webp" data-lightbox><img src="../assets/simplifi/ui-sensors-empty.webp" alt="Simpli-Fi UI: No sensors paired yet" loading="lazy" /></a><a class="jimg" href="../assets/simplifi/ui-adding-sensor.webp" data-lightbox><img src="../assets/simplifi/ui-adding-sensor.webp" alt="Simpli-Fi UI: Adding a sensor" loading="lazy" /></a><a class="jimg" href="../assets/simplifi/ui-sensors-list.webp" data-lightbox><img src="../assets/simplifi/ui-sensors-list.webp" alt="Simpli-Fi UI: Paired sensors with menu" loading="lazy" /></a><a class="jimg" href="../assets/simplifi/ui-deactivate.webp" data-lightbox><img src="../assets/simplifi/ui-deactivate.webp" alt="Simpli-Fi UI: Deactivate sensor dialog" loading="lazy" /></a><a class="jimg" href="../assets/simplifi/ui-unpair.webp" data-lightbox><img src="../assets/simplifi/ui-unpair.webp" alt="Simpli-Fi UI: Unpair sensor dialog" loading="lazy" /></a><a class="jimg" href="../assets/simplifi/ui-my-spaces.webp" data-lightbox><img src="../assets/simplifi/ui-my-spaces.webp" alt="Simpli-Fi UI: My Spaces: bedroom" loading="lazy" /></a><a class="jimg" href="../assets/simplifi/ui-media.webp" data-lightbox><img src="../assets/simplifi/ui-media.webp" alt="Simpli-Fi UI: Media: audio" loading="lazy" /></a></div>
+        </section>
+
+      </article>
+    </div>
+
+    <a href="design-system.html" class="next" style="--c1:#22c55e;--c2:#14b8a6">
+      <div class="container">
+        <p class="eyebrow">Next case study</p>
+        <h2>Building a scalable design system <i>→</i></h2>
+      </div>
+    </a>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> Prashant Gola. Designed &amp; built with care.</p>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+  <div class="lightbox" hidden><button class="lightbox__close" aria-label="Close">✕</button><img alt="" /></div>
+  <div class="cursor" aria-hidden="true"></div>
+  <script src="../assets/script.js"></script>
+</body>
+</html>

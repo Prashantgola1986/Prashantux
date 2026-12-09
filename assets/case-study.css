@@ -446,3 +446,9 @@ td strong { color: var(--text); }
 .vd-row .jimg { min-width: 0; display: block; }
 .vd-row .jimg img { width: 100%; min-width: 0; height: auto; display: block; filter: drop-shadow(0 10px 24px rgba(40,20,30,.18)); }
 @media (max-width: 700px) { .vd-board { padding: 12px; } .vd-row { gap: 8px; } }
+/* Horizontal one-line screen strips (Simpli-Fi) */
+.vd-strip { display: flex; gap: 16px; overflow-x: auto; padding: 22px; margin: .6rem 0 1.6rem; border-radius: 18px; background: linear-gradient(160deg, #efeaf7, #f7e9f0); scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+.vd-strip .jimg { flex: none; display: block; scroll-snap-align: start; }
+.vd-strip .jimg img { height: 440px; width: auto; min-width: 0; display: block; border-radius: 14px; box-shadow: 0 10px 24px rgba(40,20,60,.18); }
+.sm-branches--5 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 700px) { .vd-strip { padding: 12px; gap: 10px; } .vd-strip .jimg img { height: 340px; } .sm-branches--5 { grid-template-columns: 1fr; } }
