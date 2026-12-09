@@ -6,7 +6,6 @@
 .back i { font-style: normal; display: inline-block; transition: transform .3s; }
 .back:hover i { transform: translateX(-6px); }
 .cs-hero__title { font-size: clamp(2.2rem, 5.5vw, 3.8rem); font-weight: 800; max-width: 900px; margin-bottom: 1.2rem; }
-.cs-hero__title .char:hover { transform: translateY(-.18em) rotate(-6deg) scale(1.15); color: var(--c2); text-shadow: 0 0 24px var(--c2); }
 .cs-hero__sub { font-size: 1.15rem; max-width: 680px; }
 .cs-cover { position: relative; margin-top: 3rem; border-radius: 24px; padding: 3rem 2rem; background: linear-gradient(135deg, var(--c1), var(--c2)); overflow: hidden; }
 .cs-cover__emoji { position: absolute; right: 2rem; top: 1rem; font-size: 4rem; opacity: .35; }
