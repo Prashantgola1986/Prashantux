@@ -152,7 +152,7 @@ document.querySelectorAll('.count').forEach(el => {
   if (!cv) return;
   const hero = cv.parentElement, ctx = cv.getContext('2d');
   let w, h, dpr, stars = [], shooters = [], nextShot = 0, visible = true, last = 0, sky;
-  const N = () => Math.round(Math.min(320, (w * h) / 4200));
+  const N = () => Math.round(Math.min(160, (w * h) / 8400));
   const tints = ['255,255,255', '200,235,255', '220,205,255'];
   function paintGalaxy() {                 // a still, soft galaxy band drawn once
     sky = document.createElement('canvas'); sky.width = w * dpr; sky.height = h * dpr;
@@ -165,7 +165,7 @@ document.querySelectorAll('.count').forEach(el => {
       rg.addColorStop(0, `rgba(${c},${a})`); rg.addColorStop(1, `rgba(${c},0)`);
       g.fillStyle = rg; g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fill();
     }
-    for (let i = 0; i < 900; i++) {          // fine star dust along the band
+    for (let i = 0; i < 450; i++) {          // fine star dust along the band
       const x = (Math.random() - .5) * w * 1.5, y = (Math.random() + Math.random() + Math.random() - 1.5) * h * .1;
       g.fillStyle = `rgba(255,255,255,${Math.random() * .35})`; g.fillRect(x, y, .8, .8);
     }
