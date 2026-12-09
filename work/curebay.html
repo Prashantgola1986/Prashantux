@@ -7,7 +7,7 @@
   <meta name="description" content="UX case study: designing a care bridge between rural patients in Odisha, Bihar & Jharkhand and their adult children abroad." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/style.css" />
   <link rel="stylesheet" href="../assets/case-study.css" />
 </head>
@@ -48,14 +48,14 @@
       <div class="container meta">
         <div><p class="eyebrow">Role</p><p>UX Research &amp; Product Design</p></div>
         <div><p class="eyebrow">Research period</p><p>July – August 2026</p></div>
-        <div><p class="eyebrow">Methods</p><p>Market research, household survey, paired workshops, journey mapping, IA audit</p></div>
+        <div><p class="eyebrow">Methods</p><p>Household survey, paired workshops, journey mapping, IA, wireframes, visual design</p></div>
         <div><p class="eyebrow">Product</p><p>NRI marketing site, onboarding, care-plan checkout, member dashboard</p></div>
       </div>
     </section>
 
     <div class="container cs-layout">
       <aside class="toc"><p class="eyebrow">Contents</p>
-        <a href="#context">Context</a><a href="#problem">Problem</a><a href="#approach">Research approach</a><a href="#market">Market research</a><a href="#survey">Household survey</a><a href="#workshop">Paired workshop</a><a href="#insights">Key insights</a><a href="#persona">Personas</a><a href="#journey">Journey map</a><a href="#ia">Information architecture</a><a href="#solution">Design solution</a><a href="#testing">Usability finding</a><a href="#recommendations">Recommendations</a><a href="#next-steps">Gaps &amp; next steps</a><a href="#learnings">Learnings</a>
+        <a href="#context">Context</a><a href="#problem">Problem</a><a href="#approach">Research approach</a><a href="#survey">Household survey</a><a href="#workshop">Paired workshop</a><a href="#insights">Key insights</a><a href="#persona">Personas</a><a href="#journey">Journey map</a><a href="#ia">Information architecture</a><a href="#wireframes">Wireframes</a><a href="#visual">Visual design</a><a href="#testing">Usability finding</a><a href="#recommendations">Recommendations</a><a href="#next-steps">Gaps &amp; next steps</a><a href="#learnings">Learnings</a>
       </aside>
 
       <article class="cs-body">
@@ -92,61 +92,18 @@
         <!-- APPROACH -->
         <section class="block" id="approach">
           <p class="num">03 — Research approach</p>
-          <h2>Three layers of research</h2>
-          <p class="reveal">I worked from the market down to the individual family. Each layer tested and sharpened the one before it.</p>
+          <h2>Research approach</h2>
+          <p class="reveal">I combined a quantitative survey with qualitative paired workshops, then turned the findings into a journey map and an information architecture for the product.</p>
           <div class="methods">
-            <div class="mcard reveal"><span class="mcard__ico">📚</span><h4>1. Market research brief</h4><p>Desk research into rural access, diagnostics, digital literacy and the competitive landscape, using Health Ministry data, NCBI studies and Transform Rural India / Sambodhi (2023).</p></div>
-            <div class="mcard reveal"><span class="mcard__ico">🏠</span><h4>2. Household survey</h4><p><strong>180</strong> door-to-door structured interviews across <strong>7 blocks</strong> in Odisha, Bihar and Jharkhand, weighted toward households with a member aged 55+.</p></div>
-            <div class="mcard reveal"><span class="mcard__ico">👨‍👩‍👦</span><h4>3. Live paired workshops</h4><p><strong>6</strong> sessions of 75–90 minutes. The parent sat in the room with a facilitator while their child joined live by video from abroad.</p></div>
-            <div class="mcard reveal"><span class="mcard__ico">🗺️</span><h4>4. Journey map &amp; IA audit</h4><p>Mapped one care episode from both sides, and reverse-engineered the information architecture of the 9 existing CureBay Medicare screens.</p></div>
+            <div class="mcard reveal"><span class="mcard__ico">🏠</span><h4>1. Household survey</h4><p><strong>180</strong> door-to-door structured interviews across <strong>7 blocks</strong> in Odisha, Bihar and Jharkhand, weighted toward households with a member aged 55+.</p></div>
+            <div class="mcard reveal"><span class="mcard__ico">👨‍👩‍👦</span><h4>2. Live paired workshops</h4><p><strong>6</strong> sessions of 75–90 minutes. The parent sat in the room with a facilitator while their child joined live by video from abroad.</p></div>
+            <div class="mcard reveal"><span class="mcard__ico">🗺️</span><h4>3. Journey map &amp; IA audit</h4><p>Mapped one care episode from both sides, and reverse-engineered the information architecture of the 9 existing CureBay Medicare screens.</p></div>
           </div>
-        </section>
-
-        <!-- MARKET -->
-        <section class="block" id="market">
-          <p class="num">04 — Market research</p>
-          <h2>What the market told us</h2>
-
-          <h3 class="sub reveal">Testing is “available” on paper, but still far away</h3>
-          <p class="reveal">A study of Muzaffarpur district, Bihar, found core tests like CBC and blood glucose listed as available at over 85% of facilities. In practice, the rural site needed a ~6 km trip. Samples that need same-day processing or a cold chain don't survive that round trip well. The result can be a spoiled sample, a second draw or a delayed diagnosis.</p>
-
-          <h3 class="sub reveal">Connectivity is arriving faster than digital literacy</h3>
-          <div class="bars reveal">
-            <div class="bar"><span class="bar__label">Rural internet penetration, 2020</span><span class="bar__track"><span class="bar__fill" style="--w:59%"></span></span><span class="bar__val">59%</span></div>
-            <div class="bar"><span class="bar__label">Rural internet penetration, end 2024</span><span class="bar__track"><span class="bar__fill" style="--w:79%"></span></span><span class="bar__val">79%</span></div>
-            <div class="bar"><span class="bar__label">Rural youth with a phone who own a smartphone</span><span class="bar__track"><span class="bar__fill" style="--w:97%"></span></span><span class="bar__val">97%</span></div>
-            <div class="bar bar--warn"><span class="bar__label">Digitally literate rural users</span><span class="bar__track"><span class="bar__fill" style="--w:27%"></span></span><span class="bar__val">27%</span></div>
-          </div>
-          <p class="reveal">Bihar (~43%) and Jharkhand (~50%) still lag the national internet figure (55%+). The implication: <strong>design for voice and video, in the local language, with a trusted local person in the loop</strong>, not for a self-serve app.</p>
-          <blockquote class="quote reveal"><p>“They might be having access to cable TV and the internet, but that does not mean they are aware that they need to take care of themselves.”</p><cite>— Dr. Shilpa Bhatte, Chief Programme Officer, CureBay (WION, 2023)</cite></blockquote>
-
-          <h3 class="sub reveal">Competitive landscape</h3>
-          <p class="reveal">No player covers both ends: clinical delivery inside the village <em>and</em> remote visibility for family who have moved away.</p>
-          <div class="matrix reveal" aria-label="Positioning map: rural physical footprint vs NRI / remote-family features">
-            <span class="matrix__y">NRI / remote-family features ↑</span>
-            <span class="matrix__x">Rural physical footprint →</span>
-            <span class="dot" style="left:20%;top:24%">Samarth / Emoha / Anvayaa</span>
-            <span class="dot" style="left:36%;top:66%">Apollo 24/7</span>
-            <span class="dot" style="left:20%;top:84%">Practo / Tata 1mg</span>
-            <span class="dot" style="left:56%;top:80%">eSanjeevani (govt.)</span>
-            <span class="dot dot--today" style="left:74%;top:62%">CureBay today</span>
-            <span class="dot dot--target" style="left:74%;top:16%">CureBay whitespace ✦</span>
-          </div>
-          <div class="table-wrap reveal"><table>
-            <thead><tr><th>Player</th><th>Model</th><th>Rural footprint</th><th>Diagnostics / samples</th><th>NRI / family layer</th></tr></thead>
-            <tbody>
-              <tr><td><strong>CureBay</strong></td><td>E-clinics + remote MD + Swasthya Mitra workers</td><td>150+ e-clinics, Odisha / Chhattisgarh / Jharkhand</td><td>In-village sample collection, medicine delivery</td><td class="hl">None dedicated (the opening)</td></tr>
-              <tr><td>eSanjeevani (Govt.)</td><td>Free national teleconsultation</td><td>Very broad, PHC-anchored</td><td>No integrated diagnostics or delivery</td><td>None</td></tr>
-              <tr><td>Apollo 24/7 / TeleHealth</td><td>Hospital-backed teleconsult + diagnostics + pharmacy</td><td>800+ teleclinics, city/town-anchored</td><td>Strong where a lab network exists</td><td>Home nursing, not family visibility</td></tr>
-              <tr><td>Practo / Tata 1mg</td><td>App-first consults, pharmacy, test booking</td><td>Weak beyond towns/cities</td><td>Booking layer only</td><td>None built-in</td></tr>
-              <tr><td>Samarth / Emoha / Anvayaa / Care247</td><td>Local care manager + monitoring app for family abroad</td><td>Metro-only</td><td>Coordinate with hospitals; no own clinics or labs</td><td>Vitals, emergency dispatch, care-manager chat</td></tr>
-            </tbody>
-          </table></div>
         </section>
 
         <!-- SURVEY -->
         <section class="block" id="survey">
-          <p class="num">05 — Household survey</p>
+          <p class="num">04 — Household survey</p>
           <h2>Voices from the village</h2>
           <p class="reveal">180 in-person interviews across Kalahandi, Balangir and Mayurbhanj (Odisha), Muzaffarpur and Gaya (Bihar), and rural Ranchi and Dumka (Jharkhand). <em>This was a directional field sample, so the percentages are indicative.</em></p>
 
@@ -220,7 +177,7 @@
 
         <!-- WORKSHOP -->
         <section class="block" id="workshop">
-          <p class="num">06 — Qualitative research</p>
+          <p class="num">05 — Qualitative research</p>
           <h2>In the room: a joint workshop with parents and their NRI children</h2>
           <p class="reveal">A survey of either side alone would miss the live back-and-forth of how these families actually coordinate care. So I ran <strong>6 paired sessions</strong> in early August 2026, in Kalahandi and Balangir (Odisha), Muzaffarpur and Gaya (Bihar), and Dumka (Jharkhand). The parent was in the room with a facilitator, and their adult child joined by video from abroad. Both watched the same screen.</p>
 
@@ -269,7 +226,7 @@
 
         <!-- INSIGHTS -->
         <section class="block" id="insights">
-          <p class="num">07 — Synthesis</p>
+          <p class="num">06 — Synthesis</p>
           <h2>Key insights</h2>
           <div class="insights">
             <div class="insight reveal"><span>01</span><h4>Diagnostics, not just doctors, are the bottleneck</h4><p>69% travel 5 km+ for testing, and nearly half of samples leave the village with no turnaround communicated.</p></div>
@@ -283,7 +240,7 @@
 
         <!-- PERSONAS -->
         <section class="block" id="persona">
-          <p class="num">08 — Personas</p>
+          <p class="num">07 — Personas</p>
           <h2>Designing for the pair, not two separate users</h2>
           <p class="reveal">The account holder (who signs up and pays) and the care recipient (whose health is shown) are different people. I modelled them as a connected pair, based on workshop Pair 1.</p>
           <div class="persona reveal">
@@ -300,9 +257,9 @@
 
         <!-- JOURNEY -->
         <section class="block" id="journey">
-          <p class="num">09 — Journey map</p>
+          <p class="num">08 — Journey map</p>
           <h2>A care episode through the NRI child's eyes</h2>
-          <p class="reveal">One health episode across six phases, grounded in the market research, survey and paired workshop. Each column shows what the child does and feels, where it breaks, and where CureBay can close the gap.</p>
+          <p class="reveal">One health episode across six phases, grounded in the household survey and paired workshop. Each column shows what the child does and feels, where it breaks, and where CureBay can close the gap.</p>
           <div class="jmap-wrap reveal"><table class="jmap">
             <thead><tr><th></th><th>1 · Symptom noticed</th><th>2 · Deciding to act</th><th>3 · Seeking care &amp; testing</th><th>4 · Diagnosis &amp; treatment</th><th>5 · Recovery &amp; follow-up</th><th>6 · Ongoing management</th></tr></thead>
             <tbody>
@@ -315,70 +272,126 @@
           </table></div>
           <p class="caption">Scroll sideways on smaller screens →</p>
         </section>
-
         <!-- IA -->
         <section class="block" id="ia">
-          <p class="num">10 — Information architecture</p>
+          <p class="num">09 — Information architecture</p>
           <h2>Two surfaces, one family</h2>
-          <p class="reveal">I reverse-engineered the 9 existing CureBay Medicare screens into a site map. The product has two surfaces that share one brand system and footer. A <strong>public marketing site</strong> sells the service to the child, and an <strong>authenticated member portal</strong> handles day-to-day monitoring. Every portal screen has a <strong>member-profile switcher</strong>, so one account holder can follow both parents.</p>
-          <div class="ia reveal">
-            <div class="ia__col"><p class="eyebrow">A · Public / marketing site</p>
-              <div class="ia__node">1. Home (NRI landing page)</div><div class="ia__node">2. Login</div><div class="ia__node">3. Sign up / Add member</div><div class="ia__node">4. Care Plans (pricing)</div></div>
-            <div class="ia__arrow">→</div>
-            <div class="ia__col"><p class="eyebrow">B · Member portal</p>
-              <div class="ia__node ia__node--key">5. Dashboard</div><div class="ia__node">6. My Appointments</div><div class="ia__node">7. Request for Change</div><div class="ia__node ia__node--ghost">8. Health Records <small>(not shown)</small></div><div class="ia__node ia__node--ghost">9. My Schedule <small>(not shown)</small></div></div>
+          <p class="reveal">I mapped every CureBay Medicare screen into one site map. The product has two surfaces that share one brand system and footer. A <strong>public marketing site</strong> sells the service to the child abroad, and an <strong>authenticated member portal</strong> handles day-to-day monitoring. The account holder (who pays) and the care recipient (whose health is shown) are separate people throughout, so every portal screen has a <strong>member-profile switcher</strong>.</p>
+
+          <div class="sitemap reveal" aria-label="CureBay Medicare site map">
+            <div class="sm-root">CureBay Medicare</div>
+            <div class="sm-branches">
+              <div class="sm-branch">
+                <div class="sm-head sm-head--pub">A · Public marketing site <small>for the NRI child evaluating the service</small></div>
+                <div class="sm-node"><b>Home</b> <small>NRI landing page</small>
+                  <ul><li>Hero: “Take care of your loved ones, from miles away”</li><li>Service pillars: General Health · Cardiac · Diabetes</li><li>Promo banners (discount, free assessment)</li><li>Feature stories: Dashboard · Virtual consult · Vitals</li><li>Why CureBay (6 features) · Trust stats · FAQ</li></ul></div>
+                <div class="sm-node"><b>Login</b> <small>Caregiver / Care Receiver → OTP</small></div>
+                <div class="sm-node"><b>Sign up</b> <small>Find e-clinic → Add member(s)</small></div>
+                <div class="sm-node"><b>Care Plans</b> <small>Annual / Monthly · 5 plans</small></div>
+                <div class="sm-node"><b>Cart</b> <small>Duration · Member · Start date</small> <span class="sm-tag">→ Checkout</span></div>
+              </div>
+              <div class="sm-branch">
+                <div class="sm-head sm-head--app">B · Member portal <small>after login · scoped to a member profile</small></div>
+                <div class="sm-node sm-node--key"><b>Dashboard</b>
+                  <ul><li>Member switcher · Active packages</li><li>Next appointment → Request for change</li><li>Vitals overview: BP · Pulse · Weight · SpO2</li><li>Lab reports · Prescriptions</li><li>Consultations · Medicine schedule</li><li>Health diagnosis · My plan · Health tips</li></ul></div>
+                <div class="sm-node"><b>Health Records</b>
+                  <ul><li>My Prescription</li><li>My Lab Reports</li><li>My Vitals (heart rate, BP, SpO2… by date range)</li></ul></div>
+                <div class="sm-node"><b>My Appointments</b> <small>Upcoming / Previous</small> <span class="sm-tag">→ Request for change</span></div>
+                <div class="sm-node"><b>My Schedule</b> <small>medicines + appointments</small></div>
+                <div class="sm-node"><b>My Profile</b>
+                  <ul><li>My Details · Member profile</li><li>My Plan · Review</li></ul></div>
+              </div>
+            </div>
+            <div class="sm-global"><span>🔝 Utility bar: live e-clinic counter</span><span>🧭 Header: CureBay Experience · Care Plans · 🔔 · 🛒 · My Dashboard · Avatar</span><span>🦶 Footer: Services · Care Plans · About · Consumer App · Legal</span></div>
           </div>
+
+          <h3 class="sub reveal">Navigation systems</h3>
+          <div class="table-wrap reveal"><table>
+            <thead><tr><th>System</th><th>Where</th><th>Items</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Utility bar</strong></td><td>All pages</td><td>“With 36 eClinics functioning and 100 more on the way, find an eClinic close to your parents' location”</td></tr>
+              <tr><td><strong>Primary nav (public)</strong></td><td>Home, Login, Sign up, Care Plans</td><td>Logo · CureBay Experience · Care Plans · Login · Sign up</td></tr>
+              <tr><td><strong>Primary nav (member)</strong></td><td>All portal pages</td><td>Logo · CureBay Experience · Care Plans · Notifications · Cart · My Dashboard · Avatar</td></tr>
+              <tr><td><strong>Left sidebar</strong></td><td>Portal pages</td><td>Dashboard · Health Records · My Appointments · My Schedule (Profile area: My Details · Member profile · My Plan · Health Records · Review)</td></tr>
+              <tr><td><strong>Breadcrumb</strong></td><td>Portal pages</td><td>Home › Dashboard / Vitals / My Profile › My Details</td></tr>
+              <tr><td><strong>Member switcher</strong></td><td>Dashboard, Health Records</td><td>Flip between registered parents, e.g. “Mrs Ananya Singh”</td></tr>
+            </tbody>
+          </table></div>
 
           <h3 class="sub reveal">Key user flows</h3>
-          <div class="flow reveal"><p class="flow__t">Flow 1: a new NRI account holder enrols a parent</p><div class="flow__steps"><span>Home</span><span>Sign up</span><span>Locate e-clinic</span><span>Add member (parent 1)</span><span>Add parent 2 (optional)</span><span>Care plans</span><span>Cart</span><span>Dashboard</span></div></div>
-          <div class="flow reveal"><p class="flow__t">Flow 2: a returning user checks on a parent</p><div class="flow__steps"><span>Login</span><span>Dashboard</span><span>Switch member</span><span>Vitals / Lab reports / Diagnosis</span><span>Request for Change (optional)</span></div></div>
-          <div class="flow reveal"><p class="flow__t">Flow 3: rescheduling an appointment</p><div class="flow__steps"><span>Next-appointment banner</span><span>Request for Change</span><span>Pick date</span><span>Pick time slot</span><span>Submit</span></div></div>
+          <div class="flow reveal"><p class="flow__t">Flow 1: a new NRI account holder enrols a parent</p><div class="flow__steps"><span>Home</span><span>Sign up</span><span>Locate e-clinic</span><span>Add member (parent 1)</span><span>Add parent 2 (optional)</span><span>Care plans</span><span>Cart</span><span>Checkout</span><span>Dashboard</span></div></div>
+          <div class="flow reveal"><p class="flow__t">Flow 2: a returning user checks on a parent</p><div class="flow__steps"><span>Login</span><span>Dashboard</span><span>Switch member</span><span>Vitals / Lab reports / Diagnosis</span><span>Health Records › My Vitals</span></div></div>
+          <div class="flow reveal"><p class="flow__t">Flow 3: rescheduling an appointment</p><div class="flow__steps"><span>Next-appointment banner</span><span>Request for change</span><span>Pick date</span><span>Pick time slot</span><span>Request change</span></div></div>
+        </section>
+        <!-- WIREFRAMES -->
+        <section class="block" id="wireframes">
+          <p class="num">10 — Wireframes</p>
+          <h2>Low-fidelity wireframes</h2>
+          <p class="reveal">Before visual design, I wireframed each key screen to agree layout, hierarchy and flow with the team. Each one maps to a node in the site map.</p>
+          <div class="wfs">
+            <figure class="wf reveal"><div class="wf__frame"><div class="w-bar"></div><div class="w-nav"><i class="w-logo"></i><i class="w-l"></i><i class="w-l"></i><i class="w-sp"></i><i class="w-ic"></i><i class="w-ic"></i><i class="w-pill"></i></div><div class="w-row"><div class="w-col"><i class="w-h"></i><i class="w-h s"></i><i class="w-line"></i><i class="w-line s"></i><i class="w-btn"></i></div><div class="w-col"><div class="w-img"></div></div></div><div class="w-g3"><div class="w-card"><i class="w-dot"></i><i class="w-line"></i><i class="w-line s"></i></div><div class="w-card"><i class="w-dot"></i><i class="w-line"></i><i class="w-line s"></i></div><div class="w-card"><i class="w-dot"></i><i class="w-line"></i><i class="w-line s"></i></div></div><div class="w-g2"><div class="w-card w-dark"><i class="w-line"></i><i class="w-btn sm"></i></div><div class="w-card w-dark"><i class="w-line"></i><i class="w-btn sm"></i></div></div><div class="w-g5"><i class="w-stat"></i><i class="w-stat"></i><i class="w-stat on"></i><i class="w-stat"></i><i class="w-stat"></i></div></div><figcaption><b>01 · Home (NRI landing)</b>Emotional hero + Sign Up CTA, service pillars, promo banners, trust stats and FAQ. Designed to turn a worried child into an account holder.</figcaption></figure>
+            <figure class="wf reveal"><div class="wf__frame"><div class="w-bar"></div><div class="w-nav"><i class="w-logo"></i><i class="w-l"></i><i class="w-l"></i><i class="w-sp"></i><i class="w-ic"></i><i class="w-ic"></i><i class="w-pill"></i></div><i class="w-h c"></i><i class="w-line c"></i><div class="w-row"><div class="w-col" style="flex:1.6"><div class="w-img"></div></div><div class="w-col w-card"><i class="w-logo c"></i><i class="w-h s"></i><div class="w-radios"><i></i><i></i></div><i class="w-in"></i><i class="w-btn full"></i><i class="w-line s c"></i></div></div></div><figcaption><b>02 · Login</b>User-type toggle (Caregiver / Care Receiver) and a single email/mobile field first, then an OTP step, to keep the form light.</figcaption></figure>
+            <figure class="wf reveal"><div class="wf__frame"><div class="w-bar"></div><div class="w-nav"><i class="w-logo"></i><i class="w-l"></i><i class="w-l"></i><i class="w-sp"></i><i class="w-ic"></i><i class="w-ic"></i><i class="w-pill"></i></div><i class="w-h"></i><div class="w-row"><i class="w-in" style="flex:3"></i><i class="w-btn"></i></div><div class="w-card"><i class="w-line s"></i><div class="w-g2"><i class="w-in"></i><i class="w-in"></i><i class="w-in"></i><i class="w-in"></i><i class="w-in"></i><i class="w-in"></i></div><i class="w-btn"></i></div><div class="w-card w-collapsed"><i class="w-line s"></i><i class="w-plus">+ Add more</i></div></div><figcaption><b>03 · Sign up / Add member</b>First check whether an e-clinic serves the parent’s location, then add the parent as a member. A second parent can be added with “+ Add more”.</figcaption></figure>
+            <figure class="wf reveal"><div class="wf__frame"><div class="w-bar"></div><div class="w-nav"><i class="w-logo"></i><i class="w-l"></i><i class="w-l"></i><i class="w-sp"></i><i class="w-ic"></i><i class="w-ic"></i><i class="w-pill"></i></div><div class="w-row"><div class="w-col"><i class="w-h"></i><i class="w-line s"></i></div><i class="w-toggle"></i></div><div class="w-g5 tall"><div class="w-card"><i class="w-line s"></i><i class="w-btn sm"></i><i class="w-price"></i><i class="w-line"></i><i class="w-line s"></i><i class="w-line"></i><i class="w-check"></i><i class="w-check"></i><i class="w-check"></i></div><div class="w-card"><i class="w-line s"></i><i class="w-btn sm"></i><i class="w-price"></i><i class="w-line"></i><i class="w-line s"></i><i class="w-line"></i><i class="w-check"></i><i class="w-check"></i><i class="w-check"></i></div><div class="w-card"><i class="w-line s"></i><i class="w-btn sm"></i><i class="w-price"></i><i class="w-line"></i><i class="w-line s"></i><i class="w-line"></i><i class="w-check"></i><i class="w-check"></i><i class="w-check"></i></div><div class="w-card"><i class="w-line s"></i><i class="w-btn sm"></i><i class="w-price"></i><i class="w-line"></i><i class="w-line s"></i><i class="w-line"></i><i class="w-check"></i><i class="w-check"></i><i class="w-check"></i></div><div class="w-card"><i class="w-line s"></i><i class="w-btn sm"></i><i class="w-price"></i><i class="w-line"></i><i class="w-line s"></i><i class="w-line"></i><i class="w-check"></i><i class="w-check"></i><i class="w-check"></i></div></div></div><figcaption><b>04 · Care plans</b>Annual / monthly toggle, 5 plans side by side with price, instalment, tier label, description and a “What’s included” checklist.</figcaption></figure>
+            <figure class="wf reveal"><div class="wf__frame"><div class="w-bar"></div><div class="w-nav"><i class="w-logo"></i><i class="w-l"></i><i class="w-l"></i><i class="w-sp"></i><i class="w-ic"></i><i class="w-ic"></i><i class="w-pill"></i></div><i class="w-h"></i><div class="w-card"><div class="w-row"><i class="w-dot"></i><i class="w-line" style="flex:3"></i><i class="w-price r"></i></div><div class="w-g4"><i class="w-in"></i><i class="w-in"></i><i class="w-in"></i><i class="w-in"></i></div><div class="w-row"><i class="w-btn sm"></i><i class="w-btn sm ghost"></i></div></div><div class="w-card"><div class="w-row"><i class="w-dot"></i><i class="w-line" style="flex:3"></i><i class="w-price r"></i></div><div class="w-g4"><i class="w-in"></i><i class="w-in"></i><i class="w-in"></i><i class="w-in"></i></div><div class="w-row"><i class="w-btn sm"></i><i class="w-btn sm ghost"></i></div></div></div><figcaption><b>05 · Cart</b>Each package becomes a card where the child picks the duration, assigns it to a member (which parent) and chooses a start date.</figcaption></figure>
+            <figure class="wf reveal wf--tall"><div class="wf__frame"><div class="w-bar"></div><div class="w-nav"><i class="w-logo"></i><i class="w-l"></i><i class="w-l"></i><i class="w-sp"></i><i class="w-ic"></i><i class="w-ic"></i><i class="w-pill"></i></div><div class="w-row top"><div class="w-side"><i class="w-li on"></i><i class="w-li"></i><i class="w-li"></i><i class="w-li"></i></div><div class="w-col" style="flex:5"><div class="w-row"><i class="w-in"></i><i class="w-in"></i><i class="w-sp"></i></div><div class="w-g3"><i class="w-chip"></i><i class="w-chip"></i><i class="w-chip"></i></div><div class="w-card w-row"><i class="w-line" style="flex:3"></i><i class="w-btn sm"></i></div><div class="w-g3 v"><div class="w-card"><i class="w-chart"></i></div><div class="w-col"><div class="w-card"><i class="w-stat"></i></div><div class="w-card"><i class="w-stat"></i></div></div><div class="w-card"><i class="w-chart"></i></div></div><div class="w-g2"><div class="w-card"><i class="w-line"></i><i class="w-line s"></i><i class="w-line"></i><i class="w-line s"></i></div><div class="w-card"><i class="w-line"></i><i class="w-line s"></i><i class="w-line"></i><i class="w-line s"></i></div></div><div class="w-g2"><div class="w-card"><i class="w-body"></i></div><div class="w-card"><i class="w-line"></i><i class="w-line s"></i><div class="w-g4"><i class="w-thumb"></i><i class="w-thumb"></i><i class="w-thumb"></i><i class="w-thumb"></i></div></div></div></div></div></div><figcaption><b>06 · Dashboard</b>Member switcher and package chips, next-appointment banner, vitals overview, reports, prescriptions, consultations, medicine schedule, a body-map diagnosis and health tips.</figcaption></figure>
+            <figure class="wf reveal"><div class="wf__frame"><div class="w-bar"></div><div class="w-nav"><i class="w-logo"></i><i class="w-l"></i><i class="w-l"></i><i class="w-sp"></i><i class="w-ic"></i><i class="w-ic"></i><i class="w-pill"></i></div><i class="w-h c"></i><div class="w-row top"><div class="w-col"><i class="w-line s"></i><i class="w-note"></i><div class="w-cal"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="w-col"><i class="w-line s"></i><div class="w-slots"><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div><i class="w-btn c"></i></div><figcaption><b>07 · Request for change</b>The current appointment is shown first, then a calendar (unavailable days greyed out) and 30-minute slots, with one primary action.</figcaption></figure>
+            <figure class="wf reveal"><div class="wf__frame"><div class="w-bar"></div><div class="w-nav"><i class="w-logo"></i><i class="w-l"></i><i class="w-l"></i><i class="w-sp"></i><i class="w-ic"></i><i class="w-ic"></i><i class="w-pill"></i></div><div class="w-row top"><div class="w-side"><i class="w-li"></i><i class="w-li"></i><i class="w-li"></i><i class="w-li on"></i><i class="w-sub"></i><i class="w-sub"></i><i class="w-sub b"></i><i class="w-li"></i></div><div class="w-col w-card" style="flex:3"><div class="w-row"><i class="w-line s"></i><i class="w-sp"></i><i class="w-line s"></i></div><div class="w-row"><i class="w-in"></i><i class="w-in"></i><i class="w-in"></i></div><i class="w-chart big"></i></div></div></div><figcaption><b>08 · Health records: My Vitals</b>Health Records expands into Prescription, Lab Reports and Vitals. Pick a metric and date range, and hover a point to see its value and exact time.</figcaption></figure>
+            <figure class="wf reveal"><div class="wf__frame"><div class="w-bar"></div><div class="w-nav"><i class="w-logo"></i><i class="w-l"></i><i class="w-l"></i><i class="w-sp"></i><i class="w-ic"></i><i class="w-ic"></i><i class="w-pill"></i></div><div class="w-row top"><div class="w-side"><i class="w-li on"></i><i class="w-li"></i><i class="w-li"></i><i class="w-li"></i></div><div class="w-col w-card" style="flex:3"><div class="w-row"><i class="w-avatar"></i><div class="w-col"><i class="w-line s"></i><i class="w-line s"></i></div><i class="w-btn sm ghost"></i></div><i class="w-line s"></i><div class="w-g5 kv"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><i class="w-line s"></i><div class="w-g5 kv"><i></i><i></i><i></i><i></i><i></i></div></div></div></div><figcaption><b>09 · My Profile: My Details</b>Patient ID, personal and contact details in a scannable label/value grid, with one “Edit details” action.</figcaption></figure>
+            <figure class="wf reveal"><div class="wf__frame"><div class="w-bar"></div><div class="w-nav"><i class="w-logo"></i><i class="w-l"></i><i class="w-l"></i><i class="w-sp"></i><i class="w-ic"></i><i class="w-ic"></i><i class="w-pill"></i></div><div class="w-row top"><div class="w-side"><i class="w-li on"></i><i class="w-li"></i><i class="w-li"></i><i class="w-li"></i></div><div class="w-col" style="flex:4"><div class="w-card w-row"><i class="w-avatar sm"></i><i class="w-line" style="flex:3"></i></div><div class="w-row"><i class="w-tab on"></i><i class="w-tab"></i><i class="w-sp"></i><i class="w-in"></i></div><div class="w-table"><div><i></i><i></i><i></i><i></i><i class="badge b0"></i><i></i></div><div><i></i><i></i><i></i><i></i><i class="badge b1"></i><i></i></div><div><i></i><i></i><i></i><i></i><i class="badge b2"></i><i></i></div><div><i></i><i></i><i></i><i></i><i class="badge b0"></i><i></i></div><div><i></i><i></i><i></i><i></i><i class="badge b1"></i><i></i></div><div><i></i><i></i><i></i><i></i><i class="badge b2"></i><i></i></div></div><div class="w-row"><i class="w-sp"></i><i class="w-line s"></i></div></div></div></div><figcaption><b>10 · My Appointments</b>Full appointment history for the selected member: filters, Upcoming/Previous tabs, a status badge (Confirmed / Pending / Cancelled) and a link to reports on each row.</figcaption></figure>
+          </div>
         </section>
 
-        <!-- SOLUTION -->
-        <section class="block" id="solution">
-          <p class="num">11 — Design solution</p>
-          <h2>From an anxious sign-up to a daily command centre</h2>
-
-          <h3 class="sub reveal">1. NRI landing page</h3>
-          <p class="reveal">Hero message: <em>“Take care of your loved ones, from miles away.”</em> The page is built to turn an anxious, distant child into an account holder. It covers service pillars (General Health, Cardiac Care, Diabetes Care) and previews of the Dashboard, Virtual Consultation and Vitals (“participate in your mother's next consultation”). Trust stats sit above an FAQ that covers shared family accounts, payment and data safety.</p>
-          <div class="trust reveal"><div><b>36</b>e-clinics in Odisha</div><div><b>2,500</b>villages &amp; towns</div><div class="hi"><b>26k</b>happy patients</div><div><b>39</b>specialities</div><div><b>21</b>service providers</div></div>
-
-          <h3 class="sub reveal">2. Onboarding: add a member</h3>
-          <p class="reveal">The first step is <strong>“Check e-clinic near your parent's location”</strong>, so the child sees right away whether care exists in the village. Then they add the parent as a member: name, date of birth, relation, emergency mobile, email and address. A second parent can be added with “+ Add More”. Login offers a <strong>Caregiver / Care Receiver</strong> toggle, because the two roles use the product differently.</p>
-
-          <h3 class="sub reveal">3. Care plans</h3>
-          <p class="reveal">Plans are set up as condition-specific packages, with an annual/monthly toggle and an instalment option to soften the upfront cost.</p>
-          <div class="plans reveal">
-            <div class="plan"><p class="plan__tier">Common package</p><h4>General Health</h4><p class="plan__price">₹530<small>/yr</small></p></div>
-            <div class="plan"><p class="plan__tier">Special package</p><h4>Diabetes Care</h4><p class="plan__price">₹759<small>/yr</small></p></div>
-            <div class="plan"><p class="plan__tier">Special package</p><h4>Heart Health</h4><p class="plan__price">₹759<small>/yr</small></p></div>
-            <div class="plan"><p class="plan__tier">Special package</p><h4>Orthopedics</h4><p class="plan__price">₹759<small>/yr</small></p></div>
-            <div class="plan"><p class="plan__tier">Special package</p><h4>Women's Health</h4><p class="plan__price">₹759<small>/yr</small></p></div>
-          </div>
-          <p class="reveal small">Each plan includes a diagnostic medical record, full-body check-up, exclusive video consults and 24×7 consultation access.</p>
-
-          <h3 class="sub reveal">4. Member dashboard: the command centre</h3>
-          <p class="reveal">The landing page's promise, <em>“your father's health report at your fingertips”</em>, delivered as one scrolling view, scoped to the selected parent.</p>
-          <div class="dash reveal">
-            <div class="dash__top"><span class="chip">👤 Mrs Sabitri ▾</span><span class="chip">❤️ Heart Health · exp. Mar</span><span class="chip">🩸 Diabetic Care</span><span class="chip chip--next">📅 Next: Dr. Ketan · 1 Apr, 4:00pm · Request change</span></div>
-            <div class="dash__grid">
-              <div class="dcard dcard--wide"><p>Blood pressure</p><svg viewBox="0 0 200 60" preserveAspectRatio="none"><polyline points="0,40 30,34 60,38 90,28 120,30 150,22 180,26 200,20" fill="none" stroke="var(--c2)" stroke-width="2"/><polyline points="0,52 30,48 60,50 90,44 120,46 150,40 180,42 200,38" fill="none" stroke="#a78bfa" stroke-width="2"/></svg><small class="stamp">Last updated: today, 9:40am</small></div>
-              <div class="dcard"><p>Heart rate</p><b>78 <small>bpm</small></b></div>
-              <div class="dcard"><p>Health progress</p><b>72%</b></div>
-              <div class="dcard"><p>Lab reports</p><ul><li>Basic Metabolic Panel ⤓</li><li>Lipid Profile ⤓</li><li>Thyroid Test ⤓</li></ul></div>
-              <div class="dcard"><p>Prescription</p><ul><li>Active medicines</li><li>Prescribed-on dates ⤓</li></ul></div>
-              <div class="dcard"><p>Consultations</p><ul><li>Upcoming · Past</li><li>Request for Change</li></ul></div>
-              <div class="dcard"><p>Health diagnosis</p><ul><li>8 body-mapped metrics</li><li>Normal / attention flags</li></ul></div>
+        <!-- VISUAL DESIGN -->
+        <section class="block" id="visual">
+          <p class="num">11 — Visual design</p>
+          <h2>High-fidelity UI</h2>
+          <p class="reveal">The visual language aims to be <strong>calm, clinical and trustworthy</strong>. A deep navy carries authority, the Medicare green signals health and positive status, and a bright action blue is used only for things you can click.</p>
+          <div class="ds reveal">
+            <div class="ds__col"><p class="eyebrow">Colour</p>
+              <div class="sw"><i style="background:#02446F"></i><span><b>Navy</b> #02446F<br/>Utility bar, headings</span></div>
+              <div class="sw"><i style="background:#1A5389"></i><span><b>Deep blue</b> #1A5389<br/>Titles, selected states</span></div>
+              <div class="sw"><i style="background:#40B882"></i><span><b>Medicare green</b> #40B882<br/>Brand, active nav, “good” status</span></div>
+              <div class="sw"><i style="background:#0272DA"></i><span><b>Action blue</b> #0272DA<br/>Primary buttons, links</span></div>
+              <div class="sw"><i style="background:#F1F6FB;border:1px solid #ccd"></i><span><b>Mist</b> #F1F6FB<br/>Footer, calendar surfaces</span></div>
+            </div>
+            <div class="ds__col"><p class="eyebrow">Typography · Poppins</p>
+              <p class="ty ty1">Protect the hands</p><p class="ty ty2">Overview of Vitals</p><p class="ty ty3">Next Appointment is on 12th Dec at 6 pm</p><p class="ty ty4">LABEL · Blood Group · Patient ID</p>
+            </div>
+            <div class="ds__col"><p class="eyebrow">Components</p>
+              <div class="cmp"><span class="c-btn">Request for change</span><span class="c-btn c-ghost">Edit Details</span><span class="c-btn c-green">Sign up</span></div>
+              <div class="cmp"><span class="c-chip c1">❤ Heart Health package</span><span class="c-chip c2">Diabetic Care</span><span class="c-chip c3">Ortho Care</span></div>
+              <div class="cmp"><span class="c-slot">08:00 AM</span><span class="c-slot on">08:30 AM</span><span class="c-tog"><b>Annual</b>Monthly</span></div>
+              <div class="cmp"><span class="c-stat ok">Everything is good</span><span class="c-stat low">Low</span></div>
             </div>
           </div>
-          <div class="features">
-            <div class="feature reveal"><h4>Member switcher on every screen</h4><p>One account, both parents. Care-package chips show what's active and when it expires.</p></div>
-            <div class="feature reveal"><h4>Vitals at a glance</h4><p>BP and SpO2 trend charts, heart rate, weight and a health-progress gauge.</p></div>
-            <div class="feature reveal"><h4>Reports &amp; prescriptions in full</h4><p>Lab reports and prescriptions to view or download, so the child no longer relies on a relayed photo.</p></div>
-            <div class="feature reveal"><h4>Body-map diagnosis</h4><p>8 metrics (liver, lungs, cholesterol, haemoglobin, kidney, vitamin D and more) placed on a body outline, each flagged normal or attention.</p></div>
-            <div class="feature reveal"><h4>Care guidance</h4><p>Health-tip videos, a doctor-set exercise checklist and a 4-week diet plan by meal.</p></div>
-            <div class="feature reveal"><h4>Easy rescheduling</h4><p>A focused Request for Change flow: current appointment shown, calendar, half-hour slots, one submit.</p></div>
+          <div class="shot reveal">
+            <a class="shot__img" href="../assets/curebay/login-full.webp" data-lightbox><img src="../assets/curebay/login.webp" alt="CureBay Medicare Login screen" loading="lazy" /><span class="shot__zoom">⤢ View full screen</span></a>
+            <div class="shot__text"><p class="eyebrow">Screen 01</p><h3>Login</h3><p class="shot__sub">“Protect the hands that once raised you”</p><ul class="ticks"><li>An emotional hero line and photo speak directly to the adult child.</li><li>A <b>Caregiver / Care Receiver</b> toggle sets the role up front.</li><li>One field (email or mobile) and <b>Next</b>: a short, progressive form.</li><li>The utility bar shows a live e-clinic counter, building trust from the first screen.</li></ul></div>
+          </div>
+          <div class="shot reveal">
+            <a class="shot__img" href="../assets/curebay/care-plans-full.webp" data-lightbox><img src="../assets/curebay/care-plans.webp" alt="CureBay Medicare Care plans screen" loading="lazy" /><span class="shot__zoom">⤢ View full screen</span></a>
+            <div class="shot__text"><p class="eyebrow">Screen 02</p><h3>Care plans</h3><p class="shot__sub">Choose a health care plan for your family member</p><ul class="ticks"><li><b>Annual / Monthly</b> toggle, with 11-month instalments shown next to the yearly price.</li><li>5 plans in one comparable row: General Health (common package), plus Diabetes, Heart, Orthopedics and Women’s Health (special packages).</li><li>“What’s included” checklists make the value easy to compare.</li><li>“Add to Cart” sits at the top of each column, so you never have to scroll to act.</li></ul></div>
+          </div>
+          <div class="shot reveal">
+            <a class="shot__img" href="../assets/curebay/cart-full.webp" data-lightbox><img src="../assets/curebay/cart.webp" alt="CureBay Medicare Cart screen" loading="lazy" /><span class="shot__zoom">⤢ View full screen</span></a>
+            <div class="shot__text"><p class="eyebrow">Screen 03</p><h3>Cart</h3><p class="shot__sub">Assign each plan to a parent</p><ul class="ticks"><li>Each package is its own card with the price on the right.</li><li><b>Select member</b> ties a plan to a specific parent, which matters when both are enrolled.</li><li>Duration, package length and start date are chosen before checkout.</li><li>A clear primary <b>Checkout</b> and a red outline <b>Remove</b>.</li></ul></div>
+          </div>
+          <div class="shot shot--tall reveal">
+            <a class="shot__img" href="../assets/curebay/dashboard-full.webp" data-lightbox><img src="../assets/curebay/dashboard.webp" alt="CureBay Medicare Member dashboard screen" loading="lazy" /><span class="shot__zoom">⤢ View full screen</span></a>
+            <div class="shot__text"><p class="eyebrow">Screen 04</p><h3>Member dashboard</h3><p class="shot__sub">The command centre for a parent’s health</p><ul class="ticks"><li><b>Member profile</b> switcher and active package cards with expiry dates.</li><li>A <b>Next appointment</b> banner with a one-click “Request for change”.</li><li>Vitals overview: blood pressure (systolic/diastolic with min/avg/max), pulse, weight and oxygen level.</li><li>Lab reports and prescriptions with <b>view / download</b>, so the child no longer waits for a relayed photo.</li><li>Doctor consultations (upcoming/past) and a <b>medicine schedule</b> by meal time.</li><li>A body-map <b>health diagnosis</b> with an “Everything is good” or “Low” status per organ, plus plan, feedback and health-tip videos.</li></ul></div>
+          </div>
+          <div class="shot reveal">
+            <a class="shot__img" href="../assets/curebay/request-change-full.webp" data-lightbox><img src="../assets/curebay/request-change.webp" alt="CureBay Medicare Request for change screen" loading="lazy" /><span class="shot__zoom">⤢ View full screen</span></a>
+            <div class="shot__text"><p class="eyebrow">Screen 05</p><h3>Request for change</h3><p class="shot__sub">Reschedule without a phone call</p><ul class="ticks"><li>The current appointment is highlighted in a notice bar (“Dr. Ketan on 1 April at 4:00 pm”).</li><li>Month calendar, with unavailable days greyed out and the chosen date highlighted.</li><li>A 3-column grid of 30-minute time slots, with the selected slot filled.</li><li>One centred primary action: <b>Request Change</b>.</li></ul></div>
+          </div>
+          <div class="shot reveal">
+            <a class="shot__img" href="../assets/curebay/vitals-full.webp" data-lightbox><img src="../assets/curebay/vitals.webp" alt="CureBay Medicare Health records: My Vitals screen" loading="lazy" /><span class="shot__zoom">⤢ View full screen</span></a>
+            <div class="shot__text"><p class="eyebrow">Screen 06</p><h3>Health records: My Vitals</h3><p class="shot__sub">Trends you can trust</p><ul class="ticks"><li>Health Records expands in the sidebar into <b>My Prescription, My Lab Reports, My Vitals</b>.</li><li>A metric picker plus start and end dates to explore any period.</li><li>Hovering a point shows the reading <b>with its exact date and time</b> (“95 BPM · 10/01/2023, 6:30 PM”), answering the “is this today’s reading?” question from the workshop.</li><li>Patient ID and Device ID show the data comes from a connected device.</li></ul></div>
+          </div>
+          <div class="shot reveal">
+            <a class="shot__img" href="../assets/curebay/profile-full.webp" data-lightbox><img src="../assets/curebay/profile.webp" alt="CureBay Medicare My Profile: My Details screen" loading="lazy" /><span class="shot__zoom">⤢ View full screen</span></a>
+            <div class="shot__text"><p class="eyebrow">Screen 07</p><h3>My Profile: My Details</h3><p class="shot__sub">Everything about the member in one place</p><ul class="ticks"><li>Profile header with photo, name and <b>Patient ID</b>, plus an “Edit Details” action.</li><li>Personal details (salutation, name, gender, mobile, date of birth, blood group, age, <b>e-clinic name</b>) in a label/value grid.</li><li>Contact details grouped separately.</li><li>Sidebar: My Details · My Plan · Health Records · Review.</li></ul></div>
           </div>
         </section>
 
@@ -389,7 +402,7 @@
           <p class="reveal">In the paired prototype walkthrough, father and son read the same dashboard aloud together. Neither could tell whether the newest blood-pressure point was today's or last month's. Someone with different context would have assumed the opposite, so a solo usability test would almost certainly have missed it.</p>
           <div class="two-col">
             <div class="panel reveal"><h4>❌ Before</h4><p>The chart has no clear date axis and no “last updated” label, so a reading could be from today or a month ago.</p></div>
-            <div class="panel panel--good reveal"><h4>✅ After</h4><p>Every vital, chart and data point is stamped with when it's from (“Last updated: today, 9:40am”), with a clear date axis.</p></div>
+            <div class="panel panel--good reveal"><h4>✅ After</h4><p>Every vital, chart and data point is stamped with when it's from (“Last updated: today, 9:40am”), with a clear date axis. In the final My Vitals screen, hovering a point shows the reading with its exact date and time.</p></div>
           </div>
         </section>
 
@@ -414,11 +427,11 @@
           <p class="num">14 — Gaps &amp; next steps</p>
           <h2>Open questions</h2>
           <ul class="crosses reveal">
-            <li>Checkout and payment after “Add to Cart” still need designing to complete Flow 1.</li>
-            <li>Health Records and My Schedule need confirmed content: a full archive of reports and prescriptions, and a calendar of medicines and appointments.</li>
+            <li>The payment step after Cart → Checkout still needs designing to complete Flow 1.</li>
+            <li>My Schedule needs a combined calendar of medicines and appointments.</li>
             <li>Notification triggers (new report, missed test, appointment reminder) need defining. They are key to the “visible by default” principle.</li>
-            <li>The Login “Next” step (OTP vs password) and a standalone account-creation step, separate from adding a member.</li>
-            <li>Service detail pages behind the homepage “Read More” links.</li>
+            <li>The Login OTP step and a WhatsApp/voice channel for low-literacy parents.</li>
+            <li>A direct “pay for this test” action and a named local contact, from the research recommendations.</li>
           </ul>
         </section>
 
@@ -428,7 +441,7 @@
           <h2>What I learned</h2>
           <ul class="learn">
             <li class="reveal">The paired format was itself a finding. Researching both people together caught contradictions and UI ambiguities that a solo patient survey or solo NRI interview each missed. It's worth keeping as a standing research method.</li>
-            <li class="reveal">Layering desk research, a quantitative survey and qualitative workshops let each method check the others, turning assumptions into evidence.</li>
+            <li class="reveal">Pairing a quantitative survey with qualitative workshops let each method check the other, turning assumptions into evidence.</li>
             <li class="reveal">For low-literacy, high-trust contexts, the best interface is sometimes a person. Design the product around the community health worker, not around them.</li>
           </ul>
         </section>
@@ -449,6 +462,7 @@
       <a href="#top">Back to top ↑</a>
     </div>
   </footer>
+  <div class="lightbox" hidden><button class="lightbox__close" aria-label="Close">✕</button><img alt="" /></div>
   <div class="cursor" aria-hidden="true"></div>
   <script src="../assets/script.js"></script>
 </body>

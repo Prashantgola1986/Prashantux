@@ -89,3 +89,15 @@ document.querySelectorAll('.card[data-href]').forEach(card => {
   card.style.cursor = 'pointer';
   card.addEventListener('click', e => { if (!e.target.closest('a')) location.href = link.href; });
 });
+
+// Lightbox for case study screens
+const lb = document.querySelector('.lightbox');
+if (lb) {
+  const img = lb.querySelector('img');
+  const close = () => { lb.hidden = true; img.src = ''; document.body.style.overflow = ''; };
+  document.querySelectorAll('[data-lightbox]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); img.src = a.href; img.alt = a.querySelector('img')?.alt || ''; lb.hidden = false; lb.scrollTop = 0; document.body.style.overflow = 'hidden';
+  }));
+  lb.addEventListener('click', close);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) close(); });
+}
