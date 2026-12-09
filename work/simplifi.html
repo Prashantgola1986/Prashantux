@@ -49,7 +49,7 @@
 
     <div class="container cs-layout">
       <aside class="toc"><p class="eyebrow">Contents</p>
-        <a href="#context">Context</a><a href="#research">User research</a><a href="#persona">User persona</a><a href="#brainstorm">Brainstorming</a><a href="#ia">Information architecture</a><a href="#wireframes">Wireframes</a><a href="#visual">Visual design</a>
+        <a href="#context">Context</a><a href="#research">User research</a><a href="#persona">User persona</a><a href="#brainstorm">Brainstorming</a><a href="#ia">Information architecture</a><a href="#wireframes">Wireframes</a><a href="#visual">Visual design</a><a href="#usability">Usability findings</a>
       </aside>
 
       <article class="cs-body">
@@ -223,6 +223,45 @@
             <div class="shot__text"><p class="eyebrow">Screen 13</p><h3>Media</h3><p class="shot__sub">Music and video, played on the hub</p><ul class="ticks"><li><b>Audio / Video</b> tabs, with search and notifications in the header.</li><li>A <b>Play on HK-TREBL</b> toggle sends playback to the hub speaker instead of the phone.</li><li><b>Recently Played</b> album cards, <b>Playlists</b> as colourful gradient cards with song counts, and a <b>Create</b> action.</li><li><b>Local media</b> (“3000 songs”) opens the full on-device library.</li></ul></div>
           </div>
         </section>
+        <!-- USABILITY -->
+        <section class="block" id="usability">
+          <p class="num">08 — Usability findings</p>
+          <h2>What we learned by putting the prototype in people's hands</h2>
+          <p class="reveal">I tested the clickable prototype in moderated, think-aloud sessions with smart-home owners and first-time users. Each participant tried core tasks on a phone while I observed where they hesitated, misread or got stuck.</p>
+          <div class="agenda reveal">
+            <div><b>Task 1</b><span>Sign up and register the HK-TREBL hub</span></div>
+            <div><b>Task 2</b><span>Pair a new sensor and give it a name</span></div>
+            <div><b>Task 3</b><span>Turn off the bedroom AC from My Spaces</span></div>
+            <div><b>Task 4</b><span>Create a “Good morning” routine</span></div>
+            <div><b>Task 5</b><span>Play a playlist on the HK-TREBL speaker</span></div>
+          </div>
+          <h3 class="sub reveal">What worked well</h3>
+          <div class="insights">
+            <div class="insight reveal"><span>🏠</span><h4>Rooms first</h4><p>Participants found devices quickly through My Spaces, because rooms match how they think about their home.</p></div>
+            <div class="insight reveal"><span>➕</span><h4>Empty state guidance</h4><p>The arrow and “Tap this button to pair a sensor” hint led people straight to the + button.</p></div>
+            <div class="insight reveal"><span>📶</span><h4>Pairing feedback</h4><p>The pulse animation and “This may take a few minutes” kept people waiting instead of tapping away.</p></div>
+            <div class="insight reveal"><span>🗣️</span><h4>Simple routine triggers</h4><p>“When you say” and “At scheduled time” were understood without explanation.</p></div>
+          </div>
+          <h3 class="sub reveal">Issues found and how we fixed them</h3>
+          <div class="table-wrap reveal"><table>
+            <thead><tr><th>Finding</th><th>Severity</th><th>Design change</th></tr></thead>
+            <tbody>
+              <tr><td><b>Deactivate vs. Unpair was unclear.</b> Several people weren't sure which one removes the sensor for good.</td><td>High</td><td>Added a one-line explanation to each dialog (“You can turn it back on later” vs. “You'll need to pair it again”) and made Unpair the destructive, red action.</td></tr>
+              <tr><td><b>The ⋮ menu on sensors was hard to discover.</b> People looked for rename by tapping the sensor name.</td><td>Medium</td><td>Tapping a sensor row now opens its details with rename, and the ⋮ menu remains as a shortcut.</td></tr>
+              <tr><td><b>“Offline” on the device card caused worry</b>, with no hint of what to do next.</td><td>High</td><td>Offline status now shows a reason and a “Reconnect” action right in the header.</td></tr>
+              <tr><td><b>Routine actions felt hidden.</b> After choosing a trigger, people missed the small “Add actions” button.</td><td>Medium</td><td>Made Add actions a full-width step with examples, and disabled Create until at least one action is added.</td></tr>
+              <tr><td><b>“Play on HK-TREBL” toggle was overlooked</b>, so music played on the phone instead.</td><td>Medium</td><td>Remembered the last choice and showed where audio is playing in the mini player.</td></tr>
+              <tr><td><b>Device names like “MBedside AC 01”</b> were hard to recognise.</td><td>Low</td><td>Prompted users to name a device right after pairing, with suggestions based on room and type.</td></tr>
+            </tbody>
+          </table></div>
+          <h3 class="sub reveal">Key takeaways</h3>
+          <ul class="ticks reveal">
+            <li><b>Feedback builds trust:</b> every action on a physical device needs a visible confirmation in the app.</li>
+            <li><b>Explain consequences:</b> destructive actions must say what happens next in plain words.</li>
+            <li><b>Human names beat model names:</b> naming at pairing time makes everything after it easier.</li>
+          </ul>
+        </section>
+
 
       </article>
     </div>
