@@ -121,3 +121,26 @@ if (!reduceMotion && matchMedia('(hover: hover)').matches) {
     b.addEventListener('mouseleave', () => { b.style.transform = ''; });
   });
 }
+
+/* ===== Case study pages: reading progress + contents highlight ===== */
+const bar = document.querySelector('.progress');
+const tocLinks = document.querySelectorAll('.toc a');
+if (bar || tocLinks.length) {
+  const blocks = [...tocLinks].map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const update = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    if (bar) bar.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%';
+    let cur = blocks[0];
+    blocks.forEach(b => { if (b.getBoundingClientRect().top < 160) cur = b; });
+    tocLinks.forEach(a => a.classList.toggle('active', cur && a.getAttribute('href') === '#' + cur.id));
+  };
+  addEventListener('scroll', update, { passive: true }); update();
+}
+
+// Whole case-study card is clickable
+document.querySelectorAll('.card[data-href]').forEach(card => {
+  const link = card.querySelector('a.link');
+  if (!link) return;
+  card.style.cursor = 'pointer';
+  card.addEventListener('click', e => { if (!e.target.closest('a')) location.href = link.href; });
+});

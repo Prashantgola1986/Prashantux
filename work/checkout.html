@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redesigning the checkout experience — Case study · Prashant Gola</title>
+  <meta name="description" content="How research-led design turned a confusing 5-step checkout into a fast 2-step flow and brought shoppers back to completing their orders." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="../assets/case-study.css" />
+</head>
+<body class="cs" style="--c1:#6366f1;--c2:#a855f7">
+  <!-- SAMPLE CONTENT: replace the text, numbers and visuals below with your real project details. -->
+  <div class="progress" aria-hidden="true"></div>
+  <header class="nav" id="top">
+    <div class="container nav__inner">
+      <a href="../index.html" class="logo" data-split>Prashant<span>.</span></a>
+      <button class="nav__toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+      <nav class="nav__links">
+        <a href="../index.html#about" class="roll"><span class="r"><span data-text="About">About</span></span></a>
+        <a href="../index.html#work" class="roll"><span class="r"><span data-text="Work">Work</span></span></a>
+        <a href="../index.html#process" class="roll"><span class="r"><span data-text="Process">Process</span></span></a>
+        <a href="../index.html#experience" class="roll"><span class="r"><span data-text="Experience">Experience</span></span></a>
+        <a href="../index.html#contact" class="btn btn--small roll"><span class="r"><span data-text="Contact">Contact</span></span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="cs-hero">
+      <div class="container">
+        <a href="../index.html#work" class="back link"><i>←</i> All case studies</a>
+        <p class="eyebrow reveal">E-commerce · Mobile app</p>
+        <h1 class="cs-hero__title reveal" data-split>Redesigning the checkout experience</h1>
+        <p class="cs-hero__sub reveal">How research-led design turned a confusing 5-step checkout into a fast 2-step flow and brought shoppers back to completing their orders.</p>
+        <div class="cs-cover reveal">
+          <span class="cs-cover__emoji">🛒</span>
+          <div class="mockrow">
+  <div class="phone"><div class="sk h"></div><div class="sk img"></div><div class="sk"></div><div class="sk s"></div><div class="sk btn"></div></div>
+  <div class="phone"><div class="sk h"></div><div class="sk field"></div><div class="sk field"></div><div class="sk field"></div><div class="sk s"></div><div class="sk btn"></div></div>
+  <div class="phone"><div class="sk h"></div><div class="sk check"></div><div class="sk"></div><div class="sk s"></div><div class="sk btn"></div></div>
+</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-meta" id="overview">
+      <div class="container meta">
+        <div><p class="eyebrow">My role</p><p>Lead UX Designer</p></div>
+        <div><p class="eyebrow">Timeline</p><p>12 weeks</p></div>
+        <div><p class="eyebrow">Team</p><p>1 PM, 4 Engineers, 1 Researcher, Me</p></div>
+        <div><p class="eyebrow">Tools</p><p>Figma, Maze, Hotjar, Miro</p></div>
+      </div>
+    </section>
+
+    <div class="container cs-layout">
+      <aside class="toc"><p class="eyebrow">Contents</p><a href="#overview">Overview</a><a href="#problem">Problem</a><a href="#goals">Goals</a><a href="#research">Research</a><a href="#insights">Insights</a><a href="#persona">Persona</a><a href="#journey">Journey map</a><a href="#ideation">Ideation</a><a href="#solution">Solution</a><a href="#testing">Testing</a><a href="#results">Results</a><a href="#learnings">Learnings</a></aside>
+      <article class="cs-body">
+
+        <section class="block" id="problem">
+          <p class="num">01 — The problem</p>
+          <h2 class="scramble">Understanding the problem</h2>
+          <p class="lead reveal">Shoppers were adding products to their cart but leaving before paying. Analytics showed 68% of users dropped off during checkout, with most exits on the address and payment steps. Support tickets about &quot;payment failed&quot; and &quot;hidden charges&quot; were rising every month.</p>
+          <div class="hmw reveal"><span>Problem statement</span><p>How might we help shoppers complete their purchase quickly and confidently, without surprises?</p></div>
+        </section>
+
+        <section class="block" id="goals">
+          <p class="num">02 — Goals</p>
+          <h2 class="scramble">What success looks like</h2>
+          <div class="two-col">
+            <div class="panel reveal"><h4>👤 User goals</h4><ul class="ticks"><li>Finish checkout in under 2 minutes</li><li>See the full price (incl. delivery) upfront</li><li>Pay with their preferred method without errors</li></ul></div>
+            <div class="panel reveal"><h4>💼 Business goals</h4><ul class="ticks"><li>Reduce checkout abandonment by 20%</li><li>Lower payment-related support tickets</li><li>Increase repeat purchases</li></ul></div>
+          </div>
+        </section>
+
+        <section class="block" id="research">
+          <p class="num">03 — Research</p>
+          <h2 class="scramble">Research methods</h2>
+          <p class="reveal">I combined qualitative and quantitative research to understand both <em>what</em> users were doing and <em>why</em>.</p>
+          <div class="methods"><div class="mcard reveal"><span class="mcard__ico">🎙️</span><h4>User interviews</h4><p>12 interviews with recent and lapsed shoppers</p></div><div class="mcard reveal"><span class="mcard__ico">📋</span><h4>Online survey</h4><p>240 responses about checkout habits</p></div><div class="mcard reveal"><span class="mcard__ico">🔍</span><h4>Competitive analysis</h4><p>8 leading shopping apps benchmarked</p></div><div class="mcard reveal"><span class="mcard__ico">📈</span><h4>Analytics &amp; heatmaps</h4><p>Funnel + Hotjar recordings of 500 sessions</p></div></div>
+          <h3 class="sub reveal">Key numbers</h3>
+          <div class="bigstats"><div class="bigstat reveal"><strong>68%</strong><span>dropped off during checkout</span></div><div class="bigstat reveal"><strong>41%</strong><span>left because of unexpected delivery fees</span></div><div class="bigstat reveal"><strong>3 min 40s</strong><span>average time to check out</span></div></div>
+          <h3 class="sub reveal">What users told us</h3>
+          <div class="quotes"><blockquote class="quote reveal"><p>“I only found out about the delivery charge on the last screen. That felt sneaky, so I closed the app.”</p><cite>— Riya, 27, frequent shopper</cite></blockquote><blockquote class="quote reveal"><p>“Typing my whole address on a phone keyboard is painful. I just give up.”</p><cite>— Arjun, 34, office worker</cite></blockquote></div>
+        </section>
+
+        <section class="block" id="insights">
+          <p class="num">04 — Insights</p>
+          <h2 class="scramble">Key insights</h2>
+          <div class="insights"><div class="insight reveal"><span>01</span><h4>Hidden costs break trust</h4><p>Users expect to see the final price early; surprises at the end cause instant drop-off.</p></div><div class="insight reveal"><span>02</span><h4>Forms feel like work</h4><p>Long address and card forms on mobile are the biggest effort points.</p></div><div class="insight reveal"><span>03</span><h4>Guest checkout matters</h4><p>Forced sign-up was a blocker for 1 in 3 first-time buyers.</p></div><div class="insight reveal"><span>04</span><h4>Reassurance is missing</h4><p>People want clear security cues and confirmation before paying.</p></div></div>
+        </section>
+
+        <section class="block" id="persona">
+          <p class="num">05 — Persona</p>
+          <h2 class="scramble">Who we designed for</h2>
+          <div class="persona reveal">
+            <div class="persona__who"><div class="persona__avatar">R</div><h4>Riya Sharma</h4><p>27 · Marketing executive</p><p class="persona__bio">Shops on her phone during her commute. Values speed and hates surprises.</p></div>
+            <div><h5>🎯 Goals</h5><ul class="ticks"><li>Check out in a few taps</li><li>Know the total cost upfront</li><li>Save her address &amp; card safely</li></ul></div>
+            <div><h5>⚠️ Pain points</h5><ul class="crosses"><li>Hidden delivery fees</li><li>Long forms on a small screen</li><li>Unclear payment errors</li></ul></div>
+          </div>
+        </section>
+
+        <section class="block" id="journey">
+          <p class="num">06 — Journey map</p>
+          <h2 class="scramble">The current experience</h2>
+          <div class="journey"><div class="jstep reveal"><span class="jstep__n">1</span><h4>Add to cart</h4><p class="jstep__feel">Happy 😀</p><p>Easy to add items</p></div><div class="jstep reveal"><span class="jstep__n">2</span><h4>Review cart</h4><p class="jstep__feel">Neutral 😐</p><p>Unsure about final price</p></div><div class="jstep reveal"><span class="jstep__n">3</span><h4>Address</h4><p class="jstep__feel">Frustrated 😣</p><p>Long form, typos</p></div><div class="jstep reveal"><span class="jstep__n">4</span><h4>Payment</h4><p class="jstep__feel">Anxious 😟</p><p>Errors, no reassurance</p></div><div class="jstep reveal"><span class="jstep__n">5</span><h4>Confirmation</h4><p class="jstep__feel">Relieved 🙂</p><p>But took too long</p></div></div>
+        </section>
+
+        <section class="block" id="ideation">
+          <p class="num">07 — Ideation</p>
+          <h2 class="scramble">Ideation &amp; wireframes</h2>
+          <p class="reveal">I ran a design-studio workshop with the team and sketched 20+ ideas. We prioritised them on an impact-vs-effort matrix and moved forward with a single-page, progressive checkout with address autocomplete and saved payment methods.</p>
+          <div class="wire reveal"><div class="mockrow">
+  <div class="phone"><div class="sk h"></div><div class="sk img"></div><div class="sk"></div><div class="sk s"></div><div class="sk btn"></div></div>
+  <div class="phone"><div class="sk h"></div><div class="sk field"></div><div class="sk field"></div><div class="sk field"></div><div class="sk s"></div><div class="sk btn"></div></div>
+  <div class="phone"><div class="sk h"></div><div class="sk check"></div><div class="sk"></div><div class="sk s"></div><div class="sk btn"></div></div>
+</div><p class="caption">Low-fidelity wireframes (replace with your own images)</p></div>
+        </section>
+
+        <section class="block" id="solution">
+          <p class="num">08 — Solution</p>
+          <h2 class="scramble">The final design</h2>
+          <div class="final reveal"><div class="mockrow">
+  <div class="phone"><div class="sk h"></div><div class="sk img"></div><div class="sk"></div><div class="sk s"></div><div class="sk btn"></div></div>
+  <div class="phone"><div class="sk h"></div><div class="sk field"></div><div class="sk field"></div><div class="sk field"></div><div class="sk s"></div><div class="sk btn"></div></div>
+  <div class="phone"><div class="sk h"></div><div class="sk check"></div><div class="sk"></div><div class="sk s"></div><div class="sk btn"></div></div>
+</div></div>
+          <div class="features"><div class="feature reveal"><h4>Price shown upfront</h4><p>Delivery fees and taxes appear in the cart, before checkout begins.</p></div><div class="feature reveal"><h4>2-step flow</h4><p>Address and payment combined into one smart, progressive screen.</p></div><div class="feature reveal"><h4>Autocomplete &amp; saved details</h4><p>Pin-code based address lookup and one-tap saved cards/UPI.</p></div><div class="feature reveal"><h4>Guest checkout</h4><p>Buy without an account; option to sign up after purchase.</p></div></div>
+        </section>
+
+        <section class="block" id="testing">
+          <p class="num">09 — Usability testing</p>
+          <h2 class="scramble">Testing &amp; iteration</h2>
+          <p class="reveal">Tested two rounds of prototypes with 8 users each using Maze and moderated sessions.</p>
+          <div class="table-wrap reveal"><table>
+            <thead><tr><th>Task / measure</th><th>Before</th><th>After</th></tr></thead>
+            <tbody><tr><td>Complete a purchase</td><td>62%</td><td class="good">96%</td></tr><tr><td>Find total price</td><td>48%</td><td class="good">100%</td></tr><tr><td>Use a saved card</td><td>70%</td><td class="good">94%</td></tr><tr><td>Avg. time on task</td><td>3m 40s</td><td class="good">1m 25s</td></tr></tbody>
+          </table></div>
+        </section>
+
+        <section class="block" id="results">
+          <p class="num">10 — Impact</p>
+          <h2 class="scramble">Results</h2>
+          <div class="results"><div class="result reveal"><strong>-27%</strong><span>checkout abandonment</span></div><div class="result reveal"><strong>+18%</strong><span>conversion rate</span></div><div class="result reveal"><strong>-35%</strong><span>payment support tickets</span></div><div class="result reveal"><strong>1m 25s</strong><span>average checkout time</span></div></div>
+        </section>
+
+        <section class="block" id="learnings">
+          <p class="num">11 — Reflection</p>
+          <h2 class="scramble">What I learned</h2>
+          <ul class="learn"><li class="reveal">Small trust signals (secure badge, clear totals) have an outsized impact on conversion.</li><li class="reveal">Testing early, low-fidelity prototypes saved weeks of engineering rework.</li><li class="reveal">Close collaboration with engineers helped us ship autocomplete within the timeline.</li></ul>
+        </section>
+      </article>
+    </div>
+
+    <a href="dashboard.html" class="next" style="--c1:#0ea5e9;--c2:#22d3ee">
+      <div class="container">
+        <p class="eyebrow">Next case study</p>
+        <h2>Analytics dashboard for small businesses <i>→</i></h2>
+      </div>
+    </a>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> Prashant Gola. Designed &amp; built with care.</p>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+  <div class="cursor" aria-hidden="true"></div>
+  <script src="../assets/script.js"></script>
+</body>
+</html>
