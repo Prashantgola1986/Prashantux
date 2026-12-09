@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neurolign: Turning a licensing black box into a system five roles can trust — UX case study · Prashant Gola</title>
+  <meta property="og:image" content="https://prashantgola1986.github.io/prashantux/assets/neurolign/thumbnail.webp" />
+  <meta name="description" content="UX case study: a research-driven redesign of Neurolign's license management, patient analytics and onboarding, grounded in 14 interviews, 8 usability sessions and a full IA overhaul across 47 pages." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="../assets/case-study.css" />
+</head>
+<body class="cs" style="--c1:#5b9e57;--c2:#8bd17c">
+  <div class="progress" aria-hidden="true"></div>
+  <header class="nav" id="top">
+    <div class="container nav__inner">
+      <a href="../index.html" class="logo">Prashant<span>.</span></a>
+      <button class="nav__toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+      <nav class="nav__links">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#process">Process</a>
+        <a href="../index.html#contact" class="btn btn--small">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="cs-hero">
+      <div class="container">
+        <a href="../index.html#work" class="back link"><i>←</i> All case studies</a>
+        <p class="eyebrow reveal">Healthtech · Clinical rehab platform · Web</p>
+        <h1 class="cs-hero__title reveal">Neurolign: turning a licensing black box into a system five roles can trust</h1>
+        <p class="cs-hero__sub reveal">A research-driven redesign of Neurolign's license management, patient analytics and onboarding flows, grounded in 14 interviews, 8 usability sessions and a full IA overhaul across 47 pages.</p>
+        <div class="cs-cover cs-cover--photo reveal"><img src="../assets/neurolign/thumbnail.webp" alt="Neurolign clinical rehab platform: license registration and dashboard" /></div>
+      </div>
+    </section>
+
+    <section class="cs-meta" id="overview">
+      <div class="container meta meta--role">
+        <div class="meta__role"><p class="eyebrow">Role</p><div class="role-pills"><span>UX Research</span><span>UX/UI Design</span><span>Product Design</span><span>Information Architecture</span><span>Workshop Facilitation</span><span>Usability Testing</span></div></div>
+        <div><p class="eyebrow">Methods</p><p>Interviews, empathy &amp; journey mapping, Crazy 8s, card sort, tree test, usability testing</p></div>
+        <div><p class="eyebrow">Timeline &amp; team</p><p>Feb – Mar · 5 weeks · Design, PM, engineering, clinical advisor, customer success</p></div>
+      </div>
+    </section>
+
+    <div class="container cs-layout">
+      <aside class="toc"><p class="eyebrow">Contents</p>
+        <a href="#context">Context</a><a href="#problem">Problem</a><a href="#persona">User personas</a><a href="#empathy">Empathy maps</a><a href="#journey">Journey maps</a><a href="#ideation">Brainstorming</a><a href="#ia">Information architecture</a><a href="#solution">Visual design</a><a href="#validation">Usability findings</a><a href="#outcome">Outcome</a>
+      </aside>
+
+      <article class="cs-body">
+
+        <!-- CONTEXT -->
+        <section class="block" id="context">
+          <p class="num">01 — Context</p>
+          <h2>A clinical platform people were fighting instead of using</h2>
+          <p class="lead reveal">Neurolign helps clinics run <strong>neurological assessments and rehab sessions</strong>. Five very different roles depend on it every day: clinicians, clinic admins, patients, IT and license managers, and caregivers. But licensing was opaque, progress charts confused patients, and onboarding took too many hops.</p>
+          <div class="bigstats">
+            <div class="bigstat reveal"><strong>58.2 → 78.4</strong><span>SUS score (n=8), up from the production baseline</span></div>
+            <div class="bigstat reveal"><strong>62% → 87%</strong><span>weighted task success rate</span></div>
+            <div class="bigstat reveal"><strong>5 roles</strong><span>unified into one information architecture</span></div>
+          </div>
+        </section>
+
+        <!-- PROBLEM -->
+        <section class="block" id="problem">
+          <p class="num">02 — The problem</p>
+          <h2>Fourteen interviews across five roles surfaced the same three complaints</h2>
+          <p class="reveal">We opened with 45-minute interviews to find out where people were struggling.</p>
+          <div class="themes">
+            <div class="theme reveal"><span>01</span><h4>Licensing feels like a black box</h4><p>IT and license managers can't see seat usage or expirations without emailing support. Several keep a shadow spreadsheet just in case.</p><div class="pairq"><q>I keep a shadow spreadsheet of our licenses because I don't trust the dashboard number.</q><cite>IT Manager, 8-site network</cite></div></div>
+            <div class="theme reveal"><span>02</span><h4>Progress charts read as noise</h4><p>Patients and caregivers see raw clinician charts with no plain-language framing, and default to calling the clinic to ask if a dip is normal.</p><div class="pairq"><q>The line went down last week and I panicked and called the clinic. Turned out that's normal.</q><cite>Caregiver, daughter of patient</cite></div></div>
+            <div class="theme reveal"><span>03</span><h4>Onboarding takes too many hops</h4><p>Clinic admins juggle three screens to create a patient, assign a seat and invite a caregiver, with no confirmation the invite sent.</p><div class="pairq"><q>I have a printed checklist taped to my monitor for onboarding. That shouldn't be necessary.</q><cite>Clinic Admin, 3-site clinic</cite></div></div>
+          </div>
+        </section>
+
+        <!-- PERSONAS -->
+        <section class="block" id="persona">
+          <p class="num">03 — User personas</p>
+          <h2>Five composite personas kept every design decision honest</h2>
+          <p class="reveal">Built from interview transcripts and validated in empathy maps, these five people showed up in every review: <em>does this help Elena, or just move her problem to Raj's screen?</em></p>
+          <div class="pcards">
+            <div class="pcard reveal"><div class="pcard__photo"><span style="background:#5b9e57">EM</span></div><div class="pcard__body">
+              <p class="pcard__label" style="color:#5b9e57 !important">Persona 01 · Clinician / Therapist</p><p class="pcard__name">Dr. Elena Marsh</p><p class="pcard__sub">Clinical Neuropsychologist, 41 · Austin, TX · Outpatient rehab, 2 sites · Tech comfort: Medium-High · ~24 active patients</p>
+              <div class="pcard__grid"><p><b>Goals</b><br>Spend more session time with patients and less time on admin; trust that the data she logs feeds accurate progress reports for referring physicians.</p><p><b>Frustrations</b><br>Loses track of which session notes still need scoring; has to re-explain the same chart to every patient because there's no patient-facing summary.</p><p><b>Needs</b><br>A worklist of outstanding notes; a one-click way to generate a plain-language summary to share with patients and caregivers.</p></div>
+              <p class="pcard__quote">“If I could see my whole day's worklist in one place, I'd get an hour back every week.”</p></div></div>
+            <div class="pcard reveal"><div class="pcard__photo"><span style="background:#3f8a8c">RP</span></div><div class="pcard__body">
+              <p class="pcard__label" style="color:#3f8a8c !important">Persona 02 · Clinic Admin</p><p class="pcard__name">Raj Patel</p><p class="pcard__sub">Clinic Operations Manager, 36 · Columbus, OH · 3-site regional network · Tech comfort: High · Manages 18 staff</p>
+              <div class="pcard__grid"><p><b>Goals</b><br>Onboard new patients and staff quickly across three locations without errors; keep licenses and billing current without manual spreadsheets.</p><p><b>Frustrations</b><br>Patient creation, license assignment and caregiver invites live on three separate screens; no confirmation when an invite actually sends.</p><p><b>Needs</b><br>A single guided onboarding flow; a live, trustworthy view of license/seat usage across all sites.</p></div>
+              <p class="pcard__quote">“I have a printed checklist taped to my monitor for onboarding. That shouldn't be necessary.”</p></div></div>
+            <div class="pcard reveal"><div class="pcard__photo"><span style="background:#c98a2c">MG</span></div><div class="pcard__body">
+              <p class="pcard__label" style="color:#c98a2c !important">Persona 03 · Patient / Client</p><p class="pcard__name">Maria Gomez</p><p class="pcard__sub">Stroke recovery patient, 58 · Tampa, FL · 8 months on the platform · Tech comfort: Low-Medium · 2 sessions a week, home + clinic</p>
+              <div class="pcard__grid"><p><b>Goals</b><br>Understand if her therapy is working without needing to call the clinic every time; feel reassured, not alarmed, by her own data.</p><p><b>Frustrations</b><br>Progress charts use clinical scoring she doesn't recognise; a dip in a chart reads as bad news even when it's normal variance.</p><p><b>Needs</b><br>A plain-language “how am I doing” summary; clear next steps after every session.</p></div>
+              <p class="pcard__quote">“The line went down last week and I panicked and called the clinic. Turned out that's normal.”</p></div></div>
+            <div class="pcard reveal"><div class="pcard__photo"><span style="background:#7b6cb3">TW</span></div><div class="pcard__body">
+              <p class="pcard__label" style="color:#7b6cb3 !important">Persona 04 · IT / License Manager</p><p class="pcard__name">Tom Whitfield</p><p class="pcard__sub">IT &amp; Licensing Manager, 44 · Denver, CO · 8-site clinic group · Tech comfort: High · Owns procurement &amp; renewals</p>
+              <div class="pcard__grid"><p><b>Goals</b><br>See exact seat usage and renewal dates across every site in one place; never get an angry call about a lapsed license.</p><p><b>Frustrations</b><br>In-app license numbers don't match what he sees on invoices; renewal requires emailing support instead of self-service.</p><p><b>Needs</b><br>A live, trustworthy license dashboard; self-serve renewal with confirmation and audit trail.</p></div>
+              <p class="pcard__quote">“I keep a shadow spreadsheet of our licenses because I don't trust the dashboard number.”</p></div></div>
+            <div class="pcard reveal"><div class="pcard__photo"><span style="background:#b5523f">SC</span></div><div class="pcard__body">
+              <p class="pcard__label" style="color:#b5523f !important">Persona 05 · Caregiver / Family member</p><p class="pcard__name">Susan Cole</p><p class="pcard__sub">Caregiver, daughter of patient, 52 · Portland, OR · Manages her father's home therapy plan · Tech comfort: Medium · Checks the app almost daily</p>
+              <div class="pcard__grid"><p><b>Goals</b><br>Stay informed on her father's progress without becoming a clinical expert; know when to actually be worried.</p><p><b>Frustrations</b><br>Can't tell normal variance from a real setback; unsure if her account has the right permissions to see full history.</p><p><b>Needs</b><br>Plain-language trend explanations; a clear notification when something needs her attention.</p></div>
+              <p class="pcard__quote">“I just want to know: is today a good day or a bad day, in plain English.”</p></div></div>
+          </div>
+        </section>
+
+        <!-- EMPATHY -->
+        <section class="block" id="empathy">
+          <p class="num">04 — Empathy maps</p>
+          <h2>What each role says, thinks, does and feels</h2>
+          <p class="reveal">Says / Thinks / Does / Feels maps built from interview transcripts and observation notes, one per user role.</p>
+          <div class="emp reveal" style="--ec:#5b9e57"><h4>Dr. Elena Marsh · Clinician</h4><div class="emp__grid">
+            <div><b>Says</b><ul><li>“I need to know which notes are still open.”</li><li>“My patients don't understand these scores.”</li><li>“I don't have time to re-explain a chart every visit.”</li></ul></div><div><b>Thinks</b><ul><li>Worries a missed note delays a referral report</li><li>Wonders if patients are quietly disengaging</li><li>Wants to trust the system remembers what she doesn't</li></ul></div>
+            <div><b>Does</b><ul><li>Checks 3 different screens each morning</li><li>Manually screenshots charts to text to caregivers</li><li>Keeps a personal notebook of patients “to follow up with”</li></ul></div><div><b>Feels</b><ul><li>Capable clinically, but administratively stretched</li><li>Guilty when a note slips through the cracks</li><li>Relieved when scheduling “just works”</li></ul></div></div></div>
+          <div class="emp reveal" style="--ec:#3f8a8c"><h4>Raj Patel · Clinic Admin</h4><div class="emp__grid">
+            <div><b>Says</b><ul><li>“I have a checklist taped to my monitor.”</li><li>“I never know if the invite actually sent.”</li><li>“Every site does this a little differently.”</li></ul></div><div><b>Thinks</b><ul><li>Fears an onboarding mistake delays a patient's first session</li><li>Wonders if other sites have found shortcuts he hasn't</li><li>Wants one dashboard, not three</li></ul></div>
+            <div><b>Does</b><ul><li>Follows a printed onboarding checklist</li><li>Calls IT to confirm license seats before adding a patient</li><li>Manually reconciles billing against license counts monthly</li></ul></div><div><b>Feels</b><ul><li>Responsible for things outside his control</li><li>Frustrated by redundant steps</li><li>Confident once a process becomes routine</li></ul></div></div></div>
+          <div class="emp reveal" style="--ec:#c98a2c"><h4>Maria Gomez · Patient</h4><div class="emp__grid">
+            <div><b>Says</b><ul><li>“Is this number good or bad?”</li><li>“I don't want to bother the clinic with a silly question.”</li><li>“I just want to know I'm getting better.”</li></ul></div><div><b>Thinks</b><ul><li>Assumes any dip means something is wrong</li><li>Worries she's doing home exercises incorrectly</li><li>Wants reassurance more than raw data</li></ul></div>
+            <div><b>Does</b><ul><li>Checks her chart after every session</li><li>Calls the clinic when a number looks off</li><li>Asks her daughter to help interpret the app</li></ul></div><div><b>Feels</b><ul><li>Anxious when data is ambiguous</li><li>Proud of visible progress</li><li>Grateful when a clinician explains things simply</li></ul></div></div></div>
+          <div class="emp reveal" style="--ec:#7b6cb3"><h4>Tom Whitfield · IT / License Manager</h4><div class="emp__grid">
+            <div><b>Says</b><ul><li>“I don't trust the dashboard number.”</li><li>“That's not a self-serve renewal.”</li><li>“Why is this an email thread?”</li></ul></div><div><b>Thinks</b><ul><li>Assumes discrepancies will eventually cause a billing dispute</li><li>Wants an audit trail he can point to</li><li>Distrusts anything he can't verify himself</li></ul></div>
+            <div><b>Does</b><ul><li>Maintains a shadow spreadsheet of licenses</li><li>Emails support ahead of every renewal</li><li>Cross-checks invoices against in-app counts manually</li></ul></div><div><b>Feels</b><ul><li>On the hook for problems he can't see coming</li><li>Skeptical of the platform's own numbers</li><li>Relieved after a clean renewal cycle</li></ul></div></div></div>
+          <div class="emp reveal" style="--ec:#b5523f"><h4>Susan Cole · Caregiver</h4><div class="emp__grid">
+            <div><b>Says</b><ul><li>“Is today a good day or a bad day?”</li><li>“I'm not sure I'm seeing everything I should.”</li><li>“I don't want to overreact, but I also don't want to miss something.”</li></ul></div><div><b>Thinks</b><ul><li>Second-guesses her own read of the charts</li><li>Wonders if her account permissions are limiting what she sees</li><li>Wants a professional to confirm her instincts</li></ul></div>
+            <div><b>Does</b><ul><li>Checks the app almost daily</li><li>Calls the clinic when something looks off</li><li>Compares notes with her father's clinician after appointments</li></ul></div><div><b>Feels</b><ul><li>Anxious about missing a real problem</li><li>Grateful for small visible wins</li><li>Occasionally overwhelmed by clinical language</li></ul></div></div></div>
+        </section>
+
+        <!-- JOURNEY -->
+        <section class="block" id="journey">
+          <p class="num">05 — Journey maps</p>
+          <h2>Doing, thinking, pain and opportunity for each role's core task</h2>
+          <p class="reveal">One journey per role, mapped stage by stage. Raj's onboarding task, five screens deep, became the clearest case for a unified flow: no standard intake, manual entry, an untrusted seat count, no invite confirmation and no completion checklist. Tap any map to view it full size.</p>
+          <h3 class="sub reveal">Dr. Elena Marsh, Clinician</h3>
+          <div class="jimg-wrap reveal"><a class="jimg jimg--fit" href="../assets/neurolign/journey-elena.webp" data-lightbox><img src="../assets/neurolign/journey-elena.webp" alt="Journey map: Dr. Elena Marsh, Clinician: doing, thinking, pain and opportunity at each stage" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a></div>
+          <h3 class="sub reveal">Raj Patel, Clinic Admin</h3>
+          <div class="jimg-wrap reveal"><a class="jimg jimg--fit" href="../assets/neurolign/journey-raj.webp" data-lightbox><img src="../assets/neurolign/journey-raj.webp" alt="Journey map: Raj Patel, Clinic Admin: doing, thinking, pain and opportunity at each stage" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a></div>
+          <h3 class="sub reveal">Maria Gomez, Patient</h3>
+          <div class="jimg-wrap reveal"><a class="jimg jimg--fit" href="../assets/neurolign/journey-maria.webp" data-lightbox><img src="../assets/neurolign/journey-maria.webp" alt="Journey map: Maria Gomez, Patient: doing, thinking, pain and opportunity at each stage" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a></div>
+          <h3 class="sub reveal">Tom Whitfield, IT Manager</h3>
+          <div class="jimg-wrap reveal"><a class="jimg jimg--fit" href="../assets/neurolign/journey-tom.webp" data-lightbox><img src="../assets/neurolign/journey-tom.webp" alt="Journey map: Tom Whitfield, IT Manager: doing, thinking, pain and opportunity at each stage" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a></div>
+          <h3 class="sub reveal">Susan Cole, Caregiver</h3>
+          <div class="jimg-wrap reveal"><a class="jimg jimg--fit" href="../assets/neurolign/journey-susan.webp" data-lightbox><img src="../assets/neurolign/journey-susan.webp" alt="Journey map: Susan Cole, Caregiver: doing, thinking, pain and opportunity at each stage" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a></div>
+        </section>
+
+        <!-- IDEATION -->
+        <section class="block" id="ideation">
+          <p class="num">06 — Brainstorming</p>
+          <h2>Nine How Might We statements, scored and sequenced</h2>
+          <p class="reveal">Each theme became three HMW prompts. A <strong>six-person cross-functional group</strong> ran Crazy 8s: <strong>48 sketches</strong>, clustered into three concepts and scored on impact and effort by design, PM and engineering.</p>
+          <div class="themes">
+            <div class="theme reveal"><span>License opacity</span><p>How might we give IT managers a live, trustworthy view of license usage across every site, and let clinics renew without emailing support?</p></div>
+            <div class="theme reveal"><span>Analytics comprehension</span><p>How might we help patients and caregivers tell normal variance from a real setback, in language they trust?</p></div>
+            <div class="theme reveal"><span>Onboarding friction</span><p>How might we let a clinic admin onboard a new patient, seat and caregiver in one continuous, confirmable flow?</p></div>
+          </div>
+          <h3 class="sub reveal">Impact vs. effort</h3>
+          <p class="reveal">Dot-voted 8-to-2 in favour of licensing after the Crazy 8s session; a devil's-advocate debrief pressure-tested each top pick.</p>
+          <div class="matrix reveal">
+            <div class="mx mx--win"><b>Quick wins</b><small>High impact, low effort</small><p>L1 Live seat view · L3 Expiry warning · O2 Confirm invite</p></div>
+            <div class="mx mx--bet"><b>Big bets</b><small>High impact, high effort</small><p>L2 Self-serve renewal · A2 Plain-language score · O1 Continuous onboarding</p></div>
+            <div class="mx"><b>Fill-ins</b><small>Low impact, low effort</small><p>A1 Normal vs. setback</p></div>
+            <div class="mx mx--pit"><b>Money pit — avoid</b><small>Low impact, high effort</small><p>None scored here: all 9 HMWs carried forward</p></div>
+          </div>
+          <h3 class="sub reveal">What shipped, in order</h3>
+          <div class="recs">
+            <div class="rec reveal"><span>1</span><div><h4>Self-serve license dashboard</h4><p>Live seat view, 30/14/7-day expiry alerts, one-click renewal with receipt and audit log.</p></div></div>
+            <div class="rec reveal"><span>2</span><div><h4>Plain-language progress layer</h4><p>Default “on track / needs attention” summary; clinical detail one tap away.</p></div></div>
+            <div class="rec reveal"><span>3</span><div><h4>Unified onboarding wizard</h4><p>Account, seat and caregiver invite in one flow, with a persistent status badge.</p></div></div>
+          </div>
+        </section>
+
+        <!-- IA -->
+        <section class="block" id="ia">
+          <p class="num">07 — Information architecture</p>
+          <h2>Licensing earned its own place in the primary nav</h2>
+          <p class="reveal">Eleven modules, 47 pages and five permission levels, validated with a card sort and a tree test.</p>
+          <h3 class="sub reveal">Guiding principles</h3>
+          <div class="insights">
+            <div class="insight reveal"><span>1</span><h4>Role-filtered, not role-forked</h4><p>One navigation with items shown or hidden per permission, instead of five separate app shells.</p></div>
+            <div class="insight reveal"><span>2</span><h4>Patient Profile as the hub</h4><p>History, analytics and documents live as tabs inside one profile, matching how clinicians work.</p></div>
+            <div class="insight reveal"><span>3</span><h4>Licensing promoted to top level</h4><p>Given its severity in research, licensing gets its own primary nav item instead of being buried in Settings.</p></div>
+            <div class="insight reveal"><span>4</span><h4>Two-tier content depth</h4><p>Every clinical data view ships a plain-language layer by default, with clinical detail one explicit tap away.</p></div>
+            <div class="insight reveal"><span>5</span><h4>Max 3 clicks to any core task</h4><p>Renewing a license, reading progress and messaging the care team are each 3 clicks or fewer away.</p></div>
+            <div class="insight reveal"><span>6</span><h4>Consistent object model</h4><p>Patient, Session, License and User are the four core objects every module reuses.</p></div>
+          </div>
+          <h3 class="sub reveal">Full site map: 11 modules</h3>
+          <div class="sitemap reveal">
+            <div class="sm-root" style="color:#0c1710">Neurolign platform</div>
+            <div class="sm-branches sm-branches--5">
+              <div class="sm-branch"><div class="sm-head" style="background:#2f6b2c">01 Authentication</div><div class="sm-node">Login · create account<ul><li>Clinic details, admin user, plan selection</li><li>Forgot password · verify email</li><li>MFA challenge · SSO</li></ul></div></div>
+              <div class="sm-branch"><div class="sm-head" style="background:#2f6b2c">02 Onboarding</div><div class="sm-node">Clinic setup<ul><li>Locations &amp; sites · billing</li><li>Staff import (CSV) · role grid</li><li>License activation · welcome tour</li></ul></div></div>
+              <div class="sm-branch"><div class="sm-head" style="background:#2f6b2c">03 Dashboard</div><div class="sm-node">8 role-filtered widgets<ul><li>Today's schedule · open notes</li><li>License/seat alerts · activity</li><li>Notifications · quick actions</li></ul></div></div>
+              <div class="sm-branch"><div class="sm-head" style="background:#3d8a39">04 Patients</div><div class="sm-node sm-node--key">Profile hub · 7 tabs<ul><li>Overview · demographics · care team</li><li>Sessions · progress · documents</li><li>Caregiver access</li></ul></div></div>
+              <div class="sm-branch"><div class="sm-head" style="background:#3d8a39">05 Scheduling</div><div class="sm-node">Calendar · live session room<ul><li>Pre-session checklist · live notes</li><li>Post-session scoring</li><li>Recurring setup · waitlist</li></ul></div></div>
+              <div class="sm-branch"><div class="sm-head" style="background:#c98a2c">06 Licensing <span class="sm-tag" style="color:#fff">new top level</span></div><div class="sm-node sm-node--key">Seats · renewal · audit log<ul><li>Overview with “as of [time]” stamp</li><li>Seat management by site</li><li>Self-serve renewal · usage reports</li></ul></div></div>
+              <div class="sm-branch"><div class="sm-head" style="background:#3d8a39">07 Analytics &amp; Reports</div><div class="sm-node">Plain-language + clinical<ul><li>Clinic-wide outcomes · utilisation</li><li>Patient-level summary &amp; detail</li><li>Export · custom builder</li></ul></div></div>
+              <div class="sm-branch"><div class="sm-head" style="background:#4a9a46">08 Messaging</div><div class="sm-node">Inbox · care-team threads<ul><li>Compose · announcements</li></ul></div></div>
+              <div class="sm-branch"><div class="sm-head" style="background:#4a9a46">09 Admin &amp; Settings</div><div class="sm-node">Staff, roles, security<ul><li>Permissions · integrations</li><li>Billing info · MFA/SSO</li></ul></div></div>
+              <div class="sm-branch"><div class="sm-head" style="background:#4a9a46">10 Caregiver Portal</div><div class="sm-node">Home · progress<ul><li>Notification settings</li><li>Contact care team · access requests</li></ul></div></div>
+              <div class="sm-branch"><div class="sm-head" style="background:#4a9a46">11 Help &amp; Support</div><div class="sm-node">Knowledge base<ul><li>Contact support · release notes</li><li>System status</li></ul></div></div>
+            </div>
+            <div class="sm-global"><span>Primary nav: Dashboard · Patients · Scheduling · Licensing · Reports · Messages</span><span>Patient &amp; caregiver nav: Home · Progress · Messages</span><span>Global search (Cmd/Ctrl+K)</span><span>Role-filtered notifications</span><span>Mobile: bottom tab bar below 768px</span></div>
+          </div>
+          <h3 class="sub reveal">Role-based access</h3>
+          <div class="table-wrap reveal"><table>
+            <thead><tr><th>Module</th><th>Clinician</th><th>Clinic admin</th><th>Patient</th><th>IT / License</th><th>Caregiver</th></tr></thead>
+            <tbody>
+              <tr><td>Dashboard</td><td>Clinical widgets</td><td>Ops widgets</td><td>Simplified</td><td>License widgets</td><td>Simplified</td></tr>
+              <tr><td>Patients (full profile)</td><td>Full</td><td>Full</td><td>Own only</td><td>—</td><td>Linked only</td></tr>
+              <tr><td>Progress analytics</td><td>Clinical view</td><td>Aggregate only</td><td>Simplified view</td><td>—</td><td>Simplified view</td></tr>
+              <tr><td>Scheduling</td><td>Full</td><td>Full</td><td>Own sessions</td><td>—</td><td>View only</td></tr>
+              <tr><td>Licensing &amp; billing</td><td>—</td><td>View only</td><td>—</td><td>Full</td><td>—</td></tr>
+              <tr><td>Messaging</td><td>Full</td><td>Full</td><td>Care team only</td><td>—</td><td>Care team only</td></tr>
+              <tr><td>Staff &amp; roles admin</td><td>—</td><td>Full</td><td>—</td><td>View only</td><td>—</td></tr>
+              <tr><td>Caregiver portal</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Full</td></tr>
+            </tbody>
+          </table></div>
+          <h3 class="sub reveal">Taxonomy &amp; labels</h3>
+          <div class="table-wrap reveal"><table>
+            <thead><tr><th>Term in app</th><th>Definition</th><th>Rejected in card sort</th></tr></thead>
+            <tbody>
+              <tr><td>Seat</td><td>One billable license slot assignable to one patient or staff member</td><td>“License unit”, “Slot”</td></tr>
+              <tr><td>Audit Log</td><td>Read-only history of every licensing action, with actor and timestamp</td><td>“License History” (41% agreement)</td></tr>
+              <tr><td>Progress Summary</td><td>Plain-language rollup of a patient's recent sessions, shown by default</td><td>“Score Overview”, “Dashboard”</td></tr>
+              <tr><td>Clinical Detail</td><td>Raw scores and charts as clinicians see them, one tap from the summary</td><td>“Advanced View”, “Full Data”</td></tr>
+              <tr><td>Care Team</td><td>All clinicians and caregivers with access to a patient record</td><td>“Contacts”, “Providers”</td></tr>
+            </tbody>
+          </table></div>
+          <h3 class="sub reveal">Card sort → tree test</h3>
+          <p class="reveal">A hybrid card sort with 12 participants (42 cards), followed by a closed tree test on the revised structure. Renaming “License History” to “Audit Log” and moving Progress Summary into the Patient Profile lifted findability.</p>
+          <div class="bars reveal">
+            <div class="bar"><span class="bar__label">Find license renewal</span><span class="bar__track"><span class="bar__fill" style="--w:90%"></span></span><span class="bar__val">90%</span></div>
+            <div class="bar"><span class="bar__label">Find a patient's progress</span><span class="bar__track"><span class="bar__fill" style="--w:100%"></span></span><span class="bar__val">100%</span></div>
+            <div class="bar"><span class="bar__label">Find license audit history (was 41%)</span><span class="bar__track"><span class="bar__fill" style="--w:80%"></span></span><span class="bar__val">80%</span></div>
+          </div>
+        </section>
+
+        <!-- SOLUTION -->
+        <section class="block" id="solution">
+          <p class="num">08 — Visual design</p>
+          <h2>A live seat counter, a plain-language layer and one onboarding flow</h2>
+          <p class="reveal">Final screens from the redesigned prototype, tested with 8 participants across every role. Tap any screen to view it full size.</p>
+          <div class="shot reveal">
+            <a class="shot__img" href="../assets/neurolign/ui-welcome.webp" data-lightbox><img src="../assets/neurolign/ui-welcome.webp" alt="Neurolign UI: Welcome &amp; onboarding intro" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="shot__text"><p class="eyebrow">Onboarding</p><h3>Welcome &amp; onboarding intro</h3><p class="shot__sub">Set expectations before the first step</p><ul class="ticks"><li>A calm welcome with the Neurolign promise: <b>“Brain Health Is Overall Health”</b>.</li><li>One short paragraph explains what the platform does: assessments, instant results and support for diagnosis and treatment.</li><li>A single <b>Get Started</b> action and a <b>progress bar</b> show how far through setup the user is, so onboarding feels finite.</li></ul></div>
+          </div>
+          <div class="shot reveal">
+            <a class="shot__img" href="../assets/neurolign/ui-account-setup.webp" data-lightbox><img src="../assets/neurolign/ui-account-setup.webp" alt="Neurolign UI: Account setup" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="shot__text"><p class="eyebrow">Onboarding</p><h3>Account setup</h3><p class="shot__sub">One continuous form, not three screens</p><ul class="ticks"><li>Email, first and last name and <b>User Type</b> are collected in a single card.</li><li>The User Type list (Support Staff, Athletic Trainer, Audiologist, Chiropractor, Nurse…) sets the role, so the navigation is <b>role-filtered</b> from the first login.</li><li>A full-width <b>Create Account</b> button keeps one clear next step.</li></ul></div>
+          </div>
+          <div class="shot reveal">
+            <a class="shot__img" href="../assets/neurolign/ui-license-registration.webp" data-lightbox><img src="../assets/neurolign/ui-license-registration.webp" alt="Neurolign UI: License registration" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="shot__text"><p class="eyebrow">Licensing</p><h3>License registration</h3><p class="shot__sub">The licensing black box, opened up</p><ul class="ticks"><li>A clear table of every product: type, <b>activation code</b>, version, expiry and whether it is upgradable.</li><li>An <b>activation-code field with Apply</b> lets clinics add purchases themselves instead of emailing support.</li><li><b>Contact support</b> details and a primary <b>Confirm</b> action sit together at the bottom.</li></ul></div>
+          </div>
+          <div class="shot reveal">
+            <a class="shot__img" href="../assets/neurolign/ui-dashboard.webp" data-lightbox><img src="../assets/neurolign/ui-dashboard.webp" alt="Neurolign UI: Home dashboard" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="shot__text"><p class="eyebrow">Dashboard</p><h3>Home dashboard</h3><p class="shot__sub">The day's work in one view</p><ul class="ticks"><li>Two big <b>Navigate</b> cards: <b>Add New Patient</b> and <b>Patient Records</b>, the most frequent tasks.</li><li><b>Weekly Data</b> widgets: assessments performed, new patients, repeated patients and average time per assessment.</li><li>A <b>date-range switcher</b> moves between weeks; widgets are role-filtered (3–5 of 8 per role).</li></ul></div>
+          </div>
+          <div class="shot reveal">
+            <a class="shot__img" href="../assets/neurolign/ui-patient-profile.webp" data-lightbox><img src="../assets/neurolign/ui-patient-profile.webp" alt="Neurolign UI: Patient profile &amp; assessment record" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="shot__text"><p class="eyebrow">Patients</p><h3>Patient profile &amp; assessment record</h3><p class="shot__sub">The patient profile as the hub</p><ul class="ticks"><li>A summary strip of the assessment (patient, test, date, status) sits above the details.</li><li>Patient, contact and clinical information are grouped into scannable sections, with an <b>edit</b> action per section.</li><li>History, analytics and documents live as <b>tabs on one profile</b>, instead of scattered top-level pages.</li></ul></div>
+          </div>
+          <div class="shot reveal">
+            <a class="shot__img" href="../assets/neurolign/ui-analytics.webp" data-lightbox><img src="../assets/neurolign/ui-analytics.webp" alt="Neurolign UI: Plain-language &amp; clinical analysis view" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="shot__text"><p class="eyebrow">Analytics</p><h3>Plain-language &amp; clinical analysis view</h3><p class="shot__sub">Two-tier depth: simple first, detail one tap away</p><ul class="ticks"><li>A <b>plain-language layer</b> is the default, so patients and caregivers can tell normal variance from a real setback.</li><li><b>Clinical detail</b> (raw scores per section and trend charts) is one explicit tap away for clinicians.</li><li>A <b>normal-range chart</b> frames every dip in context, and results can be exported.</li></ul></div>
+          </div>
+        </section>
+
+        <!-- VALIDATION -->
+        <section class="block" id="validation">
+          <p class="num">09 — Usability findings</p>
+          <h2>Moderated testing with all five roles, before launch</h2>
+          <p class="reveal">Eight participants, 40-minute remote sessions, think-aloud protocol, five tasks each, benchmarked against a SUS baseline on the live production app.</p>
+          <div class="two-col">
+            <div class="panel reveal"><h4>SUS score by role</h4>
+              <div class="bars">
+                <div class="bar"><span class="bar__label">IT / License Mgr</span><span class="bar__track"><span class="bar__fill" style="--w:88%"></span></span><span class="bar__val">88</span></div>
+                <div class="bar"><span class="bar__label">Patient</span><span class="bar__track"><span class="bar__fill" style="--w:84%"></span></span><span class="bar__val">84</span></div>
+                <div class="bar"><span class="bar__label">Clinician</span><span class="bar__track"><span class="bar__fill" style="--w:80%"></span></span><span class="bar__val">80</span></div>
+                <div class="bar"><span class="bar__label">Caregiver</span><span class="bar__track"><span class="bar__fill" style="--w:76%"></span></span><span class="bar__val">76</span></div>
+                <div class="bar"><span class="bar__label">Clinic Admin</span><span class="bar__track"><span class="bar__fill" style="--w:64%"></span></span><span class="bar__val">64</span></div>
+              </div>
+              <p class="small">Average <b>78.4 (Grade B+)</b>, up from a 58.2 baseline. Industry average is 68.</p></div>
+            <div class="panel reveal"><h4>Task success</h4>
+              <div class="table-wrap"><table><thead><tr><th>Task</th><th>Time</th><th>Success</th></tr></thead><tbody>
+                <tr><td>Renew an expiring license</td><td>1m 12s</td><td>100%</td></tr>
+                <tr><td>Find seat usage across sites</td><td>0m 48s</td><td>88%</td></tr>
+                <tr><td>Read this week's progress</td><td>0m 35s</td><td>92%</td></tr>
+                <tr><td>Onboard a new patient end-to-end</td><td>2m 40s</td><td>75%</td></tr>
+                <tr><td>Confirm a caregiver invite status</td><td>1m 55s</td><td>63%</td></tr>
+              </tbody></table></div>
+              <p class="small"><b>87%</b> weighted task success overall, up from a 62% baseline.</p></div>
+          </div>
+          <div class="hmw reveal"><span>Critical finding, fixed before launch</span><p><strong>No confirmation after sending a caregiver invite.</strong> Three of eight participants clicked “Invite Caregiver”, saw the form close with no other feedback, and sent duplicate invites assuming the first had failed. <em>“Did that work? I genuinely can't tell.”</em> (P4, Clinic Admin)<br><br><strong>Fix:</strong> a persistent success banner plus an “Invite sent · pending” status badge on the patient's care team list.</p></div>
+          <h3 class="sub reveal">Recommendations &amp; roadmap</h3>
+          <div class="table-wrap reveal"><table>
+            <thead><tr><th>#</th><th>Recommendation</th><th>Severity</th><th>When</th></tr></thead>
+            <tbody>
+              <tr><td>01</td><td>Persistent confirmation banner + status badge for caregiver invites</td><td>Blocker</td><td>Before launch</td></tr>
+              <tr><td>02</td><td>Restyle “see clinical detail” as a visible button</td><td>High</td><td>Before launch</td></tr>
+              <tr><td>03</td><td>Add “as of [time]” label to live seat counts</td><td>High</td><td>Before launch</td></tr>
+              <tr><td>04</td><td>Persist onboarding wizard step across tab switches</td><td>High</td><td>Sprint 1 post-launch</td></tr>
+              <tr><td>05</td><td>Add loading state to renewal button</td><td>Low</td><td>Sprint 1 post-launch</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+
+        <!-- OUTCOME -->
+        <section class="block" id="outcome">
+          <p class="num">10 — Outcome &amp; reflection</p>
+          <h2>Licensing stopped being an email thread</h2>
+          <p class="reveal">The redesigned license dashboard, plain-language progress layer and revised IA measurably outperformed the production app: <strong>SUS rose from 58.2 to 78.4</strong>, <strong>task success from 62% to 87%</strong>, and every participant who had struggled with analytics comprehension in the February interviews correctly read their own progress in testing.</p>
+          <p class="reveal">Clinic Admin remained the weakest-scoring role, tied directly to the two confirmation-state issues found in testing. Both were scoped as launch blockers, with a four-person follow-up test planned after the fix shipped.</p>
+          <div class="two-col">
+            <div class="panel reveal"><h4>What I'd repeat</h4><p>Bringing real support-ticket counts into ideation grounded prioritisation in evidence, not just opinion.</p></div>
+            <div class="panel reveal"><h4>What's next</h4><p>Fast-follow the unified onboarding wizard, and re-test Clinic Admin flows after the confirmation-banner fix ships.</p></div>
+          </div>
+        </section>
+
+      </article>
+    </div>
+
+    <a href="curebay.html" class="next" style="--c1:#0d9488;--c2:#2dd4bf">
+      <div class="container">
+        <p class="eyebrow">Next case study</p>
+        <h2>CureBay Medicare <i>→</i></h2>
+      </div>
+    </a>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> Prashant Gola. Designed &amp; built with care.</p>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+  <div class="lightbox" hidden><button class="lightbox__close" aria-label="Close">✕</button><img alt="" /></div>
+  <div class="cursor" aria-hidden="true"></div>
+  <script src="../assets/script.js"></script>
+</body>
+</html>
