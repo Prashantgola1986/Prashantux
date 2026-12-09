@@ -431,3 +431,7 @@ td strong { color: var(--text); }
   .pcard__body { padding: 1.4rem; }
   .pcard__grid { grid-template-columns: 1fr; }
 }
+
+/* Photo cover on case-study hero */
+.cs-cover--photo { padding: 0; background: #eef4fb; }
+.cs-cover--photo img { width: 100%; display: block; }
