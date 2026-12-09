@@ -57,6 +57,11 @@ p { color: var(--muted); }
 .stats strong { display: block; font-size: 2.2rem; font-weight: 800; }
 .stats span { color: var(--muted); font-size: .9rem; }
 
+/* Hero: centred */
+.hero__inner { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.hero__title, .hero__sub { margin-left: auto; margin-right: auto; }
+.hero__cta, .stats { justify-content: center; }
+
 /* Sections */
 .section { padding: 110px 0; }
 .section--alt { background: var(--bg-alt); }
