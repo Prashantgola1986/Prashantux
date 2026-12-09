@@ -43,17 +43,53 @@ document.getElementById('year').textContent = new Date().getFullYear();
 /* ===== Hover text animations ===== */
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Custom cursor ring
-const cursor = document.querySelector('.cursor');
-if (cursor && matchMedia('(hover: hover)').matches) {
-  let x = 0, y = 0, cx = 0, cy = 0;
-  addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; cursor.classList.add('on'); });
-  document.addEventListener('mouseleave', () => cursor.classList.remove('on'));
-  (function loop() { cx += (x - cx) * 0.2; cy += (y - cy) * 0.2; cursor.style.transform = `translate(${cx}px, ${cy}px) translate(-50%,-50%)`; requestAnimationFrame(loop); })();
-  document.querySelectorAll('a, button, .card').forEach(el => {
-    el.addEventListener('mouseenter', () => cursor.classList.add('big'));
-    el.addEventListener('mouseleave', () => cursor.classList.remove('big'));
+// Sparkle trail that follows the cursor
+if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion) {
+  const cv = document.createElement('canvas');
+  cv.className = 'sparkle-canvas';
+  cv.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(cv);
+  const ctx = cv.getContext('2d');
+  let w, h, dpr;
+  const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  size(); addEventListener('resize', size);
+  const colors = ['255,255,255', '165,243,252', '196,181,253'];
+  const parts = [];
+  let mx = -100, my = -100, sx = -100, sy = -100, last = 0, running = false;
+  addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    if (sx < 0) { sx = mx; sy = my; }
+    if (!running) { running = true; requestAnimationFrame(tick); }
   });
+  function spawn(x, y) {
+    parts.push({ x: x + (Math.random() - .5) * 10, y: y + (Math.random() - .5) * 10,
+      vx: (Math.random() - .5) * .35, vy: Math.random() * .35 + .05,
+      r: Math.random() * 2.4 + 1.6, life: 1, decay: Math.random() * .012 + .014,
+      rot: Math.random() * Math.PI, c: colors[(Math.random() * colors.length) | 0] });
+  }
+  function star(p) {
+    const a = p.life * .8, r = p.r * (0.6 + p.life * 0.4);
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+    ctx.fillStyle = `rgba(${p.c},${a})`; ctx.shadowColor = `rgba(${p.c},${a})`; ctx.shadowBlur = 6;
+    ctx.beginPath();
+    for (let i = 0; i < 4; i++) { ctx.rotate(Math.PI / 2); ctx.quadraticCurveTo(r * .18, r * .18, 0, r * 2); ctx.quadraticCurveTo(-r * .18, r * .18, 0, 0); }
+    ctx.fill(); ctx.restore();
+  }
+  function tick(t) {
+    // ease the emitter towards the pointer for a smooth trail
+    const px = sx, py = sy;
+    sx += (mx - sx) * .25; sy += (my - sy) * .25;
+    const dist = Math.hypot(sx - px, sy - py);
+    if (dist > .5 && t - last > 28) { spawn(sx, sy); if (dist > 12) spawn((sx + px) / 2, (sy + py) / 2); last = t; }
+    ctx.clearRect(0, 0, w, h);
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i];
+      p.x += p.vx; p.y += p.vy; p.rot += .02; p.life -= p.decay;
+      if (p.life <= 0) { parts.splice(i, 1); continue; }
+      star(p);
+    }
+    if (parts.length || dist > .5) requestAnimationFrame(tick); else running = false;
+  }
 }
 
 // Magnetic buttons

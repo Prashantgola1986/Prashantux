@@ -149,6 +149,8 @@ p { color: var(--muted); }
 .cursor.on { opacity: 1; }
 .cursor.big { width: 70px; height: 70px; background: rgba(34,211,238,.25); border-color: transparent; }
 @media (hover: none) { .cursor { display: none; } }
+.cursor { display: none !important; }
+.sparkle-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 100; }
 
 @media (prefers-reduced-motion: reduce) {
   .gradient { animation: none; }
