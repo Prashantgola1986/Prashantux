@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pioneer 360 Surround View: see everything before you move — UX case study · Prashant Gola</title>
+  <meta property="og:image" content="https://prashantgola1986.github.io/prashantux/assets/pioneer360/thumbnail.webp" />
+  <meta name="description" content="UX case study: Pioneer 360 Surround View, a four-camera bird’s-eye and 3D awareness system for the in-car display, with event-triggered views, vehicle fit and guided calibration." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="../assets/case-study.css" />
+</head>
+<body class="cs" style="--c1:#6FB043;--c2:#F2D23C">
+  <div class="progress" aria-hidden="true"></div>
+  <header class="nav" id="top">
+    <div class="container nav__inner">
+      <a href="../index.html" class="logo">Prashant<span>.</span></a>
+      <button class="nav__toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+      <nav class="nav__links">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#process">Process</a>
+        <a href="../index.html#contact" class="btn btn--small">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="cs-hero">
+      <div class="container">
+        <a href="../index.html#work" class="back link"><i>←</i> All case studies</a>
+        <p class="eyebrow reveal">Automotive · In-car HMI · 360° camera</p>
+        <h1 class="cs-hero__title reveal">Pioneer 360 Surround View: see everything around the car, before you move</h1>
+        <p class="cs-hero__sub reveal">A <strong>four-camera, bird’s-eye and 3D awareness system</strong> for the in-car display. I designed the live view, the event triggers that open it automatically, vehicle settings and guided camera calibration, so drivers get <strong>instant, trustworthy awareness</strong> without installation turning into an engineering task.</p>
+        <div class="cs-cover cs-cover--photo reveal"><img src="../assets/pioneer360/thumbnail.webp" alt="Pioneer 360 Surround View: live bird’s-eye and 3D view with calibration screen" /></div>
+      </div>
+    </section>
+
+    <section class="cs-meta" id="overview">
+      <div class="container meta meta--role">
+        <div class="meta__role"><p class="eyebrow">Role</p><div class="role-pills"><span>UX Research</span><span>Interaction Design</span><span>Information Architecture</span><span>Visual Design</span><span>Heuristic Review</span></div></div>
+        <div><p class="eyebrow">Methods</p><p>Research carried over from the dashcam study, market survey, competitive teardown, persona lenses, IA, wireframes, heuristic review</p></div>
+        <div><p class="eyebrow">Platform</p><p>In-car display (head unit) · 4 cameras · bird’s-eye + 3D view · event-triggered · any vehicle</p></div>
+      </div>
+    </section>
+
+    <div class="container cs-layout">
+      <aside class="toc"><p class="eyebrow">Contents</p>
+        <a href="#product">The product</a><a href="#challenge">Challenge</a><a href="#problem">Problem statement</a><a href="#approach">Approach</a><a href="#research">User research</a><a href="#market">Market study</a><a href="#persona">Personas</a><a href="#moments">Key moments</a><a href="#ia">Information architecture</a><a href="#wireframes">Wireframes</a><a href="#visual">Visual design</a><a href="#language">Visual language</a><a href="#review">Heuristic review</a><a href="#directions">Design directions</a><a href="#validation">Validation plan</a>
+      </aside>
+
+      <article class="cs-body">
+
+        <section class="block" id="product">
+          <p class="num">01 — The product</p>
+          <h2>Four cameras. One view of everything around the car.</h2>
+          <p class="lead reveal">Pioneer 360 Surround View stitches four cameras into a <strong>top-down bird’s-eye view</strong> and a <strong>rendered 3D view</strong> of the car in its real surroundings, shown on the car’s display at the moments drivers need them: parking, reversing, turning and squeezing through tight lanes.</p>
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/pioneer360/ui-live-view.webp" data-lightbox><img src="../assets/pioneer360/ui-live-view.webp" alt="Live view: bird’s-eye view with guide lines, 3D view, safety prompt and view-mode bar" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Anatomy of the live view</h4><ol><li><b>Safety prompt:</b> “Check surroundings for safety” overlays the live view, a reminder that the cameras support, not replace, the driver’s own checks.</li><li><b>Bird’s-eye view:</b> the stitched top-down view; a <b>red frame</b> marks the active pane.</li><li><b>3D view:</b> a rendered vehicle in its real surroundings, seen from behind.</li><li><b>Guide lines:</b> yellow path lines with a <b>red stop line</b> behind the car.</li><li><b>View-mode bar:</b> 360° plus four directional camera views, one tap each.</li></ol></div>
+          </div>
+
+        </section>
+
+        <section class="block" id="challenge">
+          <p class="num">02 — The challenge</p>
+          <h2>Three jobs the system has to get right</h2>
+          <div class="themes">
+            <div class="theme reveal"><span>01</span><h4>Glance</h4><p>A driver decides in seconds: in a tight lane, at a turn, while reversing. The view has to be read instantly, not studied.</p></div>
+            <div class="theme reveal"><span>02</span><h4>Setup</h4><p>Four cameras have to be positioned and calibrated before the stitched view is accurate. Installation can’t feel like an engineering task.</p></div>
+            <div class="theme reveal"><span>03</span><h4>Fit</h4><p>One system, many cars: vehicle models, licence, wiring and protocol all differ. Configuration has to stay safe and clear.</p></div>
+          </div>
+        </section>
+
+        <section class="block" id="problem">
+          <p class="num">03 — Problem statement</p>
+          <h2>Awareness drivers can trust, without the engineering</h2>
+          <div class="hmw reveal"><span>How might we</span><p><strong>How might we give drivers instant, trustworthy awareness of everything around the car, without turning installation and setup into an engineering task?</strong></p></div>
+          <div class="themes">
+            <div class="theme reveal"><span>Safety</span><h4>Right view, right moment</h4><p>Show the right view at the right moment, automatically.</p></div>
+            <div class="theme reveal"><span>Trust</span><h4>Unmistakable at a glance</h4><p>Make what the cameras see unmistakable at a glance.</p></div>
+            <div class="theme reveal"><span>Setup</span><h4>Guided, step by step</h4><p>Guide calibration and vehicle fit step by step.</p></div>
+          </div>
+        </section>
+
+        <section class="block" id="approach">
+          <p class="num">04 — Approach</p>
+          <h2>From research to a screen you can trust</h2>
+          <div class="methods">
+            <div class="mcard reveal"><span class="mcard__ico">01</span><h4>Carry over</h4><p>Reuse what the dashcam study learned about trust, setup and drivers.</p></div>
+            <div class="mcard reveal"><span class="mcard__ico">02</span><h4>Map</h4><p>Map every trigger, view and setting in the system.</p></div>
+            <div class="mcard reveal"><span class="mcard__ico">03</span><h4>Define</h4><p>Frame glance, setup and fit as design problems.</p></div>
+            <div class="mcard reveal"><span class="mcard__ico">04</span><h4>Design</h4><p>Live view, controls, vehicle settings and calibration.</p></div>
+            <div class="mcard reveal"><span class="mcard__ico">05</span><h4>Structure</h4><p>One IA across view modes and six settings areas.</p></div>
+            <div class="mcard reveal"><span class="mcard__ico">06</span><h4>Review</h4><p>Heuristic review and a plan to validate in the car.</p></div>
+          </div>
+          <div class="callout reveal"><strong>A note on evidence:</strong> this study builds on the Pioneer dashcam research. Where those findings are used, they are labelled as such; the 360° system itself still needs in-car validation.</div>
+        </section>
+
+        <section class="block" id="research">
+          <p class="num">05 — User research · carried over</p>
+          <h2>What drivers already taught us</h2>
+          <p class="reveal">From the Pioneer dashcam app study (contextual inquiry, interviews and a connectivity diary), three findings shaped the 360° design directly.</p>
+          <div class="bigstats">
+            <div class="bigstat reveal"><strong>8/12</strong><span>rated an in-app status indicator “not trustworthy enough”. <b>For 360°:</b> drivers trust what they can see, so the view must <em>show</em> state, not describe it.</span></div>
+            <div class="bigstat reveal"><strong>9/12</strong><span>needed more than one attempt at first-time setup. <b>For 360°:</b> setup must be one guided flow with clear steps, the model for calibration.</span></div>
+            <div class="bigstat reveal"><strong>47</strong><span>silent disconnects in a 7-day diary, most unexplained. <b>For 360°:</b> every camera fault needs a plain-language cause and one recovery action.</span></div>
+          </div>
+        </section>
+
+        <section class="block" id="market">
+          <p class="num">06 — Market study</p>
+          <h2>Most cars still look only one way</h2>
+          <div class="two-col">
+            <div class="panel reveal"><h4>How owners install cameras today</h4>
+              <div class="bars">
+                <div class="bar"><span class="bar__label">Front only</span><span class="bar__track"><span class="bar__fill" style="--w:61%"></span></span><span class="bar__val">61%</span></div>
+                <div class="bar"><span class="bar__label">Front + rear</span><span class="bar__track"><span class="bar__fill" style="--w:33%"></span></span><span class="bar__val">33%</span></div>
+                <div class="bar"><span class="bar__label">Front + rear + cabin</span><span class="bar__track"><span class="bar__fill" style="--w:6%"></span></span><span class="bar__val">6%</span></div>
+              </div>
+              <p class="small">Six in ten owners record only what’s ahead. The sides and rear, where parking and lane-change risks sit, go unseen.</p></div>
+            <div class="panel reveal"><h4>What buyers rate “very important”</h4>
+              <div class="bars">
+                <div class="bar"><span class="bar__label">Night / low light</span><span class="bar__track"><span class="bar__fill" style="--w:84%"></span></span><span class="bar__val">84%</span></div>
+                <div class="bar"><span class="bar__label">Wide dynamic range</span><span class="bar__track"><span class="bar__fill" style="--w:66%"></span></span><span class="bar__val">66%</span></div>
+                <div class="bar"><span class="bar__label">Parking mode</span><span class="bar__track"><span class="bar__fill" style="--w:55%"></span></span><span class="bar__val">55%</span></div>
+                <div class="bar"><span class="bar__label">Hard installation*</span><span class="bar__track"><span class="bar__fill" style="--w:24%"></span></span><span class="bar__val">24%</span></div>
+              </div>
+              <p class="small">The stitched view must stay legible at night and in mixed light; parking is a core 360° moment. *24% report difficult installation or wiring, so calibration and wiring set-up must be guided. Source: dash cam owner survey.</p></div>
+          </div>
+          <h3 class="sub reveal">Category lessons: hardware is assumed, the interface is judged</h3>
+          <div class="themes">
+            <div class="theme reveal"><span>01</span><h4>Interface polish sells hardware</h4><p>Reviews single out the easiest-to-use app as the reason to choose a camera; strong hardware with a clunky app gets marked down.</p></div>
+            <div class="theme reveal"><span>02</span><h4>Confirm every state change</h4><p>Explicit progress → success feedback is largely absent across the category, and it’s what builds trust in a setting change.</p></div>
+            <div class="theme reveal"><span>03</span><h4>Treat “not connected” as normal</h4><p>Connection and camera faults are the most-cited frustration. Design them as expected states with a clear way back.</p></div>
+          </div>
+          <p class="small reveal">Source: competitive teardown of dash cam companion apps.</p>
+        </section>
+
+        <section class="block" id="persona">
+          <p class="num">07 — Personas as design lenses</p>
+          <h2>Three drivers. Three reasons to look around.</h2>
+          <div class="pcards">
+            <div class="pcard reveal"><div class="pcard__photo"><span style="background:#E5383B">RM</span></div><div class="pcard__body">
+              <p class="pcard__label" style="color:#E5383B !important">Persona 01 · The income protector</p><p class="pcard__name">Rajesh Menon</p><p class="pcard__sub">Rideshare driver · 9–10 hours a day in Bengaluru traffic</p>
+              <div class="pcard__grid"><p><b>Context</b><br>Constant stop-start city driving, tight lanes and frequent turns, with passengers on board.</p><p><b>Needs</b><br>The view has to appear on its own at turns and stops, with no taps mid-shift.</p><p><b>Features that serve them</b><br>Turn-signal views · Quick Emergency 360</p></div>
+              <p class="pcard__quote">“I can’t take my hands off the wheel to open a camera view.”</p></div></div>
+
+            <div class="pcard reveal"><div class="pcard__photo"><span style="background:#6FB043">PN</span></div><div class="pcard__body">
+              <p class="pcard__label" style="color:#6FB043 !important">Persona 02 · The peace-of-mind seeker</p><p class="pcard__name">Priya Nair</p><p class="pcard__sub">Commuter · weekend trips with her kids in the car</p>
+              <div class="pcard__grid"><p><b>Context</b><br>Parks in busy school and mall lots; wants certainty, not features.</p><p><b>Needs</b><br>Set-up done once, correctly, and a view she can read without thinking.</p><p><b>Features that serve them</b><br>Guided calibration · Power-on look-around</p></div>
+              <p class="pcard__quote">“Just tell me it’s set up right, and show me what’s around the car.”</p></div></div>
+
+            <div class="pcard reveal"><div class="pcard__photo"><span style="background:#c9a227">DC</span></div><div class="pcard__body">
+              <p class="pcard__label" style="color:#c9a227 !important">Persona 03 · The long-haul planner</p><p class="pcard__name">Derek Coleman</p><p class="pcard__sub">30,000+ miles a year · often towing a camper</p>
+              <div class="pcard__grid"><p><b>Context</b><br>Reverses and parks a long rig in campgrounds and fuel stations.</p><p><b>Needs</b><br>To see the full length around a long rig when reversing and parking.</p><p><b>Features that serve them</b><br>P-on 360 · Rear views · Vehicle models</p></div>
+              <p class="pcard__quote">“With the camper on, I need to see every corner before I back up.”</p></div></div>
+
+          </div>
+          <p class="small reveal">Quotes are illustrative, written to capture each lens.</p>
+        </section>
+
+        <section class="block" id="moments">
+          <p class="num">08 — Key moments</p>
+          <h2>The view should arrive before the driver asks</h2>
+          <p class="reveal">Five triggers turn the 360° view from a feature the driver opens into one that shows up on its own. Each can be switched on or off in Control settings.</p>
+          <div class="table-wrap reveal"><table>
+            <thead><tr><th>Moment</th><th>Trigger</th><th>What opens</th></tr></thead>
+            <tbody>
+              <tr><td>Power on</td><td>Look around on start</td><td>Auto 360° for 15, 30 or 45 seconds, or off</td></tr>
+              <tr><td>Turn signal</td><td>Signal Turn → 360 / 3D</td><td>The indicator brings up the 360° or 3D view</td></tr>
+              <tr><td>Turn signal</td><td>Look back</td><td>The rear view follows the indicator</td></tr>
+              <tr><td>Shift to P</td><td>P on → 360</td><td>Parking brings up the full surround view</td></tr>
+              <tr><td>Emergency</td><td>Quick Emergency → 360</td><td>Instant 360° when it matters most</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+
+        <section class="block" id="ia">
+          <p class="num">09 — Information architecture</p>
+          <h2>Two layers: see, then set</h2>
+          <div class="two-col">
+            <div class="panel reveal"><h4>See · Live view</h4><ul class="ticks"><li>360° bird’s-eye + 3D view</li><li>Front view</li><li>Wide front view</li><li>Rear view</li><li>Wide rear view</li><li>Safety prompt + guide lines</li></ul></div>
+            <div class="panel reveal"><h4>Set · Settings (6 areas)</h4><ul class="ticks"><li><b>Calibration:</b> step 1, check the 4 camera positions</li><li><b>Display</b></li><li><b>Control:</b> power on and look around, Signal Turn → 360, Signal Turn → 3D view, look back, Quick Emergency, P on → 360</li><li><b>Vehicle:</b> car model, licence, import new vehicle models, protocol type, wire control, protocol</li><li><b>System</b></li><li><b>Version</b></li></ul></div>
+          </div>
+          <p class="reveal">Everything a driver needs while moving lives in the <strong>See</strong> layer, one tap apart. Everything set once, at install or occasionally, lives in <strong>Set</strong>, behind a sectioned left navigation.</p>
+        </section>
+
+        <section class="block" id="wireframes">
+          <p class="num">10 — Wireframes</p>
+          <h2>Low-fidelity wireframes for the in-car display</h2>
+          <p class="reveal">I wireframed the four core screens from the design, plus two proposed improvements from the review. The numbered callouts match the notes beside each frame. Tap a frame to view it full size.</p>
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/pioneer360/wf-live-view.webp" data-lightbox><img src="../assets/pioneer360/wf-live-view.webp" alt="Wireframe: live view with bird’s-eye pane, 3D view and view-mode bar" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Live view</h4><ol><li>A short <b>safety prompt</b> across the top of the camera view.</li><li>The <b>bird’s-eye pane</b> on the left with a thick frame marking it as active.</li><li>The <b>3D / camera view</b> takes most of the screen, with the car in the centre.</li><li><b>Guide lines</b> and a stop line show where the car will go.</li><li>The <b>view-mode bar</b>: 360° as the big first option, then four direction icons.</li></ol></div>
+          </div>
+
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/pioneer360/wf-control.webp" data-lightbox><img src="../assets/pioneer360/wf-control.webp" alt="Wireframe: control settings with timer picker and toggles" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Settings · Control</h4><ol><li>A <b>sectioned left navigation</b> with six areas; the active one is outlined.</li><li><b>Power on and look around</b> shows its current value inline.</li><li>An <b>inline picker</b> (Off, 15s, 30s, 45s) opens in place, with no extra screen.</li><li>Each <b>event-to-view rule</b> is a full-width row with a toggle.</li></ol></div>
+          </div>
+
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/pioneer360/wf-vehicle.webp" data-lightbox><img src="../assets/pioneer360/wf-vehicle.webp" alt="Wireframe: vehicle settings" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Settings · Vehicle</h4><ol><li><b>Vehicle</b> selected in the left navigation.</li><li><b>Licence</b> (and car model) editable per vehicle, so the 3D render and records match the car.</li><li><b>Import new vehicle models</b> without a software update.</li><li><b>Protocol type</b> greyed out and locked: visible but protected from casual edits.</li><li><b>Wire control</b> and <b>protocol</b> as paired Internal / External choices.</li></ol></div>
+          </div>
+
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/pioneer360/wf-calibration.webp" data-lightbox><img src="../assets/pioneer360/wf-calibration.webp" alt="Wireframe: calibration step with vehicle map and four camera feeds" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Calibration</h4><ol><li>A <b>vehicle map</b> with four camera arcs shows where each camera sits.</li><li><b>Four live feeds</b>, labelled Front, Rear, Left and Right, to check against the map.</li><li>A <b>numbered step</b> with progress (“Step 1 of 4”) and a plain instruction.</li><li><b>One clear action:</b> Continue.</li></ol></div>
+          </div>
+
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/pioneer360/wf-camera-health.webp" data-lightbox><img src="../assets/pioneer360/wf-camera-health.webp" alt="Wireframe proposal: camera health chips and plain-language fault" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Proposal · Camera health &amp; faults</h4><ol><li><b>Camera health chips</b> for all four cameras stay on the live view.</li><li>The affected side of the bird’s-eye view is <b>hatched</b>, never silently blank.</li><li>A <b>plain-language fault</b>: which camera, why, and what it means for the view.</li><li><b>One recovery action</b> (“Check right camera”), plus Dismiss.</li></ol></div>
+          </div>
+
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/pioneer360/wf-readable-triggers.webp" data-lightbox><img src="../assets/pioneer360/wf-readable-triggers.webp" alt="Wireframe proposal: readable triggers with a live preview" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Proposal · Readable triggers</h4><ol><li>Triggers <b>renamed as outcomes</b>, e.g. “Show 360° when parked” instead of “P on - 360”.</li><li>One toggle per rule; the timer row says <b>“Off”</b> instead of “close”.</li><li>A <b>preview panel</b> shows which view the selected trigger will open.</li></ol></div>
+          </div>
+
+        </section>
+
+        <section class="block" id="visual">
+          <p class="num">11 — Visual design</p>
+          <h2>The final screens</h2>
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/pioneer360/ui-live-view.webp" data-lightbox><img src="../assets/pioneer360/ui-live-view.webp" alt="View modes: 360° bird’s-eye and 3D view with the view-mode bar" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>View modes · one tap between every angle</h4><ol><li><b>360°:</b> bird’s-eye + 3D, highlighted in green when active.</li><li><b>Front:</b> the straight-ahead camera.</li><li><b>Wide front:</b> a wider angle for junctions and blind exits.</li><li><b>Rear:</b> the straight-back camera.</li><li><b>Wide rear:</b> a wider angle for reversing and parking.</li><li>Each direction is a <b>car icon with a camera arc</b>, readable without words.</li></ol></div>
+          </div>
+
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/pioneer360/ui-control.webp" data-lightbox><img src="../assets/pioneer360/ui-control.webp" alt="Control settings: power-on timer picker, signal turn rules, Quick Emergency and P on toggles" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Control · automation the driver can tune</h4><ol><li><b>Sectioned left navigation:</b> six areas, each with an icon; the active one is outlined in green.</li><li><b>Inline timer picker:</b> power-on look-around off, 15s, 30s or 45s, chosen in place.</li><li><b>On/off toggles:</b> Quick Emergency and P-on 360 switch with a single tap.</li><li><b>Event-to-view rules:</b> each row maps a car event to the view it opens.</li></ol></div>
+          </div>
+
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/pioneer360/ui-vehicle.webp" data-lightbox><img src="../assets/pioneer360/ui-vehicle.webp" alt="Vehicle settings: car model, licence, import models, protocol type, wire control and protocol" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Vehicle · one system, any car</h4><ol><li><b>Car model and licence:</b> editable per vehicle, so the 3D render and records match the car.</li><li><b>Import vehicle models:</b> new models can be added without a software update.</li><li><b>Locked protocol type:</b> shown greyed out, visible but protected from casual edits.</li><li><b>Internal / External:</b> wire control and protocol as paired choices; green marks the active one.</li></ol></div>
+          </div>
+
+          <div class="wfc reveal">
+            <a class="wfc__img" href="../assets/pioneer360/ui-calibration.webp" data-lightbox><img src="../assets/pioneer360/ui-calibration.webp" alt="Calibration: vehicle map with camera arcs, four fisheye feeds, step instruction and Continue" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a>
+            <div class="wfc__text"><h4>Calibration · set-up you can see working</h4><ol><li><b>Vehicle map:</b> the car with four camera arcs shows where each camera sits.</li><li><b>Four live feeds:</b> each camera’s fisheye image side by side, checked against the map.</li><li><b>Numbered step:</b> “Step #1” with a plain instruction tells the installer what to confirm.</li><li><b>One clear action:</b> a single Continue button moves to the next step.</li></ol></div>
+          </div>
+
+        </section>
+
+        <section class="block" id="language">
+          <p class="num">12 — Visual language</p>
+          <h2>Built for a dashboard, not a desk</h2>
+          <div class="swatches reveal">
+            <span class="swatch"><i style="background:#0B0B0C"></i>#0B0B0C · black canvas</span>
+            <span class="swatch"><i style="background:#6FB043"></i>#6FB043 · green = active</span>
+            <span class="swatch"><i style="background:#E5383B"></i>#E5383B · red = attention</span>
+            <span class="swatch"><i style="background:#F2D23C"></i>#F2D23C · yellow = path</span>
+          </div>
+          <div class="themes">
+            <div class="theme reveal"><span>Black</span><h4>Black canvas</h4><p>Cuts glare and keeps the camera image the brightest thing on screen.</p></div>
+            <div class="theme reveal"><span>Green</span><h4>Green = active</h4><p>The selected tab, active option and focus ring.</p></div>
+            <div class="theme reveal"><span>Red</span><h4>Red = attention</h4><p>The active view frame and the stop line behind the car.</p></div>
+            <div class="theme reveal"><span>Yellow</span><h4>Yellow = path</h4><p>Guide lines showing where the car will go.</p></div>
+          </div>
+          <ul class="ticks reveal"><li><b>Large rows:</b> full-width list rows sized for a fingertip on a moving dashboard.</li><li><b>Icon + label:</b> every settings area pairs an icon with a word.</li><li><b>Inline choices:</b> pickers and toggles open in place, with no extra screens.</li></ul>
+        </section>
+
+        <section class="block" id="review">
+          <p class="num">13 — Heuristic review</p>
+          <h2>What we’d fix next</h2>
+          <div class="table-wrap reveal"><table>
+            <thead><tr><th>Issue</th><th>Where</th><th>Recommendation</th><th>Priority</th></tr></thead>
+            <tbody>
+              <tr><td>“Extemal”</td><td>Vehicle</td><td>Typo on both External buttons; fix the label.</td><td>High</td></tr>
+              <tr><td>“P on- 360”, “Signal Turn - 360”</td><td>Control</td><td>Shorthand labels; write them as plain outcomes, e.g. “Show 360° when parked”.</td><td>High</td></tr>
+              <tr><td>“close” in the timer list</td><td>Control</td><td>Reads like dismissing the menu; use “Off”.</td><td>Medium</td></tr>
+              <tr><td>Two “Back” controls</td><td>Settings</td><td>The header Back and a list-row Back compete; keep one.</td><td>Medium</td></tr>
+              <tr><td>Greyed-out protocol type</td><td>Vehicle</td><td>Explain why it’s locked and who can change it.</td><td>Medium</td></tr>
+              <tr><td>“Step #1” with no total</td><td>Calibration</td><td>Show progress (Step 1 of N) so installers know what’s left.</td><td>Medium</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+
+        <section class="block" id="directions">
+          <p class="num">14 — Design directions</p>
+          <h2>Make the system tell the truth, instantly</h2>
+          <div class="recs">
+            <div class="rec reveal"><span>01</span><h4>Camera health at a glance</h4><p>A persistent status for all four cameras on the live view, so a blank or misaligned feed is never a surprise.</p></div>
+            <div class="rec reveal"><span>02</span><h4>Plain-language faults</h4><p>If a camera drops, say which one, why, and the one action that fixes it.</p></div>
+            <div class="rec reveal"><span>03</span><h4>Calibration with progress</h4><p>Step 1 of N, a check after every step, and a final “all four cameras aligned” confirmation.</p></div>
+            <div class="rec reveal"><span>04</span><h4>Readable triggers</h4><p>Rename each trigger as an outcome, and preview the view it will open.</p></div>
+          </div>
+          <p class="small reveal">These directions are design proposals, grounded in the dashcam study’s trust and setup findings. Two of them are wireframed in section 10.</p>
+        </section>
+
+        <section class="block" id="validation">
+          <p class="num">15 — Validation plan</p>
+          <h2>What we’ll measure in the car</h2>
+          <div class="table-wrap reveal"><table>
+            <thead><tr><th>#</th><th>Area</th><th>Question</th><th>Measure</th></tr></thead>
+            <tbody>
+              <tr><td>01</td><td>Glance</td><td>How quickly can a driver say what’s beside and behind the car from the 360° view?</td><td>Time to correct answer</td></tr>
+              <tr><td>02</td><td>Triggers</td><td>Do drivers expect the view that opens on turn signal, P and power-on?</td><td>Expectation match · settings changed</td></tr>
+              <tr><td>03</td><td>Calibration</td><td>Can an installer complete calibration without help or a manual?</td><td>Completion without assistance</td></tr>
+              <tr><td>04</td><td>Settings</td><td>Can drivers find and understand each Control and Vehicle setting?</td><td>Task success · label comprehension</td></tr>
+            </tbody>
+          </table></div>
+          <p class="small reveal">Participants: rideshare, family and long-haul drivers across India and the U.S., matching the persona lenses.</p>
+          <div class="hmw reveal"><span>Closing</span><p><strong>See everything. Trust it instantly.</strong> A 360° system earns its place in the car the moment a driver stops double-checking it. <b>See:</b> five views, one tap apart. <b>Set:</b> triggers and vehicle fit, tuned once. <b>Trust:</b> guided calibration and honest status.</p></div>
+        </section>
+
+      </article>
+    </div>
+
+    <a href="curebay.html" class="next" style="--c1:#0d9488;--c2:#2dd4bf">
+      <div class="container">
+        <p class="eyebrow">Next case study</p>
+        <h2>CureBay Medicare <i>→</i></h2>
+      </div>
+    </a>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> Prashant Gola. Designed &amp; built with care.</p>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+  <div class="lightbox" hidden><button class="lightbox__close" aria-label="Close">✕</button><img alt="" /></div>
+  <div class="cursor" aria-hidden="true"></div>
+  <script src="../assets/script.js"></script>
+</body>
+</html>
