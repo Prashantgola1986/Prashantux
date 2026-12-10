@@ -220,3 +220,35 @@ p { color: var(--muted); }
 /* Hero: slow flight through space */
 .hero__space { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 .hero__inner { position: relative; z-index: 1; }
+
+/* Walking caricature in the contact section */
+.walker-stage { position: relative; z-index: 1; height: 330px; margin-top: 3rem; }
+.walker-stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: 14px; border-bottom: 1px dashed rgba(255,255,255,.12); }
+.walker { position: absolute; left: 0; bottom: 14px; width: 180px; height: 310px; will-change: transform; }
+.walker__fig { position: absolute; inset: 0; transform-origin: 50% 100%; }
+.walker__head { position: absolute; left: 50%; top: 0; width: 112px; height: auto; transform: translateX(-50%); z-index: 2; filter: drop-shadow(0 6px 10px rgba(0,0,0,.45)); }
+.walker__body { position: absolute; left: 50%; bottom: 0; width: 140px; height: 170px; transform: translateX(-50%); z-index: 1; overflow: visible; }
+.walker__leg { transform-box: fill-box; transform-origin: 50% 0; }
+.walker__sign { position: absolute; left: 50%; bottom: 74px; transform: translateX(-50%) rotate(-3deg); z-index: 3; display: block; white-space: nowrap;
+  padding: .45rem .8rem .5rem; border-radius: 10px; background: #fff; color: #111; font-weight: 700; font-size: .95rem; text-align: center; line-height: 1.15;
+  box-shadow: 0 8px 22px rgba(0,0,0,.45), inset 0 0 0 2px #7c5cff; text-decoration: none; }
+.walker__sign small { display: block; font-size: .62rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #7c5cff; }
+.walker__sign:hover { background: #f1edff; }
+.walker__bubble { position: absolute; left: 132px; top: 22px; z-index: 4; padding: .55rem .95rem; border-radius: 16px; background: linear-gradient(135deg, #7c5cff, #22d3ee);
+  color: #fff; font-weight: 700; font-size: 1rem; white-space: nowrap; box-shadow: 0 8px 20px rgba(124,92,255,.35); transform-origin: 0 100%;
+  animation: bubble-bob 2.4s ease-in-out infinite; }
+.walker__bubble::before { content: ""; position: absolute; left: -10px; bottom: 6px; border: 8px solid transparent; border-right: 14px solid #8a6cfb; border-left: 0; transform: rotate(18deg); }
+.walker__shadow { position: absolute; left: 50%; bottom: -6px; width: 110px; height: 12px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(rgba(0,0,0,.6), transparent 70%); }
+.walker.is-walking .walker__fig { animation: walk-sway .9s ease-in-out infinite; }
+.walker.is-walking .walker__leg--l { animation: step .9s ease-in-out infinite; }
+.walker.is-walking .walker__leg--r { animation: step .9s ease-in-out infinite -.45s; }
+.walker.is-talking .walker__bubble { animation: bubble-pop .5s cubic-bezier(.3,1.6,.5,1) both, bubble-bob 2.4s ease-in-out .5s infinite; }
+@keyframes walk-sway { 0%,100% { transform: rotate(-2.5deg) translateY(0); } 25%,75% { transform: rotate(0) translateY(-5px); } 50% { transform: rotate(2.5deg) translateY(0); } }
+@keyframes step { 0%,50%,100% { transform: translateY(0) scaleY(1); } 25% { transform: translateY(-9px) scaleY(.86); } }
+@keyframes bubble-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes bubble-pop { 0% { transform: scale(.3); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+@media (max-width: 600px) {
+  .walker-stage { height: 280px; margin-top: 2rem; }
+  .walker { transform-origin: 0 100%; }
+  .walker-stage .walker { scale: .82; }
+}
