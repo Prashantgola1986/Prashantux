@@ -210,32 +210,3 @@ document.querySelectorAll('.count').forEach(el => {
   new IntersectionObserver(([e]) => { const was = visible; visible = e.isIntersecting; if (visible && !was) { last = 0; requestAnimationFrame(frame); } }).observe(hero);
   requestAnimationFrame(frame);
 })();
-
-/* Walking caricature: strolls across, stops in the middle to say "Contact me!", turns at the edges */
-(() => {
-  const stage = document.querySelector('.walker-stage');
-  if (!stage) return;
-  const el = stage.querySelector('.walker');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const bubbleW = () => el.querySelector('.walker__bubble').offsetWidth;
-  const range = () => Math.max(0, stage.clientWidth - el.offsetWidth * (innerWidth <= 600 ? .82 : 1) - bubbleW() * (innerWidth <= 600 ? .5 : .75));
-  let x = 0, dir = 1, pause = 0, last = 0, visible = false, paused = false;
-  const place = () => { el.style.transform = `translateX(${x}px)`; };
-  if (reduce) { x = range() / 2; place(); el.classList.add('is-talking'); return; }
-  function talk() { el.classList.remove('is-walking'); el.classList.remove('is-talking'); void el.offsetWidth; el.classList.add('is-talking'); pause = 3600; }
-  function tick(t) {
-    const dt = Math.min(50, t - (last || t)); last = t;
-    const R = range(), mid = R / 2;
-    if (pause > 0) { pause -= dt; if (pause <= 0) el.classList.add('is-walking'); }
-    else {
-      const prev = x; x += dir * 0.055 * dt;
-      if ((prev - mid) * (x - mid) <= 0 && prev !== mid) { x = mid; talk(); }
-      if (x >= R) { x = R; dir = -1; pause = 900; el.classList.remove('is-walking'); }
-      if (x <= 0) { x = 0; dir = 1; pause = 900; el.classList.remove('is-walking'); }
-    }
-    place();
-    if (visible) requestAnimationFrame(tick); else paused = true;
-  }
-  el.classList.add('is-walking');
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && (paused || !last)) { paused = false; last = 0; requestAnimationFrame(tick); } }).observe(stage);
-})();
