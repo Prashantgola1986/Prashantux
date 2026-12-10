@@ -147,9 +147,7 @@ document.querySelectorAll('.count').forEach(el => {
 });
 
 /* ===== Hero: slow flight through space with shooting stars ===== */
-(() => {
-  const cv = document.querySelector('.hero__space');
-  if (!cv) return;
+document.querySelectorAll('.hero__space').forEach(cv => {
   const hero = cv.parentElement, ctx = cv.getContext('2d');
   let w, h, dpr, stars = [], shooters = [], nextShot = 0, visible = true, last = 0, sky;
   const N = () => Math.round(Math.min(160, (w * h) / 8400));
@@ -209,7 +207,7 @@ document.querySelectorAll('.count').forEach(el => {
   if (reduceMotion) { last = 0; frame(0); visible = false; return; }   // one still frame of stars
   new IntersectionObserver(([e]) => { const was = visible; visible = e.isIntersecting; if (visible && !was) { last = 0; requestAnimationFrame(frame); } }).observe(hero);
   requestAnimationFrame(frame);
-})();
+});
 
 /* Flying superhero: crosses the contact section at random heights, left-to-right or right-to-left,
    passing behind the heading and the contact cards */
