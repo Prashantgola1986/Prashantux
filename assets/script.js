@@ -210,3 +210,35 @@ document.querySelectorAll('.count').forEach(el => {
   new IntersectionObserver(([e]) => { const was = visible; visible = e.isIntersecting; if (visible && !was) { last = 0; requestAnimationFrame(frame); } }).observe(hero);
   requestAnimationFrame(frame);
 })();
+
+/* Flying superhero: crosses the contact section at random heights, left-to-right or right-to-left,
+   passing behind the heading and the contact cards */
+(() => {
+  const fly = document.querySelector('.flyer');
+  if (!fly || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const sec = fly.parentElement, bub = sec.querySelector('.flyer__bubble');
+  let pass = null, visible = false, raf = 0, wait = 0;
+  function start(t) {
+    const W = sec.clientWidth, H = sec.clientHeight, fw = fly.offsetWidth, fh = fly.offsetHeight || fw * .64;
+    const ltr = Math.random() < .5, y0 = 40 + Math.random() * (H - fh - 80), drift = (Math.random() - .5) * H * .25;
+    pass = { t0: t, dur: 9000 + Math.random() * 4000, ltr, x0: ltr ? -fw - 60 : W + 60, x1: ltr ? W + 60 : -fw - 60,
+      y0, y1: Math.max(20, Math.min(H - fh - 20, y0 + drift)) };
+    fly.classList.toggle('is-left', !ltr); fly.classList.add('is-on'); bub.classList.toggle('is-left', !ltr); bub.classList.add('is-on');
+  }
+  function tick(t) {
+    if (!pass) { if (!wait) wait = t + 1200 + Math.random() * 2500; if (t >= wait) { wait = 0; start(t); } }
+    if (pass) {
+      const k = Math.min(1, (t - pass.t0) / pass.dur), e = k;   // steady glide
+      const x = pass.x0 + (pass.x1 - pass.x0) * e;
+      const y = pass.y0 + (pass.y1 - pass.y0) * e + Math.sin(k * Math.PI * 3) * 10;
+      const tilt = (pass.ltr ? 1 : -1) * Math.sin(k * Math.PI * 3) * 2;
+      fly.style.transform = `translate(${x}px, ${y}px) rotate(${tilt}deg)`;
+      const fw = fly.offsetWidth;   // bubble sits just above the head, on top of everything so it stays readable
+      const bx = pass.ltr ? x + fw * .72 : x + fw * .28 - bub.offsetWidth;
+      bub.style.transform = `translate(${bx}px, ${y - 34}px)`;
+      if (k >= 1) { pass = null; fly.classList.remove('is-on'); bub.classList.remove('is-on'); }
+    }
+    raf = visible ? requestAnimationFrame(tick) : 0;
+  }
+  new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(tick); }).observe(sec);
+})();
