@@ -49,7 +49,7 @@
 
     <div class="container cs-layout">
       <aside class="toc"><p class="eyebrow">Contents</p>
-        <a href="#context">Context</a><a href="#problem">Problem</a><a href="#goals">Goals &amp; questions</a><a href="#participants">Participants</a><a href="#findings">Findings</a><a href="#persona">Personas</a><a href="#empathy">Empathy maps</a><a href="#journey">Journey map</a><a href="#hmw">How might we</a><a href="#brainstorm">Brainstorm</a><a href="#ia">Information architecture</a><a href="#flow">User flow</a><a href="#wireframes">Wireframes</a><a href="#visual">Visual design</a>
+        <a href="#context">Context</a><a href="#problem">Problem</a><a href="#goals">Goals &amp; questions</a><a href="#participants">Participants</a><a href="#findings">Findings</a><a href="#persona">Personas</a><a href="#empathy">Empathy maps</a><a href="#journey">Journey map</a><a href="#hmw">How might we</a><a href="#brainstorm">Brainstorm</a><a href="#ia">Information architecture</a><a href="#flow">User flow</a><a href="#wireframes">Wireframes</a><a href="#visual">Visual design</a><a href="#design-system">Design system</a>
       </aside>
 
       <article class="cs-body">
@@ -264,19 +264,7 @@
           <p class="num">14 — Visual design</p>
           <h2>High-fidelity UI</h2>
           <p class="reveal">The visual language follows the Pioneer brand: a deep <strong>Pioneer crimson</strong> for the brand, active states and toggles, a soft blush header, and a charcoal pill tab bar. Screens stay calm and light so live footage and recording status stand out. Tap any screen to view it full size.</p>
-          <div class="ds reveal">
-            <div class="ds__col"><p class="eyebrow">Colour</p>
-              <div class="sw"><i style="background:#99163E"></i><span><b>Pioneer crimson</b> #99163E<br/>Brand, toggles, active states</span></div>
-              <div class="sw"><i style="background:#2E2425"></i><span><b>Charcoal</b> #2E2425<br/>Tab bar, primary buttons</span></div>
-              <div class="sw"><i style="background:#F8DFE3;border:1px solid #ccd"></i><span><b>Blush</b> #F8DFE3<br/>App header</span></div>
-              <div class="sw"><i style="background:#05233D"></i><span><b>Night navy</b> #05233D<br/>Presentation boards</span></div>
-              <div class="sw"><i style="background:#FFFFFF;border:1px solid #ccd"></i><span><b>White</b> #FFFFFF<br/>Cards, surfaces</span></div>
-            </div>
-            <div class="ds__col"><p class="eyebrow">Navigation</p><p>Five tabs in a floating charcoal bar: <b>My Trips</b>, <b>Live View</b>, <b>Events</b>, <b>Gallery</b> and <b>Settings</b>. Recording and storage status live on Live View, one tap from anywhere.</p></div>
-            <div class="ds__col"><p class="eyebrow">Components</p><div class="cmp"><span class="c-btn" style="background:#2E2425">Continue</span><span class="c-btn" style="background:#99163E">Go to settings</span><span class="c-btn c-ghost" style="color:#99163E;border-color:#99163E">Skip</span></div><p class="small" style="margin-top:.8rem">Rounded cards, crimson toggles, bottom sheets for alerts, and full-bleed video for live and event playback.</p></div>
-          </div>
-
-                    <h3 class="sub reveal">Live View, coach marks &amp; connection</h3>
+<h3 class="sub reveal">Live View, coach marks &amp; connection</h3>
           <p class="reveal">Live View answers “is it recording?” at a glance: live feed, a clear “actively recording” message, REC badge, video and voice toggles, video quality and parking mode. A 14-step coach-mark tour introduces each control, and a dedicated “not connected” state gives the WiFi name, password and one button to fix it.</p>
           <div class="vd-board reveal"><div class="vd-row"><a class="jimg" style="flex:0.4615 1 0" href="../assets/pioneer/ui-live-view.webp" data-lightbox><img src="../assets/pioneer/ui-live-view.webp" alt="Live View: live feed, actively recording status, REC badge, video and voice toggles, video quality and parking mode" loading="lazy" /></a><a class="jimg" style="flex:0.4615 1 0" href="../assets/pioneer/ui-coach.webp" data-lightbox><img src="../assets/pioneer/ui-coach.webp" alt="Coach mark 1 of 14 over Live View: update your dash camera, manage your account and more" loading="lazy" /></a><a class="jimg" style="flex:0.461 1 0" href="../assets/pioneer/ui-not-connected.webp" data-lightbox><img src="../assets/pioneer/ui-not-connected.webp" alt="Dash camera not connected state with WiFi name, default password, Go to WiFi settings and View gallery" loading="lazy" /></a></div></div>
 
@@ -301,10 +289,28 @@
           <div class="vd-board reveal"><div class="vd-row"><a class="jimg" style="flex:2.097 1 0" href="../assets/pioneer/ui-one-tap-capture.webp" data-lightbox><img src="../assets/pioneer/ui-one-tap-capture.webp" alt="One-Tap Capture setup: name, add trusted contacts, select up to two contacts and finish" loading="lazy" /></a></div></div>
         </section>
 
-
-        
-
-        
+        <!-- DESIGN SYSTEM -->
+        <section class="block" id="design-system">
+          <p class="num">15 — Design system</p>
+          <h2>A system built for a glance in the car</h2>
+          <p class="reveal">To keep Live View, My Trips, Events, Gallery and Settings consistent, I turned the app screens into a token-driven design system. Pioneer crimson, charcoal, blush and night navy became <strong>primitive → semantic → component</strong> variables, and every toggle, card, sheet and tab binds to those tokens. It is organised as two Figma pages, <strong>DS · Foundations &amp; Tokens</strong> and <strong>DS · Components &amp; Docs</strong>.</p>
+          <h3 class="sub reveal">DS · Foundations &amp; Tokens</h3>
+          <div class="jimg-wrap reveal"><a class="jimg" href="../assets/pioneer/ds-foundations.webp" data-lightbox><img src="../assets/pioneer/ds-foundations.webp" alt="Pioneer Dashcam design system foundations: token architecture, colour palettes, spacing, radius, border width and elevation" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a></div>
+          <p class="cap reveal" style="font-size:.9rem;color:var(--muted);margin:-.4rem 0 1.6rem">Token architecture, 10-step colour scales built from the Pioneer brand colours, a 4px spacing scale, radius, border and elevation.</p>
+          <div class="jimg-wrap jimg--fit reveal"><a class="jimg" href="../assets/pioneer/ds-var-component.webp" data-lightbox><img src="../assets/pioneer/ds-var-component.webp" alt="Variables panel: 03 Component Tokens collection showing toggle tokens aliased to semantic tokens" loading="lazy" style="min-width:0" /><span class="shot__zoom">⤢ View full size</span></a></div>
+          <div class="row2 reveal">
+            <div class="jimg-wrap jimg--fit" style="margin:0"><a class="jimg" href="../assets/pioneer/ds-var-primitives.webp" data-lightbox><img src="../assets/pioneer/ds-var-primitives.webp" alt="Variables panel: 01 Primitives collection showing the crimson colour scale" loading="lazy" style="min-width:0" /><span class="shot__zoom">⤢ View full size</span></a></div>
+            <div class="jimg-wrap jimg--fit" style="margin:0"><a class="jimg" href="../assets/pioneer/ds-var-semantic.webp" data-lightbox><img src="../assets/pioneer/ds-var-semantic.webp" alt="Variables panel: 02 Semantic collection showing action and status tokens" loading="lazy" style="min-width:0" /><span class="shot__zoom">⤢ View full size</span></a></div>
+          </div>
+          <p class="cap reveal" style="font-size:.9rem;color:var(--muted);margin:.6rem 0 1.6rem">Three variable collections: 01 Primitives (128), 02 Semantic (48) and 03 Component Tokens (62). Components bind only to component tokens, which alias semantic tokens, which alias primitives.</p>
+          <div class="jimg-wrap reveal"><a class="jimg" href="../assets/pioneer/ds-typography.webp" data-lightbox><img src="../assets/pioneer/ds-typography.webp" alt="Pioneer Dashcam typography scale in Noto Sans" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a></div>
+          <p class="cap reveal" style="font-size:.9rem;color:var(--muted);margin:-.4rem 0 1.6rem">One family, Noto Sans, as in the app: 12 text styles from screen titles to camera-overlay captions.</p>
+          <h3 class="sub reveal">DS · Components &amp; Docs</h3>
+          <div class="jimg-wrap reveal"><a class="jimg" href="../assets/pioneer/ds-components.webp" data-lightbox><img src="../assets/pioneer/ds-components.webp" alt="Pioneer Dashcam components: pill buttons in four states, toggles, segmented control, settings rows, recording card, status badges, alerts, coach mark, header, floating tab bar and bottom sheet" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a></div>
+          <p class="cap reveal" style="font-size:.9rem;color:var(--muted);margin:-.4rem 0 1.6rem">Pill buttons, crimson toggles, segmented selectors, settings rows, the recording card and REC badge, alerts and coach marks, plus the header, floating tab bar and bottom sheet.</p>
+          <div class="jimg-wrap reveal"><a class="jimg" href="../assets/pioneer/ds-docs.webp" data-lightbox><img src="../assets/pioneer/ds-docs.webp" alt="Pioneer Dashcam design system documentation and governance with do and don’t token usage" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a></div>
+          <p class="cap reveal" style="font-size:.9rem;color:var(--muted);margin:-.4rem 0 1.6rem">Naming, theming, accessibility and in-car safety rules, plus do / don’t examples for using tokens.</p>
+        </section>
       </article>
     </div>
 
