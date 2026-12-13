@@ -49,7 +49,7 @@
 
     <div class="container cs-layout">
       <aside class="toc"><p class="eyebrow">Contents</p>
-        <a href="#context">Context</a><a href="#problem">Problem</a><a href="#approach">Research approach</a><a href="#survey">Household survey</a><a href="#workshop">Paired workshop</a><a href="#insights">Key insights</a><a href="#persona">Personas</a><a href="#journey">Journey map</a><a href="#ia">Information architecture</a><a href="#wireframes">Wireframes</a><a href="#visual">Visual design</a><a href="#testing">Usability finding</a><a href="#recommendations">Recommendations</a>
+        <a href="#context">Context</a><a href="#problem">Problem</a><a href="#approach">Research approach</a><a href="#survey">Household survey</a><a href="#workshop">Paired workshop</a><a href="#insights">Key insights</a><a href="#persona">Personas</a><a href="#journey">Journey map</a><a href="#ia">Information architecture</a><a href="#wireframes">Wireframes</a><a href="#visual">Visual design</a><a href="#testing">Usability finding</a><a href="#design-system">Design system</a><a href="#recommendations">Recommendations</a>
       </aside>
 
       <article class="cs-body">
@@ -424,9 +424,28 @@
           </div>
         </section>
 
+        <!-- DESIGN SYSTEM -->
+        <section class="block" id="design-system">
+          <p class="num">13 — Design system</p>
+          <h2>One system for both sides of the family</h2>
+          <p class="reveal">The original Figma file had screens but no shared system, so every new page meant re-picking colours and re-drawing buttons. I turned the CureBay screens into a token-driven design system: the navy, action blue and Medicare green from the live designs became <strong>primitive → semantic → component</strong> variables, and every component now binds to those tokens. It is organised as two Figma pages, <strong>DS · Foundations &amp; Tokens</strong> and <strong>DS · Components &amp; Docs</strong>.</p>
+          <h3 class="reveal" style="margin:1.8rem 0 .6rem">DS · Foundations &amp; Tokens</h3>
+          <div class="jimg-wrap reveal"><a class="jimg" href="../assets/curebay/ds-foundations.webp" data-lightbox><img src="../assets/curebay/ds-foundations.webp" alt="CureBay design system foundations: token architecture, colour palettes, spacing, radius, border width and elevation" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a></div>
+          <p class="cap reveal" style="font-size:.9rem;color:var(--muted);margin:-.4rem 0 1.6rem">Token architecture, 10-step colour scales built from the CureBay brand colours, a 4px spacing scale, radius, border and elevation.</p>
+          <div class="jimg-wrap reveal"><a class="jimg" href="../assets/curebay/ds-variables.webp" data-lightbox><img src="../assets/curebay/ds-variables.webp" alt="CureBay variables: primitive, semantic and component token tables" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a></div>
+          <p class="cap reveal" style="font-size:.9rem;color:var(--muted);margin:-.4rem 0 1.6rem">Three variable collections. Components bind only to component tokens, which alias semantic tokens, which alias primitives.</p>
+          <div class="jimg-wrap reveal"><a class="jimg" href="../assets/curebay/ds-typography.webp" data-lightbox><img src="../assets/curebay/ds-typography.webp" alt="CureBay typography scale in Poppins and Open Sans" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a></div>
+          <p class="cap reveal" style="font-size:.9rem;color:var(--muted);margin:-.4rem 0 1.6rem">Poppins for headings and body (as in the CureBay screens), Open Sans for buttons and labels: 13 text styles.</p>
+          <h3 class="reveal" style="margin:1.8rem 0 .6rem">DS · Components &amp; Docs</h3>
+          <div class="jimg-wrap reveal"><a class="jimg" href="../assets/curebay/ds-components.webp" data-lightbox><img src="../assets/curebay/ds-components.webp" alt="CureBay components: buttons in every state, form fields, checkbox, radio, switch, badges, alerts, cards, tabs, pagination and FAQ accordion" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a></div>
+          <p class="cap reveal" style="font-size:.9rem;color:var(--muted);margin:-.4rem 0 1.6rem">Buttons (4 styles × 3 sizes × 6 states), form fields with error states, health-specific badges and alerts, care-plan, vital and stat cards, and navigation.</p>
+          <div class="jimg-wrap reveal"><a class="jimg" href="../assets/curebay/ds-docs.webp" data-lightbox><img src="../assets/curebay/ds-docs.webp" alt="CureBay design system documentation and governance with do and don’t token usage" loading="lazy" /><span class="shot__zoom">⤢ View full size</span></a></div>
+          <p class="cap reveal" style="font-size:.9rem;color:var(--muted);margin:-.4rem 0 1.6rem">Naming, theming, accessibility and health-data rules, plus do / don’t examples, so the system stays consistent as the team grows.</p>
+        </section>
+
         <!-- RECOMMENDATIONS -->
         <section class="block" id="recommendations">
-          <p class="num">13 — Recommendations</p>
+          <p class="num">14 — Recommendations</p>
           <h2>What this means for design</h2>
           <div class="recs">
             <div class="rec reveal"><span>01</span><div><h4>Make status visible by default, not on request</h4><p>Send an automatic update on any real change (a missed test, a new prescription). This closes the “I only find out by asking” gap.</p></div></div>
